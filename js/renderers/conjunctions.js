@@ -67,7 +67,9 @@
     const summary = createElement("p", "grammar-note", note.summary);
     const example = createElement("span", "french-line conjunction-quick-example", note.example);
     example.lang = "fr";
-    card.append(title, english, summary, example);
+    card.append(title, english, summary);
+    FR.utils.appendChineseNote(card, note.summaryZh);
+    card.appendChild(example);
     return card;
   }
 
@@ -182,9 +184,10 @@
     card.setAttribute("aria-label", expression.term);
     card.append(
       createWordButton(expression),
-      createElement("p", "grammar-note", expression.description),
-      createNoteCard({ title: "Pattern · 结构", text: expression.pattern })
+      createElement("p", "grammar-note", expression.description)
     );
+    FR.utils.appendChineseNote(card, expression.descriptionZh);
+    card.appendChild(createNoteCard({ title: "Pattern · 结构", text: expression.pattern }));
     (expression.examples || []).forEach(example => card.appendChild(createExampleButton(example)));
     return card;
   }
@@ -205,6 +208,7 @@
       createElement("h3", "", item.title || `${item.term}: ${item.english}`),
       createElement("p", "grammar-note", item.description)
     );
+    FR.utils.appendChineseNote(copy, item.descriptionZh);
 
     if (item.callout) {
       const callout = createElement("div", "conjunction-rule-callout");

@@ -11,6 +11,7 @@
       choice: "COD",
       forms: "me / te / le / la / nous / vous / les",
       rule: "Choose COD when the verb acts directly on a person or thing without à, de, or another preposition.",
+      ruleZh: "如果动词直接支配这个人或事物，原来的补语前没有介词，就用直接宾语代词。第三人称按性数选 le / la / les。",
       examples: [
         {
           original: { fr: "Je regarde cette photo.", en: "I am looking at this photo." },
@@ -24,6 +25,7 @@
       choice: "COI",
       forms: "me / te / lui / nous / vous / leur",
       rule: "Choose COI only when the French verb normally takes à + person and permits an indirect pronoun placed with the verb, as in parler à or téléphoner à.",
+      ruleZh: "只有动词允许时，才把 à + 人换成间接宾语代词。Téléphoner à Léa 可以用 lui。penser à Marie 则保留 à elle。",
       warning: "The presence of à alone is not enough: penser à Marie becomes penser à elle, not lui penser.",
       examples: [
         {
@@ -38,6 +40,7 @@
       choice: "y",
       forms: "y",
       rule: "Choose y for a previously identified place, except an origin introduced by de, or for à + a thing or idea.",
+      ruleZh: "用 y 指回已经提到的地点（来源除外），或替代 à + 事物／想法。",
       warning: "For a specific person after verbs such as penser à, keep à + a tonic pronoun.",
       examples: [
         {
@@ -56,6 +59,7 @@
       choice: "en",
       forms: "en",
       rule: "Choose en for de + thing or place, an origin, a partitive or indefinite noun phrase, or a noun introduced by a quantity.",
+      ruleZh: "用 en 指回 de 引出的事物或来源，也可替代带不定量或数量词的名词成分。确切数量通常保留。",
       warning: "When a number or quantity remains important, keep it after the verb: J'en ai trois.",
       examples: [
         {
@@ -74,6 +78,7 @@
       choice: "Tonic pronoun",
       forms: "moi / toi / lui / elle / nous / vous / eux / elles",
       rule: "Keep the preposition and use a tonic pronoun after avec, chez, pour, sans, de, and after selected verb patterns such as penser à + person.",
+      ruleZh: "Avec、chez、pour 等介词后指人时，保留介词，换成 moi、toi、lui、elle 等重读代词。",
       warning: "Pour + person does not mechanically become COI. A beneficiary can become me / te / lui / nous / vous / leur only when that particular verb licenses the construction.",
       examples: [
         {
@@ -92,6 +97,7 @@
       choice: "ça / cela",
       forms: "ça (everyday) / cela (more formal)",
       rule: "Use ça when you want to point to or state the reference explicitly. Unlike short pronouns placed with the verb, it normally stays after a verb or preposition when it is a complement.",
+      ruleZh: "需要明确指向某件事、某个想法或情况时，可以用 ça。作补语时通常留在动词或介词后。",
       warning: "Ça usually refers to something nonhuman. Applied to a person, it can sound dismissive or pejorative.",
       examples: [
         {
@@ -106,6 +112,7 @@
       choice: "Pronominal / reflexive",
       forms: "me / te / se / nous / vous / se",
       rule: "Use the pronominal system when the subject acts on itself, or when the verb is learned as a pronominal verb.",
+      ruleZh: "动作指回主语时，选用与主语对应的反身代词。有些动词本身也要用代词式，应连同词义一起记。",
       warning: "This is a separate decision from ordinary COD and COI replacement; follow the verb's pronominal meaning and agreement rules.",
       examples: [
         {
@@ -354,6 +361,7 @@
       id: "definite-partitive",
       title: "Specific direct object vs partitive amount",
       takeaway: "A definite object becomes le / la / les; a partitive or indefinite amount becomes en.",
+      takeawayZh: "特指的事物用 le / la / les。表示不定量时用 en。",
       sides: [
         {
           label: "COD",
@@ -371,6 +379,7 @@
       id: "person-thing-a",
       title: "à + recipient person vs à + thing",
       takeaway: "A licensed à + person recipient becomes COI; à + thing or idea becomes y.",
+      takeawayZh: "动词允许的 à + 接收者可以用 lui / leur。à + 事物可用 y。",
       sides: [
         {
           label: "COI",
@@ -388,6 +397,7 @@
       id: "destination-origin",
       title: "Destination or presence vs origin",
       takeaway: "Use y for the place where someone is or goes; use en for a place introduced by de.",
+      takeawayZh: "到哪里、在哪里用 y。从哪里来通常用 en。",
       sides: [
         {
           label: "Y",
@@ -405,6 +415,7 @@
       id: "recipient-topic",
       title: "Speaking to a person vs speaking about a person",
       takeaway: "Parler à + person licenses COI. A specific person after de remains de + tonic pronoun in the beginner default.",
+      takeawayZh: "parler à + 人可用 lui / leur。parler de + 人常保留 de，后接重读代词。",
       sides: [
         {
           label: "COI",
@@ -422,6 +433,7 @@
       id: "implicit-explicit",
       title: "Unstressed replacement vs explicit ça",
       takeaway: "Y and en quietly resume known information; ça points to or explicitly names the situation.",
+      takeawayZh: "短代词跟着动词走。ça 保留在原来补语的位置，用来明确指向某事。",
       sides: [
         {
           label: "Y",
@@ -439,6 +451,7 @@
       id: "verb-pattern",
       title: "Learn the French verb pattern, not the English preposition",
       takeaway: "Aider takes a direct person object, while parler takes à + person.",
+      takeawayZh: "代词取决于法语动词搭配。Aider 直接接人。parler à + 人里的 à 引出间接宾语。",
       sides: [
         {
           label: "COD",
@@ -456,6 +469,7 @@
       id: "quantity-remains",
       title: "En replaces the noun, not the quantity",
       takeaway: "Keep the number or quantity expression after the verb.",
+      takeawayZh: "en 替代被计数的名词，数字或数量词仍放在相应的位置。",
       sides: [
         {
           label: "Number",
@@ -473,6 +487,7 @@
       id: "other-self",
       title: "Another object vs the same person as the subject",
       takeaway: "Use COD for another person; use a reflexive or pronominal form when the subject and object have the same referent.",
+      takeawayZh: "动作指回主语时选反身代词，指向另一人时按动词搭配选宾语代词。",
       sides: [
         {
           label: "COD",

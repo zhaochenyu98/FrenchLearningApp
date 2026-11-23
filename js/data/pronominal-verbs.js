@@ -8,6 +8,13 @@
   const MATRIX_PRONOUNS = ["je", "nous", "tu", "vous", "il", "ils", "elle", "elles"];
 
   const imperfectIpaProfiles = Object.freeze({
+    seRencontrer: Object.freeze({"common":"ʁɑ̃.kɔ̃.tʁɛ","nous":"ʁɑ̃.kɔ̃.tʁi.jɔ̃","vous":"ʁɑ̃.kɔ̃.tʁi.je"}),
+    seDonner: Object.freeze({"common":"dɔ.nɛ","nous":"dɔ.njɔ̃","vous":"dɔ.nje"}),
+    sOffrir: Object.freeze({"common":"ɔ.fʁɛ","nous":"ɔ.fʁi.jɔ̃","vous":"ɔ.fʁi.je"}),
+    seReveiller: Object.freeze({"common":"ʁe.ve.jɛ","nous":"ʁe.vejjɔ̃","vous":"ʁe.vejje"}),
+    sEnerver: Object.freeze({"common":"e.nɛʁ.vɛ","nous":"e.nɛʁ.vjɔ̃","vous":"e.nɛʁ.vje"}),
+    sAmuser: Object.freeze({"common":"a.my.zɛ","nous":"a.my.zjɔ̃","vous":"a.my.zje"}),
+    seDevelopper: Object.freeze({"common":"de.və.lɔ.pɛ","nous":"de.və.lɔ.pjɔ̃","vous":"de.və.lɔ.pje"}),
     seConcentrer: Object.freeze({ common: "kɔ̃.sɑ̃.tʁɛ", nous: "kɔ̃.sɑ̃.tʁi.jɔ̃", vous: "kɔ̃.sɑ̃.tʁi.je" }),
     sArreter: Object.freeze({ common: "a.ʁɛ.tɛ", nous: "a.ʁɛ.tjɔ̃", vous: "a.ʁɛ.tje" }),
     sAdapter: Object.freeze({ common: "a.dap.tɛ", nous: "a.dap.tjɔ̃", vous: "a.dap.tje" }),
@@ -98,6 +105,7 @@
       key: "reflexive",
       title: "Reflexive — sens réfléchi",
       zh: "自反",
+      descriptionZh: "主语把动作施加于自己。反身代词可能是直接宾语（COD），也可能是间接宾语（COI）；不能只因出现 se 就决定过去分词的配合。",
       description: "The subject performs the action on itself. The reflexive pronoun can be a direct or indirect object, so agreement still depends on its function.",
       example: "Elle se lave. — She washes herself."
     },
@@ -105,6 +113,7 @@
       key: "reciprocal",
       title: "Reciprocal — sens réciproque",
       zh: "相互",
+      descriptionZh: "两个或更多参与者互相做某事。se 是直接宾语时通常配合；se 是间接宾语时，不与它配合。例如 se voir（互相看见）与 se dire quelque chose（互相说某事）的结构不同。",
       description: "Two or more subjects act on one another. A direct reflexive object triggers agreement; an indirect reflexive object does not.",
       example: "Elles se voient. — They see each other."
     },
@@ -112,6 +121,7 @@
       key: "passive",
       title: "Passive — sens passif",
       zh: "被动",
+      descriptionZh: "主语是动作的承受者。se 不单独充当宾语，过去分词随语法主语的性、数变化：Ces maisons se sont vendues（这些房子卖掉了）。",
       description: "The grammatical subject undergoes the action. The reflexive pronoun has no separate object function, and the participle agrees with the subject.",
       example: "Ces maisons se vendent vite. — These houses sell quickly."
     },
@@ -119,6 +129,7 @@
       key: "essential",
       title: "Essentially pronominal / lexicalized",
       zh: "绝对 / 固有",
+      descriptionZh: "包括通常只能用代词式表达该意义的动词，以及代词式已有固定新义的动词。例如 se souvenir（记得）和 s’ennuyer（感到无聊）。词汇状态标签会进一步区分这两种情况。",
       description: "This group includes truly essentially pronominal verbs and verbs whose pronominal form has a distinct lexicalized meaning. The lexical-status badge makes that distinction explicit.",
       example: "Elle se souvient de ce voyage. — She remembers this trip."
     }
@@ -128,24 +139,28 @@
     subject: {
       key: "subject",
       title: "Agreement with the subject",
+      explanationZh: "过去分词随主语的性、数变化：elle s’est reposée（她休息了），ils se sont reposés（他们休息了），elles se sont reposées（她们休息了）。",
       explanation: "The participle changes for the subject’s gender and number: elle s’est reposée, ils se sont reposés, elles se sont reposées.",
       example: "Elles se sont souvenues de ce voyage."
     },
     "direct-se": {
       key: "direct-se",
       title: "Direct se: agreement",
+      explanationZh: "se 是放在过去分词之前的直接宾语（COD）时，过去分词与 se 所指的人配合：elles se sont vues（她们见面了）。",
       explanation: "When the reflexive pronoun is a preceding direct object, the participle agrees with the person or people represented by se.",
       example: "Elles se sont regardées."
     },
     "indirect-se": {
       key: "indirect-se",
       title: "Indirect se: no agreement",
+      explanationZh: "若原结构是 faire quelque chose à quelqu’un，se 对应 à quelqu’un，是间接宾语（COI）。过去分词不与 se 配合：elles se sont dit bonjour。若另一个直接宾语提前，则仍需与那个宾语配合。",
       explanation: "When the underlying construction uses à quelqu’un, se is indirect and the participle stays invariant unless another preceding direct object triggers agreement.",
       example: "Elles se sont dit bonjour."
     },
     contextual: {
       key: "contextual",
       title: "Context decides",
+      explanationZh: "先判断整句的意义，再找宾语。同一个动词会因结构改变而有不同规则：elles se sont trouvées seules（她们发现自己独处），但 elles se sont trouvé un appartement（她们给自己找了一套公寓）。",
       explanation: "The same verb can change meaning and object structure. Read the whole sentence before deciding whether the participle agrees.",
       example: "Elles se sont trouvées seules, but elles se sont trouvé un appartement."
     }
@@ -155,23 +170,48 @@
     occasional: {
       key: "occasional",
       title: "Occasionally pronominal",
+      explanationZh: "也有意义相近的非代词式动词；是否加 se 取决于动作对象和句子结构。",
       explanation: "A related non-pronominal verb exists and keeps a closely related meaning."
     },
     lexicalized: {
       key: "lexicalized",
       title: "Lexicalized pronominal meaning",
+      explanationZh: "不加 se 的动词也存在，但加 se 后形成了惯用意义，不能总按字面理解为“自己”。",
       explanation: "A non-pronominal verb exists, but the pronominal construction has its own established meaning."
     },
     essential: {
       key: "essential",
       title: "Essentially pronominal",
+      explanationZh: "现代法语中，这个意义通常必须用代词式表达，不能随意去掉 se。",
       explanation: "Modern French normally uses this meaning only with the pronominal form."
     }
   };
 
   const agreementContrasts = [
     {
+      id: "se-donner-objects",
+      title: "Se donner: the gift is the direct object",
+      explanation: "In donner quelque chose à quelqu’un, se is an indirect recipient. A following direct object leaves donné invariable; a preceding direct object triggers agreement. Se donner à une cause is a different direct-reflexive use.",
+      explanationZh: "se donner quelque chose 中，se 是“给谁”的间接宾语，所以不随主语配合。物品作为直接宾语提前时，过去分词与物品配合。另一个用法 se donner à une cause 表示献身事业，se 是直接宾语。",
+      forms: [
+        { fr: "Elles se sont donné des idées.", en: "They gave each other ideas." },
+        { fr: "Les idées qu’elles se sont données.", en: "The ideas that they gave each other." },
+        { fr: "Elles se sont données à cette cause.", en: "They devoted themselves to this cause." }
+      ]
+    },
+    {
+      id: "soffrir-objects",
+      title: "S’offrir: offert or offertes?",
+      explanation: "In s’offrir quelque chose, se is indirect. The participle agrees only when a separate direct object precedes it.",
+      explanationZh: "s’offrir quelque chose 中，se 是接受礼物的人，属于间接宾语。因此 offert 不与 elles 配合；若 fleurs 提前，offertes 与阴性复数 fleurs 配合。",
+      forms: [
+        { fr: "Elles se sont offert des fleurs.", en: "They gave each other flowers." },
+        { fr: "Les fleurs qu’elles se sont offertes.", en: "The flowers that they gave each other." }
+      ]
+    },
+    {
       id: "se-laver-body-parts",
+      explanationZh: "Elle s’est lavée 中 se 是直接宾语，因此配合。Elle s’est lavé les mains 中 les mains 才是后置直接宾语，se 是间接宾语，所以 lavé 不配合。Les mains qu’elle s’est lavées 中，直接宾语提前，lavées 与 mains 配合。",
       title: "Se laver and body parts",
       explanation: "With no following COD, se is direct and agreement applies. With a following body-part COD, se is indirect and the participle does not agree. A COD placed before the participle triggers agreement with that COD.",
       forms: [
@@ -182,6 +222,7 @@
     },
     {
       id: "se-dire-objects",
+      explanationZh: "dire quelque chose à quelqu’un 中，se 对应 à quelqu’un，是间接宾语，所以 dit 不随主语配合。Les histoires qu’elles se sont dites 中，histoires 作为直接宾语提前，dites 与之配合。",
       title: "Se dire: indirect se",
       explanation: "Dire quelque chose à quelqu’un makes se an indirect object. Dit therefore stays invariant unless a separate direct object appears before it.",
       forms: [
@@ -191,6 +232,7 @@
     },
     {
       id: "se-trouver-context",
+      explanationZh: "se trouver seul 表示“发现自己独处”，随主语配合。se trouver un appartement 表示“给自己找到公寓”，se 是间接宾语，后面的 un appartement 才是直接宾语，所以 trouvé 不随主语配合。",
       title: "Se trouver: meaning changes the rule",
       explanation: "In se trouver seul, the ordinary pronominal construction agrees. In se trouver quelque chose, se is an indirect beneficiary and a following COD blocks agreement.",
       forms: [
@@ -200,6 +242,7 @@
     },
     {
       id: "se-passer-context",
+      explanationZh: "表示“事情发生／进行”或 se passer de（不用也行）时，过去分词随主语配合。表示“互相传递某物”时，se 是间接宾语：elles se sont passé le sel；直接宾语提前则 les notes qu’elles se sont passées。",
       title: "Se passer: lexicalized meaning or indirect reciprocal se",
       explanation: "In the lexicalized meanings ‘happen / go’ and se passer de (‘do without’), agree with the subject. In se passer quelque chose (‘pass something to one another’), se is indirect, so a following COD does not trigger agreement; a preceding COD still can.",
       forms: [
@@ -211,6 +254,7 @@
     },
     {
       id: "se-rappeler-object",
+      explanationZh: "se rappeler quelque chose 直接接所记得的事物；se 是间接宾语。宾语在后面时 rappelé 不配合；宾语提前时，例如 l’histoire qu’elles se sont rappelée，rappelée 与 histoire 配合。",
       title: "Se rappeler: the direct object controls agreement",
       explanation: "Se rappeler takes a direct object, while se is indirect in this construction. A direct object after the participle leaves rappelé invariant; a direct object placed before it triggers agreement.",
       forms: [
@@ -232,7 +276,510 @@
     return { statement: affirmative, negative, note: note || "" };
   }
 
+  const chineseVerbNotes = Object.freeze({
+    seVoir: { meaning: "看见自己；互相见面", note: "互相看见时 se 是直接宾语：elles se sont vues 要配合。注意 nous nous voyions 中 y 后仍有 i。se voir 后接不定式时，配合还要看谁执行不定式动作。" },
+    seDire: { meaning: "对自己说；互相说", note: "dire quelque chose à quelqu’un：se 是间接宾语，所以 elles se sont dit bonjour 不配合；les histoires qu’elles se sont dites 中，前置直接宾语使 dites 配合。" },
+    seVendre: { meaning: "被卖出；销售", note: "Ces maisons se vendent 表示“这些房子卖得出去”，主语是被卖的房子。过去时 elles se sont vendues 随主语配合。Vends-toi ! 则是“推销自己”的另一种自反用法。" },
+    sAssumer: { meaning: "接纳自己；坦然面对自己", note: "s’assumer 不是“玩得开心”（s’amuser）。它表示接纳自己的身份、性格和选择：Assume-toi !（坦然做自己吧）。普通自反用法随主语配合：elles se sont assumées。" },
+    sEnnuyer: { meaning: "感到无聊", note: "s’ennuyer 表示自己感到无聊；ennuyer quelqu’un 是使别人感到无聊。复数现在时保留 y：nous nous ennuyons；虚拟式复数保留 y + i：que nous nous ennuyions。反义词是 s’amuser（玩得开心）。" }
+  });
+
   const seeds = [
+    {
+      "key": "seRencontrer",
+      "infinitive": "se rencontrer",
+      "ipa": "/sə ʁɑ̃.kɔ̃.tʁe/",
+      "meaning": "to meet each other",
+      "meaningZh": "相遇；互相见面",
+      "type": "reciprocal",
+      "lexicalStatus": "occasional",
+      "agreementMode": "direct-se",
+      "agreementTitle": "Agree with the subject in this use",
+      "agreementExplanation": "The participants meet each other directly, so the participle agrees with the subject in this reciprocal use.",
+      "agreementExplanationZh": "在这里所教的用法中，过去分词随主语的性、数变化。",
+      "participle": "rencontré",
+      "specialNote": "Reciprocal meeting normally uses a plural subject: nous nous rencontrons. Singular reflexive forms such as je me rencontre are unusual and introspective; use je rencontre Paul for I meet Paul. Compare se voir, see each other, with se rencontrer, meet or first get acquainted.",
+      "specialNoteZh": "通常用复数主语表示“互相见面”：nous nous rencontrons。单数 je me rencontre 很少用，只能在“遇见自我”等特殊语境中使用；“我见到保罗”应说 Je rencontre Paul。",
+      "present": {
+        "statement": {
+          "fr": "Elles se rencontrent à la gare.",
+          "en": "They meet each other at the station."
+        },
+        "negative": {
+          "fr": "Elles ne se rencontrent pas à la gare.",
+          "en": "They do not meet each other at the station."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se rencontrent à la gare ?",
+          "en": "Do they meet each other at the station?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles se rencontraient à la gare.",
+          "en": "They used to meet each other at the station."
+        },
+        "negative": {
+          "fr": "Elles ne se rencontraient pas à la gare.",
+          "en": "They did not use to meet each other at the station."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se rencontraient à la gare ?",
+          "en": "Did they use to meet each other at the station?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont rencontrées à la gare.",
+          "en": "They met at the station."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas rencontrées à la gare.",
+          "en": "They did not meet at the station."
+        },
+        "question": {
+          "fr": "Se sont-elles rencontrées à la gare ?",
+          "en": "Did they meet at the station?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Rencontrons-nous à la gare !",
+          "en": "Let’s meet at the station!"
+        },
+        "negative": {
+          "fr": "Ne nous rencontrons pas trop tard !",
+          "en": "Let’s not meet too late!"
+        },
+        "note": "Reciprocal commands normally use nous or plural vous."
+      }
+    },
+    {
+      "key": "seDonner",
+      "infinitive": "se donner",
+      "ipa": "/sə dɔ.ne/",
+      "meaning": "to give oneself / each other",
+      "meaningZh": "给自己；互相给予",
+      "type": "reciprocal",
+      "secondaryTypes": [
+        "reflexive"
+      ],
+      "lexicalStatus": "occasional",
+      "agreementMode": "indirect-se",
+      "agreementTitle": "Indirect se: donné is invariant with a following COD",
+      "agreementExplanation": "In se donner quelque chose, se is an indirect recipient. Keep donné invariable with a following direct object; a separate preceding direct object still controls agreement.",
+      "agreementExplanationZh": "此处 se 表示“给自己／彼此”，是间接宾语。后面有直接宾语时，donné 不随主语配合；若直接宾语提前，则与该宾语配合。",
+      "participle": "donné",
+      "specialNote": "This entry teaches se donner quelque chose: donner quelque chose à quelqu’un makes se indirect. Elles se sont donné des conseils has no subject agreement. A preceding direct object does agree: les idées qu’elles se sont données. The different se donner à une cause means devote oneself and can take subject agreement.",
+      "specialNoteZh": "本词条重点是 se donner quelque chose。“把某物给某人”中的某人是间接宾语，所以 elles se sont donné des conseils 中 donné 不随主语配合。若直接宾语提前，则 les idées qu’elles se sont données 要与 idées 配合。另一个用法 se donner à une cause（献身事业）的结构不同，不能套用这个规则。",
+      "contrastIds": [
+        "se-donner-objects"
+      ],
+      "present": {
+        "statement": {
+          "fr": "Elles se donnent des conseils.",
+          "en": "They give each other advice."
+        },
+        "negative": {
+          "fr": "Elles ne se donnent pas de conseils.",
+          "en": "They do not give each other advice."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se donnent des conseils ?",
+          "en": "Do they give each other advice?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles se donnaient des conseils.",
+          "en": "They used to give each other advice."
+        },
+        "negative": {
+          "fr": "Elles ne se donnaient pas de conseils.",
+          "en": "They did not use to give each other advice."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se donnaient des conseils ?",
+          "en": "Did they use to give each other advice?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont donné des conseils.",
+          "en": "They gave each other advice."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas donné de conseils.",
+          "en": "They did not give each other advice."
+        },
+        "question": {
+          "fr": "Se sont-elles donné des conseils ?",
+          "en": "Did they give each other advice?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Donnons-nous un peu de temps !",
+          "en": "Let’s give ourselves a little time!"
+        },
+        "negative": {
+          "fr": "Ne te donne pas trop de travail !",
+          "en": "Do not give yourself too much work!"
+        },
+        "note": "Affirmative commands attach toi / nous / vous after the verb. Negative commands keep te / nous / vous before it."
+      }
+    },
+    {
+      "key": "sOffrir",
+      "infinitive": "s’offrir",
+      "ipa": "/sɔ.fʁiʁ/",
+      "meaning": "to treat oneself / give each other",
+      "meaningZh": "给自己买；犒赏自己；互赠",
+      "type": "reflexive",
+      "secondaryTypes": [
+        "reciprocal"
+      ],
+      "lexicalStatus": "occasional",
+      "agreementMode": "indirect-se",
+      "agreementTitle": "Indirect se: offert is invariant with a following COD",
+      "agreementExplanation": "In s’offrir quelque chose, se is an indirect recipient. Keep offert invariable with a following direct object; a separate preceding direct object still controls agreement.",
+      "agreementExplanationZh": "此处 se 表示“给自己／彼此”，是间接宾语。后面有直接宾语时，offert 不随主语配合；若直接宾语提前，则与该宾语配合。",
+      "participle": "offert",
+      "specialNote": "Offrir takes -er-like present endings: je m’offre, nous nous offrons. This entry teaches s’offrir quelque chose: se is indirect, so elles se sont offert des fleurs has no subject agreement. A preceding direct object agrees: les fleurs qu’elles se sont offertes. S’offrir à quelqu’un is a different construction.",
+      "specialNoteZh": "offrir 虽以 -ir 结尾，现在时却用类似 -er 的词尾：je m’offre。s’offrir quelque chose 中 se 是间接宾语，因此 elles se sont offert des fleurs 不配合；les fleurs qu’elles se sont offertes 中 fleurs 提前，offertes 与之配合。",
+      "contrastIds": [
+        "soffrir-objects"
+      ],
+      "present": {
+        "statement": {
+          "fr": "Elles s’offrent des fleurs.",
+          "en": "They give each other flowers."
+        },
+        "negative": {
+          "fr": "Elles ne s’offrent pas de fleurs.",
+          "en": "They do not give each other flowers."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’offrent des fleurs ?",
+          "en": "Do they give each other flowers?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles s’offraient des fleurs.",
+          "en": "They used to give each other flowers."
+        },
+        "negative": {
+          "fr": "Elles ne s’offraient pas de fleurs.",
+          "en": "They did not use to give each other flowers."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’offraient des fleurs ?",
+          "en": "Did they use to give each other flowers?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont offert des fleurs.",
+          "en": "They gave each other flowers."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas offert de fleurs.",
+          "en": "They did not give each other flowers."
+        },
+        "question": {
+          "fr": "Se sont-elles offert des fleurs ?",
+          "en": "Did they give each other flowers?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Offre-toi une pause !",
+          "en": "Treat yourself to a break!"
+        },
+        "negative": {
+          "fr": "Ne t’offre pas un voyage trop cher !",
+          "en": "Do not treat yourself to an overly expensive trip!"
+        },
+        "note": "Affirmative commands attach toi / nous / vous after the verb. Negative commands keep te / nous / vous before it."
+      }
+    },
+    {
+      "key": "seReveiller",
+      "infinitive": "se réveiller",
+      "ipa": "/sə ʁe.ve.je/",
+      "meaning": "to wake up",
+      "meaningZh": "醒来",
+      "type": "essential",
+      "lexicalStatus": "lexicalized",
+      "agreementMode": "subject",
+      "agreementTitle": "Agree with the subject in this use",
+      "agreementExplanation": "In the ordinary meaning taught here, the pronominal participle agrees with the subject.",
+      "agreementExplanationZh": "在这里所教的用法中，过去分词随主语的性、数变化。",
+      "participle": "réveillé",
+      "specialNote": "Se réveiller means wake up; se lever means get up or leave the bed. Compare réveiller quelqu’un, wake someone, with se réveiller, wake up. Keep é and ill; nous nous réveillions and vous vous réveilliez retain the imperfect/subjunctive i.",
+      "specialNoteZh": "se réveiller 是“醒来”，se lever 是“起床”：醒了不一定已经起床。réveiller quelqu’un 表示“叫醒某人”。注意复数未完成过去时和虚拟式的拼写：nous nous réveillions、vous vous réveilliez。",
+      "present": {
+        "statement": {
+          "fr": "Elles se réveillent à sept heures.",
+          "en": "They wake up at seven."
+        },
+        "negative": {
+          "fr": "Elles ne se réveillent pas à sept heures.",
+          "en": "They do not wake up at seven."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se réveillent à sept heures ?",
+          "en": "Do they wake up at seven?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles se réveillaient à sept heures.",
+          "en": "They used to wake up at seven."
+        },
+        "negative": {
+          "fr": "Elles ne se réveillaient pas à sept heures.",
+          "en": "They did not use to wake up at seven."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se réveillaient à sept heures ?",
+          "en": "Did they use to wake up at seven?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont réveillées à sept heures.",
+          "en": "They woke up at seven."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas réveillées à sept heures.",
+          "en": "They did not wake up at seven."
+        },
+        "question": {
+          "fr": "Se sont-elles réveillées à sept heures ?",
+          "en": "Did they wake up at seven?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Réveille-toi, il est sept heures !",
+          "en": "Wake up, it’s seven!"
+        },
+        "negative": {
+          "fr": "Ne te réveille pas trop tôt demain !",
+          "en": "Do not wake up too early tomorrow!"
+        },
+        "note": "Affirmative commands attach toi / nous / vous after the verb. Negative commands keep te / nous / vous before it."
+      }
+    },
+    {
+      "key": "sEnerver",
+      "infinitive": "s’énerver",
+      "ipa": "/se.nɛʁ.ve/",
+      "meaning": "to get annoyed / worked up",
+      "meaningZh": "烦躁；生气；激动起来",
+      "type": "essential",
+      "lexicalStatus": "lexicalized",
+      "agreementMode": "subject",
+      "agreementTitle": "Agree with the subject in this use",
+      "agreementExplanation": "In the ordinary meaning taught here, the pronominal participle agrees with the subject.",
+      "agreementExplanationZh": "在这里所教的用法中，过去分词随主语的性、数变化。",
+      "participle": "énervé",
+      "specialNote": "Compare ce bruit m’énerve, this noise annoys me, with je m’énerve, I get worked up. Keep é. Ne t’énerve pas ! is a common reassuring command. Affirmative commands such as énerve-toi need a special context.",
+      "specialNoteZh": "Ce bruit m’énerve 是“这个噪音使我烦躁”；Je m’énerve 是“我烦躁起来”。常用安抚语 Ne t’énerve pas ! 表示“别着急／别生气”。肯定命令式很少用，需要特定语境。",
+      "present": {
+        "statement": {
+          "fr": "Elles s’énervent à cause du bruit.",
+          "en": "They get annoyed because of the noise."
+        },
+        "negative": {
+          "fr": "Elles ne s’énervent pas à cause du bruit.",
+          "en": "They do not get annoyed because of the noise."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’énervent à cause du bruit ?",
+          "en": "Do they get annoyed because of the noise?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles s’énervaient à cause du bruit.",
+          "en": "They used to get annoyed because of the noise."
+        },
+        "negative": {
+          "fr": "Elles ne s’énervaient pas à cause du bruit.",
+          "en": "They did not use to get annoyed because of the noise."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’énervaient à cause du bruit ?",
+          "en": "Did they use to get annoyed because of the noise?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont énervées à cause du bruit.",
+          "en": "They got annoyed because of the noise."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas énervées à cause du bruit.",
+          "en": "They did not get annoyed because of the noise."
+        },
+        "question": {
+          "fr": "Se sont-elles énervées à cause du bruit ?",
+          "en": "Did they get annoyed because of the noise?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Pour cette scène, énerve-toi contre le personnage !",
+          "en": "For this scene, get angry with the character!"
+        },
+        "negative": {
+          "fr": "Ne t’énerve pas pour si peu !",
+          "en": "Do not get worked up over so little!"
+        },
+        "note": "The affirmative is for acting a scene; the reassuring negative is much more common."
+      }
+    },
+    {
+      "key": "sAmuser",
+      "infinitive": "s’amuser",
+      "ipa": "/sa.my.ze/",
+      "meaning": "to have fun / enjoy oneself",
+      "meaningZh": "玩得开心；消遣",
+      "type": "essential",
+      "lexicalStatus": "lexicalized",
+      "agreementMode": "subject",
+      "agreementTitle": "Agree with the subject in this use",
+      "agreementExplanation": "In the ordinary meaning taught here, the pronominal participle agrees with the subject.",
+      "agreementExplanationZh": "在这里所教的用法中，过去分词随主语的性、数变化。",
+      "participle": "amusé",
+      "specialNote": "Compare amuser quelqu’un, entertain someone, with s’amuser, have fun. Use s’amuser à + infinitive for an enjoyable activity and s’amuser de quelque chose for finding something amusing. Its opposite is s’ennuyer, be bored.",
+      "specialNoteZh": "amuser quelqu’un 是“逗某人开心”；s’amuser 是“自己玩得开心”。s’amuser à faire quelque chose 表示“以做某事为乐”；s’amuser de quelque chose 表示“觉得某事好玩”。反义词是 s’ennuyer（感到无聊）。",
+      "present": {
+        "statement": {
+          "fr": "Elles s’amusent pendant la fête.",
+          "en": "They have fun during the party."
+        },
+        "negative": {
+          "fr": "Elles ne s’amusent pas pendant la fête.",
+          "en": "They do not have fun during the party."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’amusent pendant la fête ?",
+          "en": "Do they have fun during the party?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles s’amusaient pendant la fête.",
+          "en": "They used to have fun during the party."
+        },
+        "negative": {
+          "fr": "Elles ne s’amusaient pas pendant la fête.",
+          "en": "They did not use to have fun during the party."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles s’amusaient pendant la fête ?",
+          "en": "Did they use to have fun during the party?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Elles se sont amusées pendant la fête.",
+          "en": "They had fun during the party."
+        },
+        "negative": {
+          "fr": "Elles ne se sont pas amusées pendant la fête.",
+          "en": "They did not have fun during the party."
+        },
+        "question": {
+          "fr": "Se sont-elles amusées pendant la fête ?",
+          "en": "Did they have fun during the party?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Amuse-toi bien !",
+          "en": "Have fun!"
+        },
+        "negative": {
+          "fr": "Ne t’amuse pas à cacher les clés !",
+          "en": "Do not play games hiding the keys!"
+        },
+        "note": "Affirmative commands attach toi / nous / vous after the verb. Negative commands keep te / nous / vous before it."
+      }
+    },
+    {
+      "key": "seDevelopper",
+      "infinitive": "se développer",
+      "ipa": "/sə de.və.lɔ.pe/",
+      "meaning": "to develop / grow",
+      "meaningZh": "发展；成长；壮大",
+      "type": "essential",
+      "lexicalStatus": "lexicalized",
+      "agreementMode": "subject",
+      "agreementTitle": "Agree with the subject in this use",
+      "agreementExplanation": "In the ordinary meaning taught here, the pronominal participle agrees with the subject.",
+      "agreementExplanationZh": "在这里所教的用法中，过去分词随主语的性、数变化。",
+      "participle": "développé",
+      "specialNote": "Se développer describes growth or development: une entreprise se développe, des compétences se développent. Compare développer une idée, develop an idea, with l’idée se développe, the idea develops. Keep é and both p letters.",
+      "specialNoteZh": "se développer 表示自身“发展、成长”：une entreprise se développe（企业发展），des compétences se développent（能力得到发展）。développer une idée 是“展开一个想法”；l’idée se développe 是“想法逐渐成形”。保留 é 和双写 pp。",
+      "present": {
+        "statement": {
+          "fr": "Ces compétences se développent avec la pratique.",
+          "en": "These skills develop with practice."
+        },
+        "negative": {
+          "fr": "Ces compétences ne se développent pas sans pratique.",
+          "en": "These skills do not develop without practice."
+        },
+        "question": {
+          "fr": "Comment ces compétences se développent-elles ?",
+          "en": "How do these skills develop?"
+        }
+      },
+      "imperfect": {
+        "statement": {
+          "fr": "Elles se développaient grâce à la pratique.",
+          "en": "They used to develop through practice."
+        },
+        "negative": {
+          "fr": "Elles ne se développaient pas grâce à la pratique.",
+          "en": "They did not use to develop through practice."
+        },
+        "question": {
+          "fr": "Est-ce qu’elles se développaient grâce à la pratique ?",
+          "en": "Did they use to develop through practice?"
+        }
+      },
+      "passeCompose": {
+        "statement": {
+          "fr": "Ces compétences se sont développées avec la pratique.",
+          "en": "These skills developed with practice."
+        },
+        "negative": {
+          "fr": "Ces compétences ne se sont pas développées avec la pratique.",
+          "en": "These skills did not develop with practice."
+        },
+        "question": {
+          "fr": "Ces compétences se sont-elles développées avec la pratique ?",
+          "en": "Did these skills develop with practice?"
+        }
+      },
+      "imperative": {
+        "statement": {
+          "fr": "Développe-toi à ton rythme !",
+          "en": "Develop at your own pace!"
+        },
+        "negative": {
+          "fr": "Ne te développe pas au détriment des autres !",
+          "en": "Do not grow at others’ expense!"
+        },
+        "note": "Affirmative commands attach toi / nous / vous after the verb. Negative commands keep te / nous / vous before it."
+      }
+    },
     {
       key: "seConcentrer",
       infinitive: "se concentrer sur",
@@ -967,17 +1514,20 @@
       sourceInfinitive: seed.sourceInfinitive || seed.infinitive,
       ipa: infinitiveIpa,
       meaning: seed.meaning,
+      meaningZh: seed.meaningZh || chineseVerbNotes[seed.key]?.meaning || "",
       type: seed.type,
       secondaryTypes: seed.secondaryTypes || [],
       lexicalStatus: seed.lexicalStatus,
       agreementMode: seed.agreementMode,
       agreementTitle: seed.agreementTitle,
       agreementExplanation: seed.agreementExplanation,
+      agreementExplanationZh: seed.agreementExplanationZh || agreementModes[seed.agreementMode].explanationZh,
       pronunciationHighlights: seed.pronunciationHighlights
         || (sourceItem && sourceItem.presentHighlights)
         || (sharedHighlights && sharedHighlights[seed.key])
         || [],
       specialNote: seed.specialNote || "",
+      specialNoteZh: seed.specialNoteZh || chineseVerbNotes[seed.key]?.note || "",
       contrastIds: seed.contrastIds || [],
       participle,
       participleIpa,

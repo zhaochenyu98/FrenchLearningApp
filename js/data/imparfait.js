@@ -33,55 +33,64 @@
       id: "etre-stem",
       kind: "stem",
       title: "Être has the special stem ét-",
-      note: "Être does not use nous sommes. Its imparfait forms use ét-: j’étais, nous étions, ils étaient."
+      note: "Être does not use nous sommes. Its imparfait forms use ét-: j’étais, nous étions, ils étaient.",
+      noteZh: "être 的未完成过去时用特殊词干 ét-，再加常规词尾。"
     }),
     "etre-t": Object.freeze({
       id: "etre-t",
       kind: "pronunciation",
       title: "The t in étions / étiez stays /t/",
-      note: "Say nous étions /nu.z‿e.tjɔ̃/ and vous étiez /vu.z‿e.tje/. The liaison from nous or vous is /z/; the t in the verb is still /t/, not /d/."
+      note: "Say nous étions /nu.z‿e.tjɔ̃/ and vous étiez /vu.z‿e.tje/. The liaison from nous or vous is /z/; the t in the verb is still /t/, not /d/.",
+      noteZh: "nous 或 vous 的词尾在这里联诵成 /z/，但 étions 和 étiez 里的 t 仍读 /t/。"
     }),
     "soft-g": Object.freeze({
       id: "soft-g",
       kind: "spelling",
       title: "-ger keeps the soft g sound",
-      note: "Keep e before -ais, -ait, and -aient, but drop it before -ions and -iez: je mangeais, nous mangions."
+      note: "Keep e before -ais, -ait, and -aient, but drop it before -ions and -iez: je mangeais, nous mangions.",
+      noteZh: "-ger 动词在 -ais、-ait、-aient 前保留 e，让 g 读 /ʒ/。在 -ions、-iez 前直接写 g。"
     }),
     "soft-c": Object.freeze({
       id: "soft-c",
       kind: "spelling",
       title: "-cer keeps the soft c sound",
-      note: "Use ç before -ais, -ait, and -aient, but c before -ions and -iez: je commençais, nous commencions."
+      note: "Use ç before -ais, -ait, and -aient, but c before -ions and -iez: je commençais, nous commencions.",
+      noteZh: "-cer 动词在 -ais、-ait、-aient 前写 ç，让 c 读 /s/。在 -ions、-iez 前直接写 c。"
     }),
     "double-written-i": Object.freeze({
       id: "double-written-i",
       kind: "spelling",
       title: "Keep both written i letters",
-      note: "When the stem ends in i, -ions and -iez create two written i letters: nous étudiions, nous nous mariions."
+      note: "When the stem ends in i, -ions and -iez create two written i letters: nous étudiions, nous nous mariions.",
+      noteZh: "词干以 i 结尾时，接 -ions 或 -iez 要保留两个 i。"
     }),
     "y-plus-i": Object.freeze({
       id: "y-plus-i",
       kind: "spelling",
       title: "Keep y + i in nous / vous",
-      note: "The i from -ions or -iez remains after y: nous voyions, vous voyiez, nous nous ennuyions."
+      note: "The i from -ions or -iez remains after y: nous voyions, vous voyiez, nous nous ennuyions.",
+      noteZh: "词干以 y 结尾时，nous 和 vous 的词尾仍保留 i，拼作 yi。"
     }),
     "ill-plus-i": Object.freeze({
       id: "ill-plus-i",
       kind: "spelling",
       title: "Keep the i after ill",
-      note: "Do not copy the present ending: nous travaillions and nous nous habillions retain the imperfect i."
+      note: "Do not copy the present ending: nous travaillions and nous nous habillions retain the imperfect i.",
+      noteZh: "词干以 ill 结尾时，仍写上未完成过去时词尾 -ions / -iez 的 i。"
     }),
     "gn-plus-i": Object.freeze({
       id: "gn-plus-i",
       kind: "spelling",
       title: "Keep the i after gn",
-      note: "The imperfect i remains after gn: nous gagnions and nous nous baignions."
+      note: "The imperfect i remains after gn: nous gagnions and nous nous baignions.",
+      noteZh: "词干以 gn 结尾时，仍写上未完成过去时词尾 -ions / -iez 的 i。"
     }),
     "present-nous-stem": Object.freeze({
       id: "present-nous-stem",
       kind: "stem",
       title: "Return to the present nous stem",
-      note: "A present-tense spelling change can disappear in the imparfait because the stem comes from the nous form."
+      note: "A present-tense spelling change can disappear in the imparfait because the stem comes from the nous form.",
+      noteZh: "从现在时 nous 的形式取词干，所以其他人称在现在时的拼写变化有时会消失。"
     })
   });
 
@@ -316,6 +325,8 @@
   });
 
   const ipaVerbFormOverrides = Object.freeze({
+    sOffrir: Object.freeze({ nous: "ɔfʁijɔ̃", vous: "ɔfʁije" }),
+    seRencontrer: Object.freeze({ nous: "ʁɑ̃kɔ̃tʁijɔ̃", vous: "ʁɑ̃kɔ̃tʁije" }),
     seConcentrer: Object.freeze({ nous: "kɔ̃sɑ̃tʁijɔ̃", vous: "kɔ̃sɑ̃tʁije" }),
     tuer: Object.freeze({ nous: "tyjɔ̃", vous: "tyje" }),
     essayer: Object.freeze({

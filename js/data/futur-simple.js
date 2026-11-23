@@ -13,67 +13,80 @@
     "infinitive-stem": Object.freeze({
       id: "infinitive-stem",
       title: "Most -er and -ir verbs keep the infinitive",
-      note: "Add -ai, -as, -a, -ons, -ez, or -ont to the infinitive: parler → je parlerai; finir → nous finirons."
+      note: "Add -ai, -as, -a, -ons, -ez, or -ont to the infinitive: parler → je parlerai; finir → nous finirons.",
+      noteZh: "多数 -er 和 -ir 动词直接在不定式后加简单将来时的词尾。"
     }),
     "drop-final-e": Object.freeze({
       id: "drop-final-e",
       title: "Infinitives ending in -e drop that final e",
-      note: "Remove only the final written e, then add the future ending: attendre → attendr- → j’attendrai; écrire → écrir- → nous écrirons."
+      note: "Remove only the final written e, then add the future ending: attendre → attendr- → j’attendrai; écrire → écrir- → nous écrirons.",
+      noteZh: "不定式以 -re 结尾时，只去掉最后的 e，再加简单将来时的词尾。"
     }),
     "irregular-stem": Object.freeze({
       id: "irregular-stem",
       title: "High-frequency verbs can use a special future stem",
-      note: "Memorize forms such as ser-, aur-, ir-, fer-, viendr-, pourr-, voudr-, saur-, verr-, mourr-, faudr-, and pleuvr-. The endings stay regular."
+      note: "Memorize forms such as ser-, aur-, ir-, fer-, viendr-, pourr-, voudr-, saur-, verr-, mourr-, faudr-, and pleuvr-. The endings stay regular.",
+      noteZh: "être、avoir、aller 等常用动词的将来时词干需要单独记，词尾仍按常规。"
     }),
     "e-to-grave": Object.freeze({
       id: "e-to-grave",
       title: "Some -er verbs change e to è",
-      note: "The stem change appears in every future person: acheter → achèter-, lever → lèver-, promener → promèner-."
+      note: "The stem change appears in every future person: acheter → achèter-, lever → lèver-, promener → promèner-.",
+      noteZh: "acheter、lever、promener 等动词的将来时词干用 è，所有人称都保留。"
     }),
     "double-consonant": Object.freeze({
       id: "double-consonant",
       title: "The appeler family doubles the l",
-      note: "Keep appeller- / rappeller- throughout the future: je m’appellerai, je me rappellerai, nous nous rappellerons."
+      note: "Keep appeller- / rappeller- throughout the future: je m’appellerai, je me rappellerai, nous nous rappellerons.",
+      noteZh: "appeler 和 rappeler 的将来时词干写双 l，所有人称都保留。"
     }),
     "ayer-optional": Object.freeze({
       id: "ayer-optional",
       title: "-ayer verbs allow two future spellings",
-      note: "This app changes y to i in essayer and payer: j’essaierai, je paierai. Keeping y is also accepted: j’essayerai, je payerai."
+      note: "This app changes y to i in essayer and payer: j’essaierai, je paierai. Keeping y is also accepted: j’essayerai, je payerai.",
+      noteZh: "essayer、payer 的将来时词干可以把 y 改成 i，也可以保留 y。"
     }),
     "y-to-i": Object.freeze({
       id: "y-to-i",
       title: "-uyer changes y to i",
-      note: "S’ennuyer uses ennuier- before every future ending: je m’ennuierai, nous nous ennuierons."
+      note: "S’ennuyer uses ennuier- before every future ending: je m’ennuierai, nous nous ennuierons.",
+      noteZh: "s’ennuyer 的将来时词干把 y 改成 i，所有人称都用 ennuier-。"
     }),
     "completer-spelling": Object.freeze({
       id: "completer-spelling",
       title: "Compléter has two accepted spellings",
-      note: "This app uses traditional compléter-: je compléterai. Rectified complèter- is also accepted: je complèterai."
+      note: "This app uses traditional compléter-: je compléterai. Rectified complèter- is also accepted: je complèterai.",
+      noteZh: "compléter 的传统词干写 compléter-，也可用修订拼写 complèter-。"
     }),
     "preferer-spelling": Object.freeze({
       id: "preferer-spelling",
       title: "Préférer has two accepted spellings",
-      note: "This app uses the traditional préférer- forms: je préférerai. The rectified spelling je préfèrerai is also accepted."
+      note: "This app uses the traditional préférer- forms: je préférerai. The rectified spelling je préfèrerai is also accepted.",
+      noteZh: "préférer 的传统词干写 préférer-，也可用修订拼写 préfèrer-。"
     }),
     "inquieter-spelling": Object.freeze({
       id: "inquieter-spelling",
       title: "S’inquiéter has two accepted future spellings",
-      note: "This app uses the traditional inquiéter- forms: je m’inquiéterai. The rectified spelling je m’inquièterai is also accepted."
+      note: "This app uses the traditional inquiéter- forms: je m’inquiéterai. The rectified spelling je m’inquièterai is also accepted.",
+      noteZh: "s’inquiéter 的传统词干写 inquiéter-，也可用修订拼写 inquièter-，并保留相应的反身代词。"
     }),
     "pronominal-order": Object.freeze({
       id: "pronominal-order",
       title: "Keep the reflexive pronoun before the future verb",
-      note: "Use me, te, se, nous, vous, se before the conjugated form: je me laverai; nous nous verrons; elles se souviendront."
+      note: "Use me, te, se, nous, vous, se before the conjugated form: je me laverai; nous nous verrons; elles se souviendront.",
+      noteZh: "反身代词随主语变化，仍放在变位后的将来时动词前。"
     }),
     "impersonal-only": Object.freeze({
       id: "impersonal-only",
       title: "Impersonal expressions keep a fixed subject",
-      note: "Most entries use il: il faudra, il y aura, il fera, il sera, il pleuvra. The expression ça fait also keeps ça in the future: ça fera."
+      note: "Most entries use il: il faudra, il y aura, il fera, il sera, il pleuvra. The expression ça fait also keeps ça in the future: ça fera.",
+      noteZh: "无人称表达保留固定主语，多数用 il。ça fait 对应的将来时保留 ça。"
     }),
     "future-pronunciation": Object.freeze({
       id: "future-pronunciation",
       title: "The endings have a small set of sounds",
-      note: "-ai and -ez end in /e/; -as and -a end in /a/; -ons and -ont end in /ɔ̃/. Final written s and t are silent."
+      note: "-ai and -ez end in /e/; -as and -a end in /a/; -ons and -ont end in /ɔ̃/. Final written s and t are silent.",
+      noteZh: "-ai 和 -ez 读 /e/，-as 和 -a 读 /a/，-ons 和 -ont 读 /ɔ̃/，词尾的 s 和 t 不发音。"
     })
   });
 

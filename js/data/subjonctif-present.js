@@ -7,16 +7,43 @@
   const endings = Object.freeze({ je: "e", tu: "es", il: "e", elle: "e", on: "e", ça: "e", nous: "ions", vous: "iez", ils: "ent", elles: "ent" });
   const alignedPairs = Object.freeze([ ["je", "nous"], ["tu", "vous"], ["il", "ils"], ["elle", "elles"] ].map(Object.freeze));
   const ruleCatalog = Object.freeze(Object.fromEntries([
-    ["formation", "Present stems + subjunctive endings", "Usually remove -ent from present ils for je, tu, il/elle/on, ils/elles. For nous and vous, remove -ons from present nous and add -ions or -iez. The other endings are -e, -es, -e, -ent."],
-    ["two-stems", "Watch the two stems", "Venir gives que je vienne but que nous venions; prendre gives que je prenne but que nous prenions. The nous/vous stem also restores the spelling in que nous achetions and que vous préfériez."],
-    ["irregular", "Learn the exceptional forms", "Memorize être, avoir, aller, faire, pouvoir, savoir, vouloir, valoir, and falloir: que je sois, que j’aie, que j’aille, que je fasse, que je puisse, que je sache, que je veuille, qu’il vaille, qu’il faille."],
-    ["ger-cer", "No extra e or cedilla before i", "Keep g and c before -ions/-iez: que nous mangions, que vous bougiez, que nous commencions. The added e in mangeons and the ç in commençons are unnecessary before i."],
-    ["written-i", "Keep i after i or y", "Write que nous étudiions, que nous nous mariions, que vous voyiez, and que nous nous ennuyions. The i in -ions/-iez remains even after i or y."],
-    ["ayer-optional", "Two accepted -ayer spellings", "This app uses que je paie and que j’essaie; que je paye and que j’essaye are also accepted. The nous/vous forms keep y: que nous payions, que vous essayiez."],
-    ["pronominal-order", "Keep the reflexive pronoun", "Use que je me lave, que je m’habille, and que nous nous souvenions. Negation surrounds the reflexive pronoun and verb: que je ne me lave pas, que je ne m’habille pas."],
-    ["impersonal-only", "Keep natural impersonal subjects", "Use qu’il faille, qu’il pleuve, qu’il y ait, qu’il s’agisse, qu’il soit, and qu’il vaille mieux. Faire expressions use qu’il fasse or que ça fasse."],
-    ["pronunciation", "Silent endings and plural /j/", "-e, -es, and -ent are normally silent. Listen for /jɔ̃/ and /je/ in nous/vous. Some forms sound like the indicative but are spelled differently: il voit → qu’il voie."]
-  ].map(([id, title, note]) => [id, Object.freeze({ id, title, note })])));
+    ["formation", "Present stems + subjunctive endings",
+      "Usually remove -ent from present ils for je, tu, il/elle/on, ils/elles. For nous and vous, remove -ons from present nous and add -ions or -iez. The other endings are -e, -es, -e, -ent.",
+      "通常 je、tu、il/elle/on 和 ils/elles 从现在时 ils 去掉 -ent 取词干。Nous、vous 从现在时 nous 去掉 -ons 取词干，再加 -ions、-iez。"
+    ],
+    ["two-stems", "Watch the two stems",
+      "Venir gives que je vienne but que nous venions; prendre gives que je prenne but que nous prenions. The nous/vous stem also restores the spelling in que nous achetions and que vous préfériez.",
+      "同一个动词可能有两个词干。看 nous 和 vous 时，要回到现在时 nous 的形式取词干，也要注意原来的拼写。"
+    ],
+    ["irregular", "Learn the exceptional forms",
+      "Memorize être, avoir, aller, faire, pouvoir, savoir, vouloir, valoir, and falloir: que je sois, que j’aie, que j’aille, que je fasse, que je puisse, que je sache, que je veuille, qu’il vaille, qu’il faille.",
+      "être、avoir、aller 等常用动词的虚拟式有特殊形式，需要单独记。"
+    ],
+    ["ger-cer", "No extra e or cedilla before i",
+      "Keep g and c before -ions/-iez: que nous mangions, que vous bougiez, que nous commencions. The added e in mangeons and the ç in commençons are unnecessary before i.",
+      "-ions、-iez 已经以 i 开头，前面的 g 和 c 保持原写法，无需另加 e 或写 ç。"
+    ],
+    ["written-i", "Keep i after i or y",
+      "Write que nous étudiions, que nous nous mariions, que vous voyiez, and que nous nous ennuyions. The i in -ions/-iez remains even after i or y.",
+      "词干末尾已有 i 或 y 时，也要把 -ions、-iez 里的 i 写出来。"
+    ],
+    ["ayer-optional", "Two accepted -ayer spellings",
+      "This app uses que je paie and que j’essaie; que je paye and que j’essaye are also accepted. The nous/vous forms keep y: que nous payions, que vous essayiez.",
+      "payer、essayer 的部分人称允许 i 和 y 两种写法。nous、vous 的词干保留 y。"
+    ],
+    ["pronominal-order", "Keep the reflexive pronoun",
+      "Use que je me lave, que je m’habille, and que nous nous souvenions. Negation surrounds the reflexive pronoun and verb: que je ne me lave pas, que je ne m’habille pas.",
+      "que 后保留主语和反身代词。否定时，ne…pas 把反身代词和变位动词一起包在中间。"
+    ],
+    ["impersonal-only", "Keep natural impersonal subjects",
+      "Use qu’il faille, qu’il pleuve, qu’il y ait, qu’il s’agisse, qu’il soit, and qu’il vaille mieux. Faire expressions use qu’il fasse or que ça fasse.",
+      "无人称词组保留固定主语。que 遇到 il 写成 qu’il，遇到 ça 时保留 que。"
+    ],
+    ["pronunciation", "Silent endings and plural /j/",
+      "-e, -es, and -ent are normally silent. Listen for /jɔ̃/ and /je/ in nous/vous. Some forms sound like the indicative but are spelled differently: il voit → qu’il voie.",
+      "-e、-es、-ent 通常不发音。留意 nous、vous 的 /jɔ̃/、/je/。有些直陈式和虚拟式读音相同，拼写不同。"
+    ]
+  ].map(([id, title, note, noteZh]) => [id, Object.freeze({ id, title, note, noteZh })])));
 
   // [short stem, nous/vous stem, short IPA, nous/vous IPA].
   const stemOverrides = Object.freeze({
@@ -60,7 +87,8 @@
     // Glides must return to vowels before the subjunctive plural /j/.
     const ipaOverrides = { adorer: "adɔʁ", jouer: "ʒu", seMarier: "maʁi", tuer: "ty" };
     // Keep /i/ after the stop-plus-r cluster before the plural /j/ in concentrions.
-    let ipa = source.key === "seConcentrer" && person === "nous" ? "kɔ̃sɑ̃tʁi" : ipaOverrides[source.key];
+    const clusterPluralIpa = { seConcentrer: "kɔ̃sɑ̃tʁi", seRencontrer: "ʁɑ̃kɔ̃tʁi", sOffrir: "ɔfʁi" };
+    let ipa = person === "nous" && clusterPluralIpa[source.key] || ipaOverrides[source.key];
     if (!ipa) {
       const raw = (row.ipa || verbPhraseIpa[row.full] || "").replace(/[/.\s‿]/gu, "");
       const vowel = vowelSpelling(baseInfinitive(source));
@@ -128,7 +156,7 @@
       const form = override ? override.forms[personIndex[pronoun]] : stem.stem + endings[pronoun];
       // Retain the lexical /j/ before the plural ending in cueillir verbs and rire.
       const core = override ? override.ipa[personIndex[pronoun]]
-        : (stem.ipa + (plural ? pronoun === "nous" ? "jɔ̃" : "je" : "")).replace(/jj/gu, stem.stem.endsWith("cueill") || source.key === "rire" ? "jj" : "j");
+        : (stem.ipa + (plural ? pronoun === "nous" ? "jɔ̃" : "je" : "")).replace(/jj/gu, stem.stem.endsWith("cueill") || ["rire", "seReveiller"].includes(source.key) ? "jj" : "j");
       const full = withQue(clauseFor(source, pronoun, form));
       return Object.freeze({ pronoun, form, full, speech: full, ipa: rowIpa(source, pronoun, core) });
     });

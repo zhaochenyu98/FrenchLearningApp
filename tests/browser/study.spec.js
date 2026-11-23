@@ -32,6 +32,38 @@ test.afterEach(async ({ page }) => {
   await expect(page.locator(".inline-error-card")).toHaveCount(0);
 });
 
+test("pronominal teaching includes Chinese meanings and agreement explanations", async ({ page }) => {
+  await search(page, "Pronominal agreement");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Pronominal agreement" }).click();
+  const guide = page.locator('[data-study-section="pronominal-agreement"]');
+  await expect(guide).toContainText("自反和相互——直宾配合，间宾不配合");
+  await expect(guide).toContainText("若直接宾语在后面，则不配合");
+  await expect(page.locator('#pronominalAgreementGrid [data-contrast="soffrir-objects"]')).toContainText("Les fleurs qu’elles se sont offertes.");
+  await expect(page.locator('#pronominalAgreementGrid [data-contrast="se-donner-objects"] [lang="zh-Hans"]')).toBeVisible();
+
+  await search(page, "Pronominal verb types");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Pronominal verb types" }).click();
+  await expect(page.locator('#pronominalOverviewGrid .pronominal-zh-note[lang="zh-Hans"]')).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("new pronominal verbs expose correct recipient agreement and Chinese notes", async ({ page }) => {
+  await selectTopic(page, "pronominal");
+  for (const [label, id, sentence] of [
+    ["se donner", "sedonner", "Elles se sont donné des conseils."],
+    ["s’offrir", "soffrir", "Elles se sont offert des fleurs."],
+    ["se réveiller", "sereveiller", "Elles se sont réveillées à sept heures."]
+  ]) {
+    await search(page, `${label} pronominal`);
+    await page.locator("#globalSearchResults button").filter({ hasText: `${label} · Pronominal verb` }).click();
+    const card = page.locator(`#pronominal-verb-${id}`);
+    await expect(card).toHaveAttribute("open", "");
+    await expect(card.locator('.pronominal-examples-row').filter({ hasText: "Passé composé" })).toContainText(sentence);
+    await expect(card.locator('.pronominal-special-note .pronominal-zh-note')).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("initial content is bounded; search creates a deferred destination only once", async ({ page }) => {
   expect(await page.locator("*").count()).toBeLessThan(15000);
   await expect(page.locator("#futur-simple-finir")).toHaveCount(0);

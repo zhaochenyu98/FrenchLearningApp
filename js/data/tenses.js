@@ -1,3 +1,13 @@
+    const avoirAgreementExamples = [
+      { label: "COD after the participle", fr: "J’ai écrit ces lettres.", en: "I wrote these letters." },
+      { label: "Feminine plural COD", fr: "Ces lettres, je les ai écrites.", en: "These letters, I wrote them." },
+      { label: "Feminine singular COD", fr: "Cette lettre, je l’ai écrite.", en: "This letter, I wrote it." },
+      { label: "Masculine singular COD", fr: "Ce message, je l’ai écrit.", en: "This message, I wrote it." },
+      { label: "Masculine plural COD", fr: "Ces messages, je les ai écrits.", en: "These messages, I wrote them." },
+      { label: "Relative que refers to les lettres", fr: "Voici les lettres que j’ai écrites.", en: "Here are the letters I wrote." },
+      { label: "COI before the auxiliary", fr: "Je leur ai écrit.", en: "I wrote to them." }
+    ];
+
     const passeComposeGroups = [
       {
         key: "er",
@@ -1668,6 +1678,167 @@
         },
         verbs: [
           {
+            "verbId": "seRencontrer",
+            "infinitive": "se rencontrer",
+            "infinitiveIpa": "/sə ʁɑ̃.kɔ̃.tʁe/",
+            "meaning": "to meet each other",
+            "auxiliary": "être",
+            "pastParticiple": "rencontré",
+            "pastParticipleIpa": "/ʁɑ̃.kɔ̃.tʁe/",
+            "pattern": "se rencontrer → rencontré",
+            "note": "Reciprocal meeting normally uses a plural subject: nous nous rencontrons. Singular reflexive forms such as je me rencontre are unusual and introspective; use je rencontre Paul for I meet Paul. Compare se voir, see each other, with se rencontrer, meet or first get acquainted.",
+            "statement": {
+              "fr": "Elles se sont rencontrées à la gare.",
+              "en": "They met at the station."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas rencontrées à la gare.",
+              "en": "They did not meet at the station."
+            },
+            "question": {
+              "fr": "Se sont-elles rencontrées à la gare ?",
+              "en": "Did they meet at the station?"
+            }
+          },
+          {
+            "verbId": "seDonner",
+            "infinitive": "se donner",
+            "infinitiveIpa": "/sə dɔ.ne/",
+            "meaning": "to give oneself / each other",
+            "auxiliary": "être",
+            "pastParticiple": "donné",
+            "pastParticipleIpa": "/dɔ.ne/",
+            "pattern": "se donner → donné",
+            "note": "This entry teaches se donner quelque chose: donner quelque chose à quelqu’un makes se indirect. Elles se sont donné des conseils has no subject agreement. A preceding direct object does agree: les idées qu’elles se sont données. The different se donner à une cause means devote oneself and can take subject agreement.",
+            "statement": {
+              "fr": "Elles se sont donné des conseils.",
+              "en": "They gave each other advice."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas donné de conseils.",
+              "en": "They did not give each other advice."
+            },
+            "question": {
+              "fr": "Se sont-elles donné des conseils ?",
+              "en": "Did they give each other advice?"
+            }
+          },
+          {
+            "verbId": "sOffrir",
+            "infinitive": "s’offrir",
+            "infinitiveIpa": "/sɔ.fʁiʁ/",
+            "meaning": "to treat oneself / give each other",
+            "auxiliary": "être",
+            "pastParticiple": "offert",
+            "pastParticipleIpa": "/ɔ.fɛʁ/",
+            "pattern": "s’offrir → offert",
+            "note": "Offrir takes -er-like present endings: je m’offre, nous nous offrons. This entry teaches s’offrir quelque chose: se is indirect, so elles se sont offert des fleurs has no subject agreement. A preceding direct object agrees: les fleurs qu’elles se sont offertes. S’offrir à quelqu’un is a different construction.",
+            "statement": {
+              "fr": "Elles se sont offert des fleurs.",
+              "en": "They gave each other flowers."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas offert de fleurs.",
+              "en": "They did not give each other flowers."
+            },
+            "question": {
+              "fr": "Se sont-elles offert des fleurs ?",
+              "en": "Did they give each other flowers?"
+            }
+          },
+          {
+            "verbId": "seReveiller",
+            "infinitive": "se réveiller",
+            "infinitiveIpa": "/sə ʁe.ve.je/",
+            "meaning": "to wake up",
+            "auxiliary": "être",
+            "pastParticiple": "réveillé",
+            "pastParticipleIpa": "/ʁe.ve.je/",
+            "pattern": "se réveiller → réveillé",
+            "note": "Se réveiller means wake up; se lever means get up or leave the bed. Compare réveiller quelqu’un, wake someone, with se réveiller, wake up. Keep é and ill; nous nous réveillions and vous vous réveilliez retain the imperfect/subjunctive i.",
+            "statement": {
+              "fr": "Elles se sont réveillées à sept heures.",
+              "en": "They woke up at seven."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas réveillées à sept heures.",
+              "en": "They did not wake up at seven."
+            },
+            "question": {
+              "fr": "Se sont-elles réveillées à sept heures ?",
+              "en": "Did they wake up at seven?"
+            }
+          },
+          {
+            "verbId": "sEnerver",
+            "infinitive": "s’énerver",
+            "infinitiveIpa": "/se.nɛʁ.ve/",
+            "meaning": "to get annoyed / worked up",
+            "auxiliary": "être",
+            "pastParticiple": "énervé",
+            "pastParticipleIpa": "/e.nɛʁ.ve/",
+            "pattern": "s’énerver → énervé",
+            "note": "Compare ce bruit m’énerve, this noise annoys me, with je m’énerve, I get worked up. Keep é. Ne t’énerve pas ! is a common reassuring command. Affirmative commands such as énerve-toi need a special context.",
+            "statement": {
+              "fr": "Elles se sont énervées à cause du bruit.",
+              "en": "They got annoyed because of the noise."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas énervées à cause du bruit.",
+              "en": "They did not get annoyed because of the noise."
+            },
+            "question": {
+              "fr": "Se sont-elles énervées à cause du bruit ?",
+              "en": "Did they get annoyed because of the noise?"
+            }
+          },
+          {
+            "verbId": "sAmuser",
+            "infinitive": "s’amuser",
+            "infinitiveIpa": "/sa.my.ze/",
+            "meaning": "to have fun / enjoy oneself",
+            "auxiliary": "être",
+            "pastParticiple": "amusé",
+            "pastParticipleIpa": "/a.my.ze/",
+            "pattern": "s’amuser → amusé",
+            "note": "Compare amuser quelqu’un, entertain someone, with s’amuser, have fun. Use s’amuser à + infinitive for an enjoyable activity and s’amuser de quelque chose for finding something amusing. Its opposite is s’ennuyer, be bored.",
+            "statement": {
+              "fr": "Elles se sont amusées pendant la fête.",
+              "en": "They had fun during the party."
+            },
+            "negative": {
+              "fr": "Elles ne se sont pas amusées pendant la fête.",
+              "en": "They did not have fun during the party."
+            },
+            "question": {
+              "fr": "Se sont-elles amusées pendant la fête ?",
+              "en": "Did they have fun during the party?"
+            }
+          },
+          {
+            "verbId": "seDevelopper",
+            "infinitive": "se développer",
+            "infinitiveIpa": "/sə de.və.lɔ.pe/",
+            "meaning": "to develop / grow",
+            "auxiliary": "être",
+            "pastParticiple": "développé",
+            "pastParticipleIpa": "/de.və.lɔ.pe/",
+            "pattern": "se développer → développé",
+            "note": "Se développer describes growth or development: une entreprise se développe, des compétences se développent. Compare développer une idée, develop an idea, with l’idée se développe, the idea develops. Keep é and both p letters.",
+            "statement": {
+              "fr": "Ces compétences se sont développées avec la pratique.",
+              "en": "These skills developed with practice."
+            },
+            "negative": {
+              "fr": "Ces compétences ne se sont pas développées avec la pratique.",
+              "en": "These skills did not develop with practice."
+            },
+            "question": {
+              "fr": "Ces compétences se sont-elles développées avec la pratique ?",
+              "en": "Did these skills develop with practice?"
+            }
+          },
+          {
             verbId: "seConcentrer",
             infinitive: "se concentrer",
             infinitiveIpa: "/sə kɔ̃.sɑ̃.tʁe/",
@@ -2418,6 +2589,7 @@
       FR.data.tenses = Object.freeze({
         groups: passeComposeGroups,
         etreAuxiliaryVerbs,
+        avoirAgreementExamples,
         getByVerbId(id) { return byId.get(id) || null; },
         getEtreByVerbId(id) { return etreById.get(id) || null; }
       });

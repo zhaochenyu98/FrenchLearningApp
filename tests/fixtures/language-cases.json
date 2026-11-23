@@ -76,6 +76,8 @@
     { "verbId": "ilYA", "tenseId": "subjonctif-present", "contains": "qu’il n’y ait pas", "excludes": "qu’il y n’ait", "reason": "Keep ne before y and ait." }
   ],
   "agreementContrasts": [
+    { "id": "se-donner-objects", "forms": ["Elles se sont donné des idées.", "Les idées qu’elles se sont données.", "Elles se sont données à cette cause."], "reason": "Indirect reciprocal se, preceding COD, and direct-reflexive devotion require different agreement." },
+    { "id": "soffrir-objects", "forms": ["Elles se sont offert des fleurs.", "Les fleurs qu’elles se sont offertes."], "reason": "Offert stays invariant for an indirect recipient; a preceding direct object triggers agreement." },
     { "id": "se-laver-body-parts", "forms": ["Elle s’est lavée.", "Elle s’est lavé les mains.", "Les mains qu’elle s’est lavées."], "reason": "Direct se, following COD, and preceding COD require different agreement." },
     { "id": "se-dire-objects", "forms": ["Elles se sont dit bonjour.", "Les histoires qu’elles se sont dites."], "reason": "Indirect se does not control agreement; a preceding COD does." }
   ],

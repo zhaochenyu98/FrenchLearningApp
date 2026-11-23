@@ -21,29 +21,29 @@
       pronouns: {
         title: "Pronoun index",
         sections: [
-          { id: "tonic", title: "Tonic pronouns", open: true, elements: ['[data-study-section="pronoun-tonic"]'] },
-          { id: "tonic-usage", title: "When to use tonic", elements: ['[data-study-section="pronoun-tonic-usage"]'] },
-          { id: "reflexive", title: "Reflexive pronouns", open: true, elements: ['[data-study-section="pronoun-reflexive"]'] },
-          { id: "demonstrative", title: "Les pronoms démonstratifs", open: true, elements: ['[data-study-section="pronoun-demonstrative"]'] },
+          { id: "tonic", title: "重读人称代词 · Tonic pronouns", open: true, elements: ['[data-study-section="pronoun-tonic"]'] },
+          { id: "tonic-usage", title: "重读代词用法 · When to use tonic", elements: ['[data-study-section="pronoun-tonic-usage"]'] },
+          { id: "reflexive", title: "自反代词 · Reflexive pronouns", open: true, elements: ['[data-study-section="pronoun-reflexive"]'] },
+          { id: "demonstrative", title: "指示代词 · Les pronoms démonstratifs", open: true, elements: ['[data-study-section="pronoun-demonstrative"]'] },
           { id: "interrogative", title: "疑问代词 · Interrogative pronouns", open: true, elements: ['[data-study-section="pronoun-interrogative"]'] },
           { id: "relative", title: "关系代词 · Qui / que / où / dont", open: true, elements: ['[data-study-section="pronoun-relative"]'] },
           { id: "possessive-pronouns", title: "主有代词 · Possessive pronouns", open: true, elements: ['[data-study-section="pronoun-possessive-pronouns"]'] },
-          { id: "possessive", title: "Possessive determiners", elements: ['[data-study-section="pronoun-possessive"]'] },
-          { id: "possessive-exceptions", title: "Possessive exceptions", elements: ['[data-study-section="pronoun-possessive-exceptions"]'] }
+          { id: "possessive", title: "主有限定词 · Possessive determiners", elements: ['[data-study-section="pronoun-possessive"]'] },
+          { id: "possessive-exceptions", title: "主有限定词的特殊形式 · Possessive exceptions", elements: ['[data-study-section="pronoun-possessive-exceptions"]'] }
         ]
       },
       objects: {
         title: "Object pronoun index",
         sections: [
-          { id: "start", title: "Start here", open: true, elements: ['[data-study-section="object-start"]'] },
-          { id: "cod", title: "COD", open: true, elements: ['[data-study-section="object-cod"]'] },
-          { id: "tout", title: "Les + tous / toutes", open: true, elements: ['[data-study-section="object-tout"]'] },
-          { id: "coi", title: "COI", open: true, elements: ['[data-study-section="object-coi"]'] },
-          { id: "y", title: "Y", elements: ['[data-study-section="object-y"]'] },
-          { id: "en", title: "En", elements: ['[data-study-section="object-en"]'] },
-          { id: "ca", title: "Ça & tonic fallback", elements: ['[data-study-section="object-ca"]'] },
-          { id: "placement", title: "Placement & order", elements: ['[data-study-section="object-placement"]'] },
-          { id: "contrast", title: "Contrast practice", elements: ['[data-study-section="object-contrast"]'] }
+          { id: "start", title: "宾语代词怎么选 · Start here", open: true, elements: ['[data-study-section="object-start"]'] },
+          { id: "cod", title: "直接宾语代词 · COD", open: true, elements: ['[data-study-section="object-cod"]'] },
+          { id: "tout", title: "表示全部 · Les + tous / toutes", open: true, elements: ['[data-study-section="object-tout"]'] },
+          { id: "coi", title: "间接宾语代词 · COI", open: true, elements: ['[data-study-section="object-coi"]'] },
+          { id: "y", title: "副代词 · Y", elements: ['[data-study-section="object-y"]'] },
+          { id: "en", title: "副代词 · En", elements: ['[data-study-section="object-en"]'] },
+          { id: "ca", title: "指示代词与重读代词 · Ça & tonic fallback", elements: ['[data-study-section="object-ca"]'] },
+          { id: "placement", title: "代词位置与顺序 · Placement & order", elements: ['[data-study-section="object-placement"]'] },
+          { id: "contrast", title: "辨析练习 · Contrast practice", elements: ['[data-study-section="object-contrast"]'] }
         ]
       },
       grammar: {
@@ -768,6 +768,7 @@
             const note = document.createElement("div");
             note.className = "verb-form-highlight";
             note.innerHTML = `<strong>${rule.title}</strong><span>${rule.note}</span>`;
+            FR.utils.appendChineseNote(note, rule.noteZh);
             noteList.appendChild(note);
           });
           body.appendChild(noteList);
@@ -899,6 +900,7 @@
             const note = document.createElement("div");
             note.className = "verb-form-highlight";
             note.innerHTML = `<strong>${rule.title}</strong><span>${rule.note}</span>`;
+            FR.utils.appendChineseNote(note, rule.noteZh);
             noteList.appendChild(note);
           });
           body.appendChild(noteList);
@@ -1313,6 +1315,7 @@
       const cards = [];
       const quickNotes = resolveStudyElement(section, '[data-study-section="tense-quick-notes"]');
       if (quickNotes) {
+        appendCompactTenseExampleList(quickNotes.querySelector("#avoirAgreementExamples"), FR.data.tenses.avoirAgreementExamples);
         const quickCard = document.createElement("details");
         quickCard.className = "study-collapse-card";
         quickCard.id = "tense-quick-notes-study-card";
@@ -1688,6 +1691,7 @@
       const slug = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       const topicTitle = tab => Array.from(tabButtons).find(button => button.dataset.tab === tab).textContent.trim();
+      const tenseGuide = mode => document.querySelector(`[data-verb-mode-panel="${mode}"] [data-tense-guide]`)?.textContent;
       function add(id, title, tab, text, destination = {}) {
         const catalog = FR.content.catalog;
         const record = catalog.get(id) || catalog.register({
@@ -1725,14 +1729,21 @@
         ["subjonctifPresent", "subjonctif-present", "Subjonctif présent"],
         ["gerondif", "gerondif", "Gérondif"]
       ].forEach(([key, mode, title]) => {
-        add(`tense:${mode}`, title, "verbs", [FR.data[key].ruleCatalog, key === "gerondif" ? "le gérondif gerund 副动词" : ""], { mode });
+        add(`tense:${mode}`, title, "verbs", [
+          FR.data[key].ruleCatalog, tenseGuide(mode), key === "gerondif" ? "le gérondif gerund 副动词" : ""
+        ], { mode });
         FR.data[key].groups.forEach(group => group.items.forEach(item => {
           add(`lesson:${item.key}:${mode}`, `${item.label} · ${title}`, "verbs", item.infinitive, {
             mode, group: `${mode}-group-${slug(group.key)}`, targetId: `${mode}-${slug(item.key)}`
           });
         }));
       });
-      add("tense:passe-compose", "Passé composé", "verbs", "past tense auxiliary agreement avoir être", { mode: "tense" });
+      add("tense:passe-compose", "Passé composé", "verbs", [
+        "past tense auxiliary agreement avoir être", tenseGuide("tense")
+      ], { mode: "tense" });
+      add("reference:passe-compose-avoir-agreement", "Passé composé · Agreement with avoir", "verbs", [
+        document.getElementById("avoirAgreement").textContent, "accord du participe passé 性数配合 直接宾语", FR.data.tenses.avoirAgreementExamples
+      ], { mode: "tense", targetId: "avoirAgreement" });
       passeComposeGroups.filter(group => group.key !== "pronominal").forEach(group => group.verbs.forEach(item => {
         add(`lesson:${item.verbId}:passe-compose`, `${item.infinitive} · Passé composé`, "verbs", [item.pattern, item.note, item.auxiliary], {
           mode: "tense", cardId: `tense-${group.key}-study-card`, targetId: getPasseComposeVerbId(group, item)

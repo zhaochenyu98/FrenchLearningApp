@@ -178,6 +178,7 @@
         const ruleCell = createCell("Decision rule");
         ruleCell.appendChild(createNote(item.rule));
         if (item.warning) ruleCell.appendChild(createNote(item.warning, "object-pronoun-warning grammar-note"));
+        FR.utils.appendChineseNote(ruleCell, item.ruleZh);
 
         const examplesCell = createCell("Transformations");
         const examples = createElement("div", "object-pronoun-transformations noun-example-list");
@@ -391,6 +392,7 @@
         card.dataset.contrast = item.id;
         card.appendChild(createElement("h4", "", item.title));
         card.appendChild(createNote(item.takeaway));
+        FR.utils.appendChineseNote(card, item.takeawayZh);
 
         const sides = createElement("div", "object-contrast-sides");
         item.sides.forEach(side => {

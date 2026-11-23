@@ -6,19 +6,55 @@
   const endings = Object.freeze({ je: "ais", tu: "ais", il: "ait", elle: "ait", on: "ait", ça: "ait", nous: "ions", vous: "iez", ils: "aient", elles: "aient" });
   const endingIpa = Object.freeze({ je: "ɛ", tu: "ɛ", il: "ɛ", elle: "ɛ", on: "ɛ", ça: "ɛ", nous: "jɔ̃", vous: "je", ils: "ɛ", elles: "ɛ" });
   const ruleCatalog = Object.freeze(Object.fromEntries([
-    ["formation", "Future stem + imparfait endings", "Use the same stem as the futur simple, then add -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais; finir → nous finirions; attendre → vous attendriez."],
-    ["irregular-stem", "Keep the irregular future stem", "The same stems work in both tenses: ser-, aur-, ir-, fer-, viendr-, tiendr-, devr-, pourr-, voudr-, saur-, verr-, enverr-, mourr-, faudr-, pleuvr-. For example: je serais, j’aurais, je pourrais."],
-    ["e-to-grave", "Keep è throughout the conditional", "Use achèter-, lèver-, and promèner- with every ending: j’achèterais, nous nous lèverions."],
-    ["double-consonant", "Keep the doubled l", "Appeller- and rappeller- keep ll in every person: je m’appellerais, nous nous rappellerions."],
-    ["ayer-optional", "Two accepted -ayer spellings", "This app uses essaier- and paier-: j’essaierais, je paierais. J’essayerais and je payerais are also accepted."],
-    ["y-to-i", "-uyer changes y to i", "S’ennuyer uses ennuier- throughout: je m’ennuierais, nous nous ennuierions."],
-    ["completer-spelling", "Compléter: two accepted spellings", "This app uses traditional compléter-: je compléterais. Rectified complèter- is also accepted: je complèterais."],
-    ["preferer-spelling", "Préférer: two accepted spellings", "This app uses traditional préférer-: je préférerais. Rectified préfèrer- is also accepted: je préfèrerais."],
-    ["inquieter-spelling", "S’inquiéter: two accepted spellings", "This app uses traditional inquiéter-: je m’inquiéterais. Rectified inquièter- is also accepted: je m’inquièterais."],
-    ["pronominal-order", "Keep the reflexive pronoun", "Place it before the conditional verb: je me laverais, nous nous verrions. In a negative: je ne me laverais pas. In inversion: nous verrions-nous ?"],
-    ["impersonal-only", "Keep fixed impersonal subjects", "Use il faudrait, il y aurait, il ferait, il serait, and il pleuvrait. The ça fait expression becomes ça ferait."],
-    ["conditional-pronunciation", "Listen for /ɛ/, /jɔ̃/, and /je/", "-ais, -ait, and -aient share /ɛ/; -ions has /jɔ̃/; -iez has /je/. Final written s and t are silent. The app distinguishes future -ai /e/ from conditional -ais /ɛ/; some accents merge these sounds."]
-  ].map(([id, title, note]) => [id, Object.freeze({ id, title, note })])));
+    ["formation", "Future stem + imparfait endings",
+      "Use the same stem as the futur simple, then add -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais; finir → nous finirions; attendre → vous attendriez.",
+      "选简单将来时词干，再加未完成过去时的六个词尾。"
+    ],
+    ["irregular-stem", "Keep the irregular future stem",
+      "The same stems work in both tenses: ser-, aur-, ir-, fer-, viendr-, tiendr-, devr-, pourr-, voudr-, saur-, verr-, enverr-, mourr-, faudr-, pleuvr-. For example: je serais, j’aurais, je pourrais.",
+      "简单将来时中的特殊词干在条件式中照用，只换词尾。"
+    ],
+    ["e-to-grave", "Keep è throughout the conditional",
+      "Use achèter-, lèver-, and promèner- with every ending: j’achèterais, nous nous lèverions.",
+      "achèter-、lèver-、promèner- 等词干中的 è 在所有人称中保留。"
+    ],
+    ["double-consonant", "Keep the doubled l",
+      "Appeller- and rappeller- keep ll in every person: je m’appellerais, nous nous rappellerions.",
+      "appeller- 和 rappeller- 的双 l 在所有人称中保留。"
+    ],
+    ["ayer-optional", "Two accepted -ayer spellings",
+      "This app uses essaier- and paier-: j’essaierais, je paierais. J’essayerais and je payerais are also accepted.",
+      "essayer 和 payer 的条件式词干可把 y 改成 i，也可保留 y。"
+    ],
+    ["y-to-i", "-uyer changes y to i",
+      "S’ennuyer uses ennuier- throughout: je m’ennuierais, nous nous ennuierions.",
+      "s’ennuyer 的条件式词干把 y 改成 i，所有人称都用 ennuier-。"
+    ],
+    ["completer-spelling", "Compléter: two accepted spellings",
+      "This app uses traditional compléter-: je compléterais. Rectified complèter- is also accepted: je complèterais.",
+      "compléter 的传统词干写 compléter-，也可用修订拼写 complèter-。"
+    ],
+    ["preferer-spelling", "Préférer: two accepted spellings",
+      "This app uses traditional préférer-: je préférerais. Rectified préfèrer- is also accepted: je préfèrerais.",
+      "préférer 的传统词干写 préférer-，也可用修订拼写 préfèrer-。"
+    ],
+    ["inquieter-spelling", "S’inquiéter: two accepted spellings",
+      "This app uses traditional inquiéter-: je m’inquiéterais. Rectified inquièter- is also accepted: je m’inquièterais.",
+      "s’inquiéter 的传统词干写 inquiéter-，也可用修订拼写 inquièter-。"
+    ],
+    ["pronominal-order", "Keep the reflexive pronoun",
+      "Place it before the conditional verb: je me laverais, nous nous verrions. In a negative: je ne me laverais pas. In inversion: nous verrions-nous ?",
+      "反身代词放在条件式动词前。否定时，ne…pas 把反身代词和动词一起包在中间。"
+    ],
+    ["impersonal-only", "Keep fixed impersonal subjects",
+      "Use il faudrait, il y aurait, il ferait, il serait, and il pleuvrait. The ça fait expression becomes ça ferait.",
+      "无人称表达保留原来的固定主语，通常是 il。ça fait 仍用 ça。"
+    ],
+    ["conditional-pronunciation", "Listen for /ɛ/, /jɔ̃/, and /je/",
+      "-ais, -ait, and -aient share /ɛ/; -ions has /jɔ̃/; -iez has /je/. Final written s and t are silent. The app distinguishes future -ai /e/ from conditional -ais /ɛ/; some accents merge these sounds.",
+      "-ais、-ait、-aient 通常同音 /ɛ/，-ions、-iez 分别读 /jɔ̃/、/je/。有些口音不区分将来时 -ai 和条件式 -ais。"
+    ]
+  ].map(([id, title, note, noteZh]) => [id, Object.freeze({ id, title, note, noteZh })])));
 
   function examples(statement, negative, question) {
     return Object.freeze(Object.fromEntries([statement, negative, question].map(([fr, en], index) => [

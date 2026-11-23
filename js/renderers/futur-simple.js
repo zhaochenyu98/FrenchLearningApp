@@ -273,6 +273,7 @@
         const note = document.createElement("span");
         note.textContent = rule.note;
         card.append(title, note);
+        FR.utils.appendChineseNote(card, rule.noteZh);
         wrapper.appendChild(card);
       });
       return wrapper;

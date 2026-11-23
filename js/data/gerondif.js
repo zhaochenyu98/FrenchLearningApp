@@ -6,15 +6,39 @@
   // This module uses only the present-tense registry; no other tense is required.
   const alignedPairs = Object.freeze([["je", "nous"], ["tu", "vous"], ["il", "ils"], ["elle", "elles"]].map(Object.freeze));
   const ruleCatalog = Object.freeze(Object.fromEntries([
-    ["formation", "En + present participle", "Remove -ons from the present nous form and add -ant, then put en before it: nous parlons → parlant → en parlant; nous finissons → en finissant. The participle never agrees in gender or number."],
-    ["same-subject", "Both actions share a subject", "Je lis en mangeant means that I both read and eat. Keep the subject of the gérondif the same as the main verb. Use pendant que with a separate subject when two different people act."],
-    ["irregular", "Three exceptional participles", "Learn être → en étant, avoir → en ayant, and savoir → en sachant. Other irregular verbs normally use their present nous stem: faisons → en faisant, prenons → en prenant."],
-    ["ger-cer", "Keep e and ç before -ant", "Retain the spelling of the present nous stem: mangeons → en mangeant, bougeons → en bougeant, commençons → en commençant."],
-    ["reflexive", "Keep the reflexive pronoun after en", "The participle stays the same; only the reflexive pronoun changes: en me levant, en te levant, en se levant, en nous levant, en vous levant. Elide before a vowel or mute h: en m’habillant, en s’habillant."],
-    ["negative", "Negation follows en", "Put ne/n’ before the participle (and reflexive pronoun), and pas after the participle: en ne parlant pas, en n’ayant pas, en ne me levant pas, en ne m’habillant pas."],
-    ["meaning", "While, by, or if", "Use the gérondif for simultaneous actions, means, or a condition: Je chante en cuisinant (while); On apprend en pratiquant (by). Tout en can emphasize simultaneity or contrast: tout en étant fatiguée, elle continue."],
-    ["pronunciation", "Pronounce en and the ending", "Both en and the ending -ant contain the nasal vowel /ɑ̃/; final t is silent. Before a vowel, en links with /n/: en allant /ɑ̃ n‿alɑ̃/. Keep the verb’s stem consonants: en finissant /ɑ̃ finisɑ̃/."]
-  ].map(([id, title, note]) => [id, Object.freeze({ id, title, note })])));
+    ["formation", "En + present participle",
+      "Remove -ons from the present nous form and add -ant, then put en before it: nous parlons → parlant → en parlant; nous finissons → en finissant. The participle never agrees in gender or number.",
+      "从现在时 nous 的形式去掉 -ons，加 -ant，在前面放 en。分词本身不随性数变化。"
+    ],
+    ["same-subject", "Both actions share a subject",
+      "Je lis en mangeant means that I both read and eat. Keep the subject of the gérondif the same as the main verb. Use pendant que with a separate subject when two different people act.",
+      "副动词的动作通常由主句主语发出。两个动作的主语不同时，可用 pendant que 引出带独立主语的从句。"
+    ],
+    ["irregular", "Three exceptional participles",
+      "Learn être → en étant, avoir → en ayant, and savoir → en sachant. Other irregular verbs normally use their present nous stem: faisons → en faisant, prenons → en prenant.",
+      "être、avoir、savoir 的现在分词词干特殊，分别记 en étant、en ayant、en sachant。其余多数动词按 nous 形式构成。"
+    ],
+    ["ger-cer", "Keep e and ç before -ant",
+      "Retain the spelling of the present nous stem: mangeons → en mangeant, bougeons → en bougeant, commençons → en commençant.",
+      "从现在时 nous 取词干时，保留 -ger 动词中的 e 和 -cer 动词中的 ç，再加 -ant。"
+    ],
+    ["reflexive", "Keep the reflexive pronoun after en",
+      "The participle stays the same; only the reflexive pronoun changes: en me levant, en te levant, en se levant, en nous levant, en vous levant. Elide before a vowel or mute h: en m’habillant, en s’habillant.",
+      "反身代词放在 en 和分词之间，随主句主语变化。遇到元音或哑音 h 时注意省音。"
+    ],
+    ["negative", "Negation follows en",
+      "Put ne/n’ before the participle (and reflexive pronoun), and pas after the participle: en ne parlant pas, en n’ayant pas, en ne me levant pas, en ne m’habillant pas.",
+      "en 后先放 ne 或 n’，再放反身代词（如有）和分词，最后放 pas。"
+    ],
+    ["meaning", "While, by, or if",
+      "Use the gérondif for simultaneous actions, means, or a condition: Je chante en cuisinant (while); On apprend en pratiquant (by). Tout en can emphasize simultaneity or contrast: tout en étant fatiguée, elle continue.",
+      "副动词可以交代动作同时发生、说明方式或表达条件。Tout en 可强调同时进行，也可引出让步。"
+    ],
+    ["pronunciation", "Pronounce en and the ending",
+      "Both en and the ending -ant contain the nasal vowel /ɑ̃/; final t is silent. Before a vowel, en links with /n/: en allant /ɑ̃ n‿alɑ̃/. Keep the verb’s stem consonants: en finissant /ɑ̃ finisɑ̃/.",
+      "en 和词尾 -ant 都含鼻化元音 /ɑ̃/，末尾 t 不发音。en 后遇元音时联诵出 /n/。"
+    ]
+  ].map(([id, title, note, noteZh]) => [id, Object.freeze({ id, title, note, noteZh })])));
 
   // These entries teach an impersonal expression, rather than a personal use of
   // the lexical verb. Do not manufacture a shared personal subject for them.
@@ -38,6 +62,13 @@
   // One authored, translated context per verb. {g} is a complete gérondif;
   // no finite subject is inserted into it. Both actions always share a subject.
   const contexts = Object.freeze({
+    seRencontrer: ["Nous échangeons des idées {g} chaque semaine.","We exchange ideas by meeting each other every week."],
+    seDonner: ["Nous progressons {g} des conseils.","We make progress by giving each other advice."],
+    sOffrir: ["Nous célébrons notre réussite {g} un bon repas.","We celebrate our success by treating ourselves to a good meal."],
+    seReveiller: ["Nous commençons la journée {g} à sept heures.","We start the day by waking up at seven."],
+    sEnerver: ["Nous perdons du temps {g} pour des détails.","We waste time by getting worked up over details."],
+    sAmuser: ["Nous apprenons le français {g}.","We learn French while having fun."],
+    seDevelopper: ["Nous gagnons en confiance {g} sur le plan professionnel.","We gain confidence as we develop professionally."],
     baisser: ["Nous économisons de l’énergie {g} le chauffage la nuit.", "We save energy by turning down the heating at night."],
     compter: ["Nous vérifions le total {g} les pièces.", "We check the total by counting the coins."],
     seConcentrer: ["Nous progressons {g} sur la prononciation.", "We make progress by focusing on pronunciation."],

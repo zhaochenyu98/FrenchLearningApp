@@ -3,7 +3,7 @@ const vm = require("node:vm");
 const { dataScripts, loadData } = require("./load-data");
 const { FR } = loadData();
 const catalog = FR.content.catalog;
-assert.equal(catalog.list("verb").length, 160);
+assert.equal(catalog.list("verb").length, 167);
 assert.equal(catalog.list("tense").length, 8);
 assert.equal(catalog.getLesson("ilYA", "passe-compose").verbId, "ilYA");
 assert.equal(FR.data.tenses.getByVerbId(FR.data.verbs.getById("ilYA").pastVerbId).verbId, "avoirVerb");
@@ -40,9 +40,14 @@ FR.data.verbs.items.forEach(verb => {
   }
 });
 const prepositions = FR.data.verbPrepositions;
+// Keep the bilingual teaching guide alongside the English explanations.
+FR.data.pronominalVerbs.types.forEach(type => assert.match(type.descriptionZh, /\p{Script=Han}/u));
+Object.values(FR.data.pronominalVerbs.agreementModes).forEach(mode => assert.match(mode.explanationZh, /\p{Script=Han}/u));
+FR.data.pronominalVerbs.agreementContrasts.forEach(contrast => assert.match(contrast.explanationZh, /\p{Script=Han}/u));
+FR.data.pronominalVerbs.items.forEach(item => assert.match(item.agreementExplanationZh, /\p{Script=Han}/u));
 const gerondif = FR.data.gerondif;
 assert.equal(gerondif.errors.length, 0);
-assert.equal(gerondif.items.length, 153);
+assert.equal(gerondif.items.length, 160);
 FR.data.verbs.items.forEach(verb => {
   const item = gerondif.getItem(verb.id);
   const exclusion = gerondif.getExclusion(verb.id);

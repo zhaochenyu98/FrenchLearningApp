@@ -6,6 +6,15 @@
   FR.runtime = FR.runtime || {};
   FR.utils = FR.utils || {};
 
+  FR.utils.appendChineseNote = function appendChineseNote(parent, text) {
+    if (!text) return;
+    const note = global.document.createElement("p");
+    note.className = "grammar-note";
+    note.lang = "zh-Hans";
+    note.textContent = text;
+    parent.appendChild(note);
+  };
+
   const deferredRenderers = new WeakMap();
   FR.utils.deferRender = function deferRender(target, render) {
     deferredRenderers.set(target, render);

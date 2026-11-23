@@ -41,6 +41,13 @@
     return error && error.message ? error.message : String(error);
   }
 
+  function appendChinese(parent, text) {
+    if (!text) return;
+    const explanation = createElement("p", "grammar-note pronominal-zh-note", text);
+    explanation.lang = "zh-Hans";
+    parent.appendChild(explanation);
+  }
+
   function createErrorCard(title, error) {
     const card = createElement("div", "inline-error-card pronominal-error-card");
     card.setAttribute("role", "alert");
@@ -134,6 +141,7 @@
     const type = createElement("span", "subject-form-tag", definition.zh);
     const explanation = createElement("p", "grammar-note", definition.description);
     card.append(title, type, explanation);
+    appendChinese(card, definition.descriptionZh);
 
     if (definition.example) {
       card.appendChild(createAudioSentence(
@@ -172,6 +180,7 @@
       createElement("strong", "", mode.title),
       createElement("p", "grammar-note", mode.explanation)
     );
+    appendChinese(card, mode.explanationZh);
     if (mode.example) {
       card.appendChild(createAudioSentence({ fr: mode.example }, "Example"));
     }
@@ -190,6 +199,7 @@
       createElement("strong", "", contrast.title),
       createElement("p", "grammar-note", contrast.explanation)
     );
+    appendChinese(card, contrast.explanationZh);
 
     const examples = createElement("div", "noun-example-list pronominal-contrast-examples");
     contrast.forms.forEach((form, index) => {
@@ -268,9 +278,13 @@
           ? "The participle is invariant here because se is indirect."
           : "Parentheses show the gender and number endings that depend on the subject or preceding direct object."
       ));
+      appendChinese(copy, item.agreementMode === "indirect-se"
+        ? "这里的 se 是间接宾语，所以本表中的过去分词不与主语配合。若另有前置直接宾语，需与该宾语配合；见上方对比例句。"
+        : "括号中的 (e)、(s) 表示随所指人物性、数变化的词尾。过去分词是否配合仍需结合本词条的宾语结构判断。");
     }
     if (tense.key === "gerondif") {
       copy.appendChild(createElement("p", "grammar-note", "En + reflexive pronoun + present participle. The participle is invariable; the reflexive pronoun follows the subject of the main verb."));
+      appendChinese(copy, "副动词结构：en + 反身代词 + 现在分词。现在分词本身不做性数配合；反身代词与主句主语一致，如 en me levant、en nous levant。");
     }
     heading.appendChild(copy);
 
@@ -317,6 +331,7 @@
       createElement("h4", "", "Examples by tense and mood"),
       createElement("p", "grammar-note", "Imperative is a mood: affirmative commands attach toi / nous / vous after the verb; negative commands put te / nous / vous before it.")
     );
+    appendChinese(headingCopy, "命令式表示要求或建议。肯定式把 toi / nous / vous 用连字符接在动词后：Lave-toi !；否定式把 te / nous / vous 放回动词前：Ne te lave pas !。");
     heading.appendChild(headingCopy);
 
     const table = createElement("div", "amount-comparison-table pronominal-examples-table");
@@ -353,6 +368,7 @@
             createElement("span", "tiny-label", "usage note"),
             createElement("p", "grammar-note", examples.note || "Imperative gives a command, so it does not have a question form.")
           );
+          appendChinese(cell, "命令式没有疑问句形式。肯定：动词 + -toi / -nous / -vous；否定：ne + 反身代词 + 动词 + pas。元音前注意省音：Ne t’amuse pas…");
           row.appendChild(cell);
           return;
         }
@@ -377,12 +393,13 @@
     const agreement = data.agreementModes[item.agreementMode];
     const lexicalStatus = data.lexicalStatuses[item.lexicalStatus];
     const values = [
-      { label: "Semantic type", value: type ? `${type.zh} · ${type.title}` : item.type },
-      { label: "Agreement mode", value: agreement ? agreement.title : item.agreementMode },
+      { label: "Semantic type · 语义类型", value: type ? `${type.zh} · ${type.title}` : item.type },
+      { label: "Agreement mode · 配合规则", value: agreement ? agreement.title : item.agreementMode },
       {
-        label: "Lexical status",
+        label: "Lexical status · 词汇状态",
         value: lexicalStatus ? lexicalStatus.title : item.lexicalStatus,
-        detail: lexicalStatus ? lexicalStatus.explanation : ""
+        detail: lexicalStatus ? lexicalStatus.explanation : "",
+        detailZh: lexicalStatus ? lexicalStatus.explanationZh : ""
       }
     ];
 
@@ -404,6 +421,7 @@
         createElement("span", "", entry.value)
       );
       if (entry.detail) badge.appendChild(createElement("span", "translation", entry.detail));
+      appendChinese(badge, entry.detailZh);
       metadata.appendChild(badge);
     });
     return metadata;
@@ -463,6 +481,11 @@
     title.appendChild(french);
     if (item.ipa) title.appendChild(createElement("span", "verb-ipa", ` ${item.ipa}`));
     title.appendChild(createElement("span", "translation", ` · ${item.meaning}`));
+    if (item.meaningZh) {
+      const chinese = createElement("span", "translation", ` · ${item.meaningZh}`);
+      chinese.lang = "zh-Hans";
+      title.appendChild(chinese);
+    }
     summary.appendChild(title);
 
     const body = createElement("div", "study-collapse-body pronominal-verb-body");
@@ -474,14 +497,16 @@
       createElement("strong", "", item.agreementTitle),
       createElement("p", "", item.agreementExplanation)
     );
+    appendChinese(agreement, item.agreementExplanationZh);
     body.appendChild(agreement);
 
-    if (item.specialNote) {
+    if (item.specialNote || item.specialNoteZh) {
       const note = createElement("div", "grammar-note pronominal-special-note");
       note.append(
         createElement("strong", "", "Usage nuance"),
         createElement("p", "", item.specialNote)
       );
+      appendChinese(note, item.specialNoteZh);
       body.appendChild(note);
     }
 
@@ -530,6 +555,7 @@
         createElement("h3", "", definition ? definition.title : typeKey),
         createElement("p", "", definition ? definition.description : "")
       );
+      appendChinese(intro, definition?.descriptionZh);
       header.appendChild(intro);
 
       const content = createElement("div", "verb-group-content");

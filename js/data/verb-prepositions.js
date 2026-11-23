@@ -56,6 +56,29 @@
   // destination/origin complements. Partitive articles (boire du café), generic
   // time/manner adjuncts, and archaic constructions are not verb government.
   const byVerb = {
+    seRencontrer: [
+      u("a-meeting-place", "se rencontrer à + place", "meet each other at a place", "Nous nous rencontrons à la gare.", "We meet at the station.", "The reciprocal meeting sense normally uses a plural subject. Use Je rencontre Paul, not je me rencontre, for I meet Paul.")
+    ],
+    seDonner: [
+      u("temps-de-infinitive", "se donner le temps de + infinitive", "give oneself time to do something", "Je me donne le temps de réfléchir.", "I give myself time to think.", "Le temps is the direct object; se is the indirect recipient. De introduces what you take time to do."),
+      u("rendez-vous-a-place", "se donner rendez-vous à + place", "arrange to meet at a place", "Nous nous donnons rendez-vous à la gare.", "We arrange to meet at the station.", "In the past: Elles se sont donné rendez-vous, with donné invariable.")
+    ],
+    sOffrir: [
+      u("luxe-de-infinitive", "s’offrir le luxe de + infinitive", "treat oneself to the luxury of doing something", "Je m’offre le luxe de prendre une journée de repos.", "I treat myself to the luxury of taking a day off.", "Le luxe is direct; se is indirect. With a following object: Elle s’est offert une pause, without -e on offert.")
+    ],
+    seReveiller: [
+      u("de-sleep-dream", "se réveiller de + sleep / dream", "wake up from a sleep or dream", "Elle se réveille d’un cauchemar.", "She wakes up from a nightmare.", "De introduces the sleep or dream you emerge from. Compare se réveiller, wake up, with se lever, get out of bed.")
+    ],
+    sEnerver: [
+      u("contre-person", "s’énerver contre quelqu’un", "get angry with someone", "Il s’énerve contre son collègue.", "He gets angry with his colleague.", "Contre introduces the person your anger is directed at. Ne t’énerve pas ! means do not get worked up.")
+    ],
+    sAmuser: [
+      u("a-infinitive", "s’amuser à + infinitive", "have fun doing something", "Elle s’amuse à inventer des histoires.", "She has fun making up stories.", "À introduces the enjoyable activity. In a warning, Ne t’amuse pas à… means do not go doing… ."),
+      u("de-thing", "s’amuser de quelque chose", "find something amusing", "Nous nous amusons de nos petites erreurs.", "We find our little mistakes amusing.", "With a person as complement, s’amuser de quelqu’un can mean make fun of them.")
+    ],
+    seDevelopper: [
+      u("a-partir-de-origin", "se développer à partir de + origin", "develop from a starting point", "La plante se développe à partir d’une graine.", "The plant develops from a seed.", "À partir de introduces the origin. The thing developing is the subject: la plante s’est développée.")
+    ],
     baisser: [
       u("de-amount", "baisser de + amount", "decrease by an amount", "Le prix baisse de cinq euros.", "The price goes down by five euros.", "De gives the size of the decrease. With a direct object: Le magasin baisse le prix de cinq euros.", "baisser"),
       u("a-result", "baisser à + amount / level", "decrease to an amount or level", "Le prix baisse à dix euros.", "The price goes down to ten euros.", "À gives the resulting price; compare baisser de cinq euros, decrease by five euros.", "baisser")

@@ -3,6 +3,13 @@
   const FR = global.FR;
   // Authored lexical metadata. IDs are permanent; labels may change independently.
   const metadata = Object.freeze({
+    seRencontrer: Object.freeze({"infinitive":"se rencontrer","infinitiveIpa":"/sə ʁɑ̃.kɔ̃.tʁe/"}),
+    seDonner: Object.freeze({"infinitive":"se donner","infinitiveIpa":"/sə dɔ.ne/"}),
+    sOffrir: Object.freeze({"infinitive":"s’offrir","infinitiveIpa":"/sɔ.fʁiʁ/"}),
+    seReveiller: Object.freeze({"infinitive":"se réveiller","infinitiveIpa":"/sə ʁe.ve.je/"}),
+    sEnerver: Object.freeze({"infinitive":"s’énerver","infinitiveIpa":"/se.nɛʁ.ve/"}),
+    sAmuser: Object.freeze({"infinitive":"s’amuser","infinitiveIpa":"/sa.my.ze/"}),
+    seDevelopper: Object.freeze({"infinitive":"se développer","infinitiveIpa":"/sə de.və.lɔ.pe/"}),
     baisser: Object.freeze({"infinitive": "baisser", "infinitiveIpa": "/be.se/"}),
     compter: Object.freeze({"infinitive": "compter", "infinitiveIpa": "/kɔ̃.te/"}),
     seConcentrer: Object.freeze({"infinitive": "se concentrer", "infinitiveIpa": "/sə kɔ̃.sɑ̃.tʁe/"}),

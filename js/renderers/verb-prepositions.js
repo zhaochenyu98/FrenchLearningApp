@@ -19,6 +19,7 @@
       element("summary", "", "À / de usage"),
       element("p", "grammar-note", "Choose the preposition for the meaning and complement shown. À + le = au; à + les = aux; de + le = du; de + les = des; de becomes d’ before a vowel or silent h.")
     );
+    FR.utils.appendChineseNote(section, "介词跟着动词的具体用法走。先看后面是人、事物、地点还是不定式，再记整个搭配。À + le / les 缩合成 au / aux，de + le / les 缩合成 du / des。");
     const list = element("div", "noun-example-list");
     usages.forEach(usage => {
       const card = element("div", "summary-chip verb-preposition-card");
