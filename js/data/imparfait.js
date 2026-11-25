@@ -325,6 +325,7 @@
   });
 
   const ipaVerbFormOverrides = Object.freeze({
+    decouvrir: Object.freeze({ nous: "dekuvʁijɔ̃", vous: "dekuvʁije" }),
     sOffrir: Object.freeze({ nous: "ɔfʁijɔ̃", vous: "ɔfʁije" }),
     seRencontrer: Object.freeze({ nous: "ʁɑ̃kɔ̃tʁijɔ̃", vous: "ʁɑ̃kɔ̃tʁije" }),
     seConcentrer: Object.freeze({ nous: "kɔ̃sɑ̃tʁijɔ̃", vous: "kɔ̃sɑ̃tʁije" }),

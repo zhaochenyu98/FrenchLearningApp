@@ -62,6 +62,11 @@
   // One authored, translated context per verb. {g} is a complete gérondif;
   // no finite subject is inserted into it. Both actions always share a subject.
   const contexts = Object.freeze({
+    emmener: ["Nous passons du temps en famille {g} les enfants au parc.", "We spend time as a family by taking the children to the park."],
+    emporter: ["Nous restons au sec {g} un parapluie.", "We stay dry by taking an umbrella with us."],
+    amener: ["Nous aidons nos amis {g} leurs enfants à l’école.", "We help our friends by bringing their children to school."],
+    apporter: ["Nous faisons plaisir à nos amis {g} un dessert.", "We delight our friends by bringing a dessert."],
+    decouvrir: ["Nous enrichissons notre culture {g} de nouveaux pays.", "We broaden our cultural knowledge by exploring new countries."],
     seRencontrer: ["Nous échangeons des idées {g} chaque semaine.","We exchange ideas by meeting each other every week."],
     seDonner: ["Nous progressons {g} des conseils.","We make progress by giving each other advice."],
     sOffrir: ["Nous célébrons notre réussite {g} un bon repas.","We celebrate our success by treating ourselves to a good meal."],

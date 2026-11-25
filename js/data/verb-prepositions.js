@@ -2,6 +2,11 @@
   "use strict";
 
   const sources = Object.freeze({
+    emmener: { title: "Larousse · Emmener / Emporter", url: "https://www.larousse.fr/dictionnaires/francais/emmener/28788" },
+    amener: { title: "Larousse · Amener", url: "https://www.larousse.fr/dictionnaires/francais/amener/2794" },
+    apporter: { title: "Larousse · Apporter / Emporter", url: "https://www.larousse.fr/dictionnaires/francais/apporter/4729" },
+    emporterTakeaway: { title: "OQLF · À emporter", url: "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/18069186/a-emporter" },
+    decouvrir: { title: "Académie française · Découvrir", url: "https://www.dictionnaire-academie.fr/article/A9D0628" },
     baisser: { title: "Larousse · Baisser", url: "https://www.larousse.fr/dictionnaires/francais/baisser/7556" },
     compter: { title: "Larousse · Compter", url: "https://www.larousse.fr/dictionnaires/francais/compter/17814" },
     seConcentrer: { title: "Larousse · Se concentrer sur", url: "https://www.larousse.fr/dictionnaires/francais-anglais/concentrer/17743" },
@@ -56,6 +61,26 @@
   // destination/origin complements. Partitive articles (boire du café), generic
   // time/manner adjuncts, and archaic constructions are not verb government.
   const byVerb = {
+    emmener: [
+      u("a-destination", "emmener quelqu’un à + place", "take someone along to a place", "J’emmène les enfants au parc avec moi.", "I take the children to the park with me.", "The person is direct; à introduces the destination. The emphasis is on taking them with you. Au = à + le.", "emmener"),
+      u("de-a-route", "emmener quelqu’un de + origin + à + destination", "take someone from one place to another", "Nous emmenons les enfants de l’école au parc.", "We take the children from school to the park.", "De introduces the starting point; à introduces the destination.", "emmener")
+    ],
+    emporter: [
+      u("de-origin", "emporter quelque chose de + origin", "take something away from a place", "Elle emporte ses affaires de l’hôtel.", "She takes her belongings away from the hotel.", "The object is direct; de introduces where it is taken from. Emporter can also be used without an origin: J’emporte un parapluie.", "emmener"),
+      u("a-emporter", "à emporter", "takeaway / to go", "Un café à emporter, s’il vous plaît.", "A coffee to go, please.", "A fixed expression with à + infinitive, describing something you take away. Contrast sur place, for consumption on the premises.", "emporterTakeaway")
+    ],
+    amener: [
+      u("a-destination", "amener quelqu’un à + place", "bring someone to a place", "Tu amènes ton ami à notre fête.", "You bring your friend to our party.", "À introduces the destination. Compare emmener, taking someone along or away; the distinction reflects viewpoint and emphasis.", "amener"),
+      u("a-infinitive", "amener quelqu’un à + infinitive", "lead someone to do something", "Cette discussion m’amène à réfléchir.", "This discussion leads me to reflect.", "A figurative use: the person is direct, while à introduces the resulting action.", "amener")
+    ],
+    apporter: [
+      u("a-recipient", "apporter quelque chose à quelqu’un", "bring something to someone", "J’apporte des fleurs à ma mère.", "I bring flowers to my mother.", "The thing is direct; à introduces the recipient. Replace à ma mère with lui: Je lui apporte des fleurs.", "apporter"),
+      u("de-origin", "apporter quelque chose de + origin", "bring something from a place", "J’apporte le pain de la boulangerie.", "I bring the bread from the bakery.", "De introduces the source. Compare emporter, emphasizing departure or taking something away.", "apporter"),
+      u("a-abstract-target", "apporter quelque chose à + problem / project", "provide or contribute something to a problem or project", "Elle apporte une solution au problème.", "She provides a solution to the problem.", "A figurative use: apporter une réponse à une question, apporter son aide à quelqu’un.", "apporter")
+    ],
+    decouvrir: [
+      u("a-recipient-reveal", "découvrir quelque chose à quelqu’un", "reveal something to someone (literary)", "Elle découvre ses intentions à ses proches.", "She reveals her intentions to those close to her.", "A literary reveal meaning: the secret or intention is direct; à introduces the recipient. In the ordinary discover meaning, use a direct object: découvrir une erreur.", "decouvrir")
+    ],
     seRencontrer: [
       u("a-meeting-place", "se rencontrer à + place", "meet each other at a place", "Nous nous rencontrons à la gare.", "We meet at the station.", "The reciprocal meeting sense normally uses a plural subject. Use Je rencontre Paul, not je me rencontre, for I meet Paul.")
     ],

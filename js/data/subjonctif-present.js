@@ -87,7 +87,7 @@
     // Glides must return to vowels before the subjunctive plural /j/.
     const ipaOverrides = { adorer: "adɔʁ", jouer: "ʒu", seMarier: "maʁi", tuer: "ty" };
     // Keep /i/ after the stop-plus-r cluster before the plural /j/ in concentrions.
-    const clusterPluralIpa = { seConcentrer: "kɔ̃sɑ̃tʁi", seRencontrer: "ʁɑ̃kɔ̃tʁi", sOffrir: "ɔfʁi" };
+    const clusterPluralIpa = { seConcentrer: "kɔ̃sɑ̃tʁi", seRencontrer: "ʁɑ̃kɔ̃tʁi", sOffrir: "ɔfʁi", decouvrir: "dekuvʁi" };
     let ipa = person === "nous" && clusterPluralIpa[source.key] || ipaOverrides[source.key];
     if (!ipa) {
       const raw = (row.ipa || verbPhraseIpa[row.full] || "").replace(/[/.\s‿]/gu, "");

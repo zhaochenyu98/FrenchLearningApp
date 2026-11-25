@@ -3,6 +3,11 @@
   // Shared sentence complements, independent of any tense module.
   // Negative complements are explicit when article choice depends on meaning.
   const exampleUsage = Object.freeze({
+    emmener: Object.freeze({"frComplement": "les enfants au parc", "enPredicate": "take the children to the park"}),
+    emporter: Object.freeze({"frComplement": "nos valises en partant", "enPredicate": "take our suitcases with us when leaving"}),
+    amener: Object.freeze({"frComplement": "nos amis à la fête", "enPredicate": "bring our friends to the party"}),
+    apporter: Object.freeze({"frComplement": "les documents à la réunion", "enPredicate": "bring the documents to the meeting"}),
+    decouvrir: Object.freeze({"frComplement": "de nouveaux paysages pendant nos voyages", "enPredicate": "discover new landscapes during our travels"}),
     seRencontrer: Object.freeze({"frComplement":"à la gare","enPredicate":"meet each other at the station"}),
     seDonner: Object.freeze({"frComplement":"des conseils","enPredicate":"give each other advice","negativeFrComplement":"de conseils"}),
     sOffrir: Object.freeze({"frComplement":"des fleurs","enPredicate":"give each other flowers","negativeFrComplement":"de fleurs"}),

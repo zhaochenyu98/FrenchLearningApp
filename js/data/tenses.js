@@ -20,6 +20,62 @@
         },
         verbs: [
           {
+            verbId: "emmener",
+            infinitive: "emmener",
+            infinitiveIpa: "/ɑ̃.mə.ne/",
+            meaning: "to take someone along / away",
+            auxiliary: "avoir",
+            pastParticiple: "emmené",
+            pastParticipleIpa: "/ɑ̃.mə.ne/",
+            pattern: "emmener → emmené",
+            note: "Use avoir despite the movement meaning. Keep e, not è, in emmené. Compare nous emmenons with j’emmène and j’emmènerai.",
+            statement: { fr: "Nous avons emmené les enfants au parc.", en: "We took the children to the park." },
+            negative: { fr: "Nous n’avons pas emmené les enfants au parc.", en: "We did not take the children to the park." },
+            question: { fr: "Avez-vous emmené votre chien en promenade ?", en: "Did you take your dog for a walk?" }
+          },
+          {
+            verbId: "emporter",
+            infinitive: "emporter",
+            infinitiveIpa: "/ɑ̃.pɔʁ.te/",
+            meaning: "to take something along / away",
+            auxiliary: "avoir",
+            pastParticiple: "emporté",
+            pastParticipleIpa: "/ɑ̃.pɔʁ.te/",
+            pattern: "emporter → emporté",
+            note: "Regular -er participle with avoir. Emporter emphasizes taking something with you or away; compare apporter, bringing it to a destination.",
+            statement: { fr: "Nous avons emporté nos valises en partant.", en: "We took our suitcases with us when we left." },
+            negative: { fr: "Nous n’avons pas emporté nos valises en partant.", en: "We did not take our suitcases with us when we left." },
+            question: { fr: "Avez-vous emporté un parapluie ?", en: "Did you take an umbrella with you?" }
+          },
+          {
+            verbId: "amener",
+            infinitive: "amener",
+            infinitiveIpa: "/a.mə.ne/",
+            meaning: "to bring someone / lead to",
+            auxiliary: "avoir",
+            pastParticiple: "amené",
+            pastParticipleIpa: "/a.mə.ne/",
+            pattern: "amener → amené",
+            note: "Use avoir despite the movement meaning. Keep e in amené. Amener usually brings someone to a destination; apporter usually brings an object.",
+            statement: { fr: "Nous avons amené nos amis à la fête.", en: "We brought our friends to the party." },
+            negative: { fr: "Nous n’avons pas amené nos amis à la fête.", en: "We did not bring our friends to the party." },
+            question: { fr: "Avez-vous amené vos enfants ici ?", en: "Did you bring your children here?" }
+          },
+          {
+            verbId: "apporter",
+            infinitive: "apporter",
+            infinitiveIpa: "/a.pɔʁ.te/",
+            meaning: "to bring something / provide",
+            auxiliary: "avoir",
+            pastParticiple: "apporté",
+            pastParticipleIpa: "/a.pɔʁ.te/",
+            pattern: "apporter → apporté",
+            note: "Regular -er participle with avoir. Apporter can mean bring an object or, figuratively, provide help or a solution.",
+            statement: { fr: "Nous avons apporté les documents à la réunion.", en: "We brought the documents to the meeting." },
+            negative: { fr: "Nous n’avons pas apporté les documents à la réunion.", en: "We did not bring the documents to the meeting." },
+            question: { fr: "Avez-vous apporté une solution au problème ?", en: "Did you provide a solution to the problem?" }
+          },
+          {
             verbId: "baisser",
             infinitive: "baisser",
             infinitiveIpa: "/be.se/",
@@ -1090,6 +1146,20 @@
             statement: { fr: "Il a mieux valu attendre le lendemain.", en: "It was better to wait until the next day." },
             negative: { fr: "Il a mieux valu ne pas partir seul.", en: "It was better not to leave alone." },
             question: { fr: "A-t-il mieux valu attendre le lendemain ?", en: "Was it better to wait until the next day?" }
+          },
+          {
+            verbId: "decouvrir",
+            infinitive: "découvrir",
+            infinitiveIpa: "/de.ku.vʁiʁ/",
+            meaning: "to discover / find out / uncover",
+            auxiliary: "avoir",
+            pastParticiple: "découvert",
+            pastParticipleIpa: "/de.ku.vɛʁ/",
+            pattern: "découvrir → découvert",
+            note: "Irregular participle with avoir. Final t is silent in découvert; it is pronounced in découverte when feminine agreement applies: la ville que nous avons découverte.",
+            statement: { fr: "Nous avons découvert de nouveaux paysages pendant nos voyages.", en: "We discovered new landscapes during our travels." },
+            negative: { fr: "Nous n’avons pas découvert de nouveaux paysages pendant nos voyages.", en: "We did not discover new landscapes during our travels." },
+            question: { fr: "Avez-vous découvert pourquoi le magasin était fermé ?", en: "Did you find out why the shop was closed?" }
           },
           {
             verbId: "reduire",

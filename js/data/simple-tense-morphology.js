@@ -64,6 +64,8 @@
   });
 
   const spellingOverrides = Object.freeze({
+    emmener: Object.freeze({ stem: "emmèner", ipa: "ɑ̃mɛnʁ", ruleId: "e-to-grave" }),
+    amener: Object.freeze({ stem: "amèner", ipa: "amɛnʁ", ruleId: "e-to-grave" }),
     payer: Object.freeze({ stem: "paier", ipa: "pɛʁ", ruleId: "ayer-optional" }),
     acheter: Object.freeze({ stem: "achèter", ipa: "aʃɛtʁ", ruleId: "e-to-grave" }),
     essayer: Object.freeze({ stem: "essaier", ipa: "esɛʁ", ruleId: "ayer-optional" }),

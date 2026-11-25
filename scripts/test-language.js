@@ -54,6 +54,7 @@ for (const [verbId, person, expected] of [
   ["seConcentrer", "vous", "/kə vu vu kɔ̃sɑ̃tʁije/"],
   ["seRencontrer", "nous", "/kə nu nu ʁɑ̃kɔ̃tʁijɔ̃/"],
   ["sOffrir", "nous", "/kə nu nuz‿ɔfʁijɔ̃/"],
+  ["decouvrir", "nous", "/kə nu dekuvʁijɔ̃/"],
   ["seReveiller", "nous", "/kə nu nu ʁevejjɔ̃/"],
   ["venir", "je", "/kə ʒə vjɛn/"],
   ["venir", "nous", "/kə nu vənjɔ̃/"],

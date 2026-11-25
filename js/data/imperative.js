@@ -18,6 +18,41 @@
   }
 
   const curated = Object.freeze({
+    emmener: command(
+      "Emmène ton frère au parc !",
+      "Take your brother to the park!",
+      "N’emmène pas le chien au musée !",
+      "Do not take the dog to the museum!",
+      "Emmène, emmenons, emmenez. Keep è in the tu form and drop -s. Emmener usually takes a person or animal along; compare emporter for an object."
+    ),
+    emporter: command(
+      "Emporte un parapluie !",
+      "Take an umbrella with you!",
+      "N’emporte pas trop de bagages !",
+      "Do not take too much luggage with you!",
+      "Regular -er imperative: emporte, emportons, emportez. Emporter emphasizes taking an object along or away when leaving."
+    ),
+    amener: command(
+      "Amène ton ami à notre fête !",
+      "Bring your friend to our party!",
+      "N’amène pas le chien ici !",
+      "Do not bring the dog here!",
+      "Amène, amenons, amenez. Keep è in the tu form and drop -s. Compare amène ton ami (a person) with apporte un dessert (an object)."
+    ),
+    apporter: command(
+      "Apporte les documents à la réunion !",
+      "Bring the documents to the meeting!",
+      "N’apporte pas de nourriture dans cette salle !",
+      "Do not bring food into this room!",
+      "Regular -er imperative: apporte, apportons, apportez. Apporter emphasizes bringing something to a destination or recipient."
+    ),
+    decouvrir: command(
+      "Découvre cette ville à pied !",
+      "Explore this city on foot!",
+      "Ne découvre pas encore le plat !",
+      "Do not uncover the dish yet!",
+      "Like ouvrir and offrir: découvre, découvrons, découvrez. Drop -s in the tu form, although the infinitive ends in -ir."
+    ),
     baisser: command(
       "Baisse le volume, s’il te plaît !",
       "Turn down the volume, please!",
@@ -830,7 +865,7 @@
     ])
   });
 
-  const erLikeTuKeys = new Set(["offrir", "ouvrir", "accueillir"]);
+  const erLikeTuKeys = new Set(["offrir", "ouvrir", "accueillir", "decouvrir"]);
 
   function recordError(key, error) {
     errors.push(Object.freeze({
