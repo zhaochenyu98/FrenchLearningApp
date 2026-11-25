@@ -6,7 +6,9 @@ const { search, data } = context.window.FR;
 const entries = [
   { id: "etre", title: "Être · Present", category: "Verbs & Tenses", text: "je suis nous sommes", destination: { tab: "verbs" } },
   { id: "habiller", title: "s’habiller · Futur simple", category: "Verbs & Tenses", text: "nous nous habillerons", destination: { tab: "verbs" } },
-  { id: "time", title: "Relative time", category: "Time", text: search.plainText(vm.runInContext("relativeTimeWords", context)), destination: { tab: "calendar" } },
+  { id: "relative-time", title: "Relative time", category: "Time", text: search.plainText(vm.runInContext("relativeTimeWords", context)), destination: { tab: "calendar" } },
+  { id: "time-clauses", title: "Connecting clauses", category: "Time", text: search.plainText(vm.runInContext("timeClauseMarkers", context)), destination: { tab: "calendar" } },
+  { id: "time-schedules", title: "Duration and schedules", category: "Time", text: search.plainText(vm.runInContext("timeScheduleWords", context)), destination: { tab: "calendar" } },
   { id: "articles", title: "Partitive articles", category: "Determiners", text: search.plainText(data.searchSections["determiners:partitives"]), destination: { tab: "determiners" } }
 ];
 const query = search.createIndex(entries);
@@ -14,7 +16,10 @@ assert.equal(query("etre").results[0].id, "etre");
 assert.equal(query("  ÊTRE   present ").results[0].id, "etre");
 assert.equal(query("s'habiller futur").results[0].id, "habiller");
 assert.equal(query("habillerons").results[0].id, "habiller");
-assert.equal(query("depuis").results[0].id, "time");
+assert.equal(query("depuis").results[0].id, "time-schedules");
+assert.equal(query("后天").results[0].id, "relative-time");
+assert.equal(query("au moment ou").results[0].id, "time-clauses");
+assert.equal(query("just as").results[0].id, "time-clauses");
 assert.equal(query("negation").results[0].id, "articles");
 assert.equal(query(" ").total, 0);
 assert.equal(query("zzzznomatch").total, 0);

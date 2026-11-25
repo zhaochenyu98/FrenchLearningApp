@@ -324,6 +324,9 @@
       calendar() {
         renderTimeSpanComparisons();
         renderCalendarCards(relativeTimeGrid, relativeTimeWords, "No relative time words available.");
+        renderCalendarCards(timeSequenceGrid, timeSequenceWords, "No sequence markers available.");
+        renderCalendarCards(timeClauseGrid, timeClauseMarkers, "No time-clause markers available.");
+        renderCalendarCards(timeScheduleGrid, timeScheduleWords, "No duration or schedule markers available.");
         renderCalendarCards(weekdaysGrid, weekdays, "No days available.");
         renderCalendarQuestionExamples(monthQuestionExamplesGrid, monthQuestionExamples, "No month questions available.");
         renderCalendarCards(monthsGrid, months, "No months available.");
@@ -1757,7 +1760,10 @@
       [
         ["Pronominal agreement", "pronominal", "pronominalAgreementGrid", ["accord", FR.data.pronominalVerbs.agreementModes, FR.data.pronominalVerbs.agreementContrasts]],
         ["Pronominal verb types", "pronominal", "pronominalOverviewGrid", FR.data.pronominalVerbs.types],
-        ["Relative time and schedule words", "calendar", "relativeTimeGrid", relativeTimeWords],
+        ["Time markers · Relative days and moments", "calendar", "relativeTimeGrid", relativeTimeWords],
+        ["Time markers · Before, after, and sequence", "calendar", "timeSequenceGrid", timeSequenceWords],
+        ["Time markers · Connecting clauses", "calendar", "timeClauseGrid", timeClauseMarkers],
+        ["Time markers · Duration and schedules", "calendar", "timeScheduleGrid", timeScheduleWords],
         ["An / année, jour / journée, soir / soirée", "calendar", "timeSpanComparisonGrid", timeSpanComparisons],
         ["Days of the week", "calendar", "weekdaysGrid", weekdays],
         ["Months", "calendar", "monthsGrid", [months, monthQuestionExamples]],

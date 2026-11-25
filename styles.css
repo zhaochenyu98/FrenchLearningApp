@@ -1980,12 +1980,11 @@
       margin-top: 12px;
     }
 
-    #relativeTimeGrid {
+    .time-marker-grid {
       align-items: start;
-      grid-auto-flow: dense;
     }
 
-    #relativeTimeGrid .calendar-multi-example-card {
+    .time-marker-grid .calendar-multi-example-card {
       grid-column: span 2;
     }
 
@@ -3287,7 +3286,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      #relativeTimeGrid .calendar-multi-example-card {
+      .time-marker-grid .calendar-multi-example-card {
         grid-column: 1 / -1;
       }
 

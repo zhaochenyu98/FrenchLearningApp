@@ -37,48 +37,237 @@
     ];
 
     const relativeTimeWords = [
-      { fr: "avant-hier", ipa: "/a.vɑ̃.tjɛʁ/", en: "the day before yesterday", note: "two days before today", example: "Avant-hier, nous avons visité le musée.", exampleEn: "The day before yesterday, we visited the museum." },
-      { fr: "hier", ipa: "/jɛʁ/", en: "yesterday", note: "the previous day", example: "Hier, j’ai fini mes devoirs.", exampleEn: "Yesterday, I finished my homework." },
-      { fr: "aujourd’hui", ipa: "/o.ʒuʁ.dɥi/", en: "today", note: "the current day", example: "Aujourd’hui, nous avons un cours de français.", exampleEn: "Today, we have a French class." },
-      { fr: "demain", ipa: "/də.mɛ̃/", en: "tomorrow", note: "the next day", example: "Demain, nous allons au marché.", exampleEn: "Tomorrow, we are going to the market." },
-      { fr: "après-demain", ipa: "/a.pʁɛ.də.mɛ̃/", en: "the day after tomorrow", note: "two days after today", example: "Après-demain, elle part en vacances.", exampleEn: "The day after tomorrow, she leaves for vacation." },
-      { fr: "tout de suite", ipa: "/tu də sɥit/", en: "immediately / right away", note: "The action happens now, without waiting. This is stronger and more immediate than bientôt.", example: "Appelle-moi tout de suite.", exampleEn: "Call me right away." },
-      { fr: "bientôt", ipa: "/bjɛ̃.to/", en: "soon", note: "The action will happen after a short or unspecified delay, but not necessarily immediately.", example: "Le cours va bientôt commencer.", exampleEn: "The class will start soon." },
-      { fr: "tôt", ipa: "/to/", en: "early", note: "adverb: describes when an action happens; it does not agree", example: "Je me lève tôt le matin.", exampleEn: "I get up early in the morning." },
-      { fr: "tard", ipa: "/taʁ/", en: "late", note: "adverb: describes when an action happens; it does not agree", example: "Le train arrive tard ce soir.", exampleEn: "The train arrives late tonight." },
+      {
+        fr: "avant-hier", ipa: "/a.vɑ̃.tjɛʁ/", en: "the day before yesterday", zh: "前天",
+        note: "Two days before today. Write it with a hyphen.", noteZh: "以今天为准，往前数两天。拼写时要加连字符。",
+        example: "Avant-hier, nous avons visité le musée.", exampleEn: "The day before yesterday, we visited the museum.", exampleZh: "前天我们参观了博物馆。"
+      },
+      {
+        fr: "hier", ipa: "/jɛʁ/", en: "yesterday", zh: "昨天",
+        note: "The calendar day before today.", noteZh: "指今天的前一天。",
+        example: "Hier, j’ai fini mes devoirs.", exampleEn: "Yesterday, I finished my homework.", exampleZh: "昨天我做完了作业。"
+      },
+      {
+        fr: "aujourd’hui", ipa: "/o.ʒuʁ.dɥi/", en: "today", zh: "今天",
+        note: "The current calendar day.", noteZh: "指说话当天。",
+        example: "Aujourd’hui, nous avons un cours de français.", exampleEn: "Today, we have a French class.", exampleZh: "今天我们有一节法语课。"
+      },
+      {
+        fr: "demain", ipa: "/də.mɛ̃/", en: "tomorrow", zh: "明天",
+        note: "The calendar day after today.", noteZh: "指今天的后一天。",
+        example: "Demain, nous allons au marché.", exampleEn: "Tomorrow, we are going to the market.", exampleZh: "明天我们去市场。"
+      },
+      {
+        fr: "après-demain", ipa: "/a.pʁɛ.də.mɛ̃/", en: "the day after tomorrow", zh: "后天",
+        note: "Two days after today. Write it with a hyphen.", noteZh: "以今天为准，往后数两天。拼写时要加连字符。",
+        example: "Après-demain, elle part en vacances.", exampleEn: "The day after tomorrow, she leaves for vacation.", exampleZh: "后天她出发去度假。"
+      },
+      {
+        fr: "maintenant", ipa: "/mɛ̃t.nɑ̃/", en: "now", zh: "现在",
+        note: "Points to the present and can signal that an action is starting now.", noteZh: "指现在，也可以表示某个动作从现在开始。",
+        example: "On peut commencer maintenant.", exampleEn: "We can start now.", exampleZh: "我们现在可以开始了。"
+      },
+      {
+        fr: "en ce moment", ipa: "/ɑ̃ sə mɔ.mɑ̃/", en: "at the moment / these days", zh: "此刻／最近这段时间",
+        note: "Describes what is happening now or what is true during the current period.", noteZh: "可指此刻正在发生的事，也可指最近这段时间的情况。",
+        example: "En ce moment, je travaille à la maison.", exampleEn: "I’m working from home at the moment.", exampleZh: "我最近这段时间在家办公。"
+      },
+      {
+        fr: "tout de suite", ipa: "/tu də sɥit/", en: "immediately / right away", zh: "马上／立刻",
+        note: "The action happens immediately, without waiting.", noteZh: "表示动作立刻发生，一点也不用等。",
+        example: "Appelle-moi tout de suite.", exampleEn: "Call me right away.", exampleZh: "马上给我打电话。"
+      },
+      {
+        fr: "bientôt", ipa: "/bjɛ̃.to/", en: "soon", zh: "很快／不久就",
+        note: "Use it for something expected after a short delay. À bientôt ! means “See you soon!”", noteZh: "表示预计不久就会发生的事。道别时，À bientôt ! 相当于“回头见！”",
+        example: "Le cours va bientôt commencer.", exampleEn: "The class will start soon.", exampleZh: "课很快就要开始了。"
+      },
+      {
+        fr: "prochainement", ipa: "/pʁɔ.ʃɛn.mɑ̃/", en: "soon / in the near future", zh: "不久／近期",
+        note: "A near-future equivalent of bientôt that you often see in announcements.", noteZh: "表示近期将要发生的事，意思接近 bientôt，常见于公告。",
+        example: "La nouvelle bibliothèque ouvrira prochainement.", exampleEn: "The new library will open soon.", exampleZh: "新图书馆将于近期开放。"
+      },
+      {
+        fr: "tout à l’heure", ipa: "/tu.ta.lœʁ/", en: "a little while ago / in a little while", zh: "刚才／待会儿",
+        note: "It can point to the recent past or the near future. The verb tense and context tell you which.",
+        noteZh: "既可指刚才，也可指待会儿。根据动词时态和上下文判断。",
+        examples: [
+          { label: "Recent past", fr: "Je l’ai appelé tout à l’heure.", en: "I called him a little while ago.", zh: "我刚才给他打了电话。" },
+          { label: "Near future", fr: "Je l’appellerai tout à l’heure.", en: "I’ll call him in a little while.", zh: "我待会儿给他打电话。" }
+        ]
+      }
+    ];
+
+    const timeSequenceWords = [
+      {
+        fr: "à un moment", ipa: "/a œ̃ mɔ.mɑ̃/", en: "at one point / at some point", zh: "在某个时候／有那么一刻",
+        note: "Introduces an unspecified point in a story or situation. À un moment donné is a common version of the same expression.",
+        noteZh: "引出叙述或情境中的某个时间点，具体时间没有说明。也常说 à un moment donné。",
+        example: "À un moment, tout le monde s’est mis à rire.", exampleEn: "At one point, everyone started laughing.", exampleZh: "有那么一刻，大家都笑了起来。"
+      },
+      {
+        fr: "à ce moment-là", ipa: "/a sə mɔ.mɑ̃ la/", en: "at that moment / at that point", zh: "就在那时／在那个时候",
+        note: "Refers back to a specific moment already mentioned or understood from context.", noteZh: "指前面已经提到或根据上下文可以确定的那个时间点。",
+        example: "La porte s’est ouverte. À ce moment-là, le chien est sorti.", exampleEn: "The door opened. At that moment, the dog went out.", exampleZh: "门开了。就在那时，狗跑了出去。"
+      },
+      {
+        fr: "la veille", ipa: "/la vɛj/", en: "the day before / the previous day", zh: "前一天",
+        note: "The day before a date or event in the story. Use hier for the day before today.", noteZh: "以叙述中的日期或事件为准，指前一天。以今天为准的“昨天”用 hier。",
+        example: "L’examen était mardi. J’ai révisé la veille.", exampleEn: "The exam was on Tuesday. I studied the day before.", exampleZh: "考试在星期二。我前一天复习了。"
+      },
+      {
+        fr: "le lendemain", ipa: "/lə lɑ̃d.mɛ̃/", en: "the next day / the following day", zh: "第二天／次日",
+        note: "The day after a date or event in the story. Use demain for the day after today.", noteZh: "以叙述中的日期或事件为准，指第二天。以今天为准的“明天”用 demain。",
+        example: "Elle est arrivée lundi. Elle a commencé son cours le lendemain.", exampleEn: "She arrived on Monday. She started her class the next day.", exampleZh: "她星期一到了，第二天开始上课。"
+      },
+      {
+        fr: "tôt", ipa: "/to/", en: "early", zh: "早",
+        note: "It describes when an action happens and has a fixed form.", noteZh: "说明动作发生得早，词形不随性数变化。",
+        example: "Je me lève tôt le matin.", exampleEn: "I get up early in the morning.", exampleZh: "我早上起得很早。"
+      },
+      {
+        fr: "tard", ipa: "/taʁ/", en: "late", zh: "晚",
+        note: "It describes when an action happens and has a fixed form.", noteZh: "说明动作发生得晚，词形不随性数变化。",
+        example: "Le train arrive tard ce soir.", exampleEn: "The train arrives late tonight.", exampleZh: "火车今晚很晚才到。"
+      },
+      {
+        fr: "plus tôt", ipa: "/ply to/", en: "earlier", zh: "更早／早些时候",
+        note: "Places an action before a time you are comparing it with.", noteZh: "表示动作发生在参照时间之前。",
+        example: "Demain, je partirai plus tôt.", exampleEn: "Tomorrow, I’ll leave earlier.", exampleZh: "明天我会早点出发。"
+      },
+      {
+        fr: "plus tard", ipa: "/ply taʁ/", en: "later", zh: "后来／晚一点",
+        note: "Use it alone for “later.” Put a duration before it to say how much later.",
+        noteZh: "单独用表示“后来”或“晚一点”。前面加一段时间，可说明晚了多久。",
+        examples: [
+          { label: "Unspecified time", fr: "Je te rappellerai plus tard.", en: "I’ll call you back later.", zh: "我晚点给你回电话。" },
+          { label: "Measured interval", fr: "Trois jours plus tard, elle a répondu.", en: "Three days later, she replied.", zh: "三天后，她回复了。" }
+        ]
+      },
       {
         fr: "avant",
         ipa: "/a.vɑ̃/",
         en: "before / earlier",
-        note: "Use avant + a noun or time. Before an infinitive, use avant de. A duration can come before avant when the reference event is stated or already understood.",
+        zh: "在……之前／以前",
+        note: "Use avant with a noun or time, or on its own when the reference is clear. Use avant de with an infinitive. A duration can come before avant.",
+        noteZh: "avant 可接名词或时间。参照时间明确时也能单独使用。接动词原形时用 avant de。前面可以加一段时间。",
         examples: [
-          { label: "avant + noun / time", fr: "Je prends un café avant le cours.", en: "I have a coffee before class." },
-          { label: "avant de + infinitive", fr: "Ferme la porte avant de partir.", en: "Close the door before leaving." },
-          { label: "duration + avant", fr: "Deux jours avant le voyage, nous avons préparé les valises.", en: "Two days before the trip, we packed the suitcases." }
+          { label: "avant + noun / time", fr: "Je prends un café avant le cours.", en: "I have a coffee before class.", zh: "上课前我喝杯咖啡。" },
+          { label: "avant de + infinitive", fr: "Ferme la porte avant de partir.", en: "Close the door before leaving.", zh: "离开前把门关上。" },
+          { label: "duration + avant", fr: "Deux jours avant le voyage, nous avons préparé les valises.", en: "Two days before the trip, we packed the suitcases.", zh: "出发前两天，我们收拾好了行李。" }
         ]
       },
       {
         fr: "après",
         ipa: "/a.pʁɛ/",
         en: "after / afterward",
-        note: "Use après + a noun or time. For “after doing,” use après avoir or après être + past participle, not après de + infinitive. A duration can come before après.",
+        zh: "在……之后／随后",
+        note: "Use après with a noun or time, or on its own to mean “afterward.” For “after doing,” use après avoir or après être with a past participle. A duration can come before après.",
+        noteZh: "après 可接名词或时间，也可单独表示“随后”。表示“做完某事后”时用 après avoir 或 après être 加过去分词。前面可以加一段时间。",
         examples: [
-          { label: "après + noun / time", fr: "Nous dînons après le cours.", en: "We have dinner after class." },
-          { label: "après avoir + past participle", fr: "Après avoir mangé, je fais la vaisselle.", en: "After eating, I do the dishes." },
-          { label: "après être + past participle", fr: "Après être arrivée à Paris, elle a appelé sa mère.", en: "After arriving in Paris, she called her mother." },
-          { label: "duration + après", fr: "Deux jours après son arrivée, il a commencé les cours.", en: "Two days after his arrival, he started classes." }
+          { label: "après + noun / time", fr: "Nous dînons après le cours.", en: "We have dinner after class.", zh: "我们下课后吃晚饭。" },
+          { label: "après avoir + past participle", fr: "Après avoir mangé, je fais la vaisselle.", en: "After eating, I do the dishes.", zh: "吃完饭后我洗碗。" },
+          { label: "après être + past participle", fr: "Après être arrivée à Paris, elle a appelé sa mère.", en: "After arriving in Paris, she called her mother.", zh: "到巴黎后，她给妈妈打了电话。" },
+          { label: "duration + après", fr: "Deux jours après son arrivée, il a commencé les cours.", en: "Two days after his arrival, he started classes.", zh: "到达两天后，他开始上课了。" }
         ]
+      },
+      {
+        fr: "puis", ipa: "/pɥi/", en: "then / next", zh: "然后／接着",
+        note: "Links the next action in a sequence. Ensuite can also mean “then” or “next.”",
+        noteZh: "引出接下来发生的动作。ensuite 也可以表示“然后”或“接着”。",
+        example: "Je prends le métro, puis je marche jusqu’au bureau.", exampleEn: "I take the subway, then I walk to the office.", exampleZh: "我先坐地铁，然后步行去办公室。"
+      }
+    ];
+
+    const timeClauseMarkers = [
+      {
+        fr: "quand", ipa: "/kɑ̃/", en: "when", zh: "当……时／……的时候",
+        note: "The everyday connector for saying when something happens. For future events, French can use the future tense in the quand clause.",
+        noteZh: "最常用的时间连接词，说明事情在什么时候发生。谈论将来的事时，quand 从句可以用将来时。",
+        example: "Je t’appellerai quand j’arriverai.", exampleEn: "I’ll call you when I arrive.", exampleZh: "我到了就给你打电话。"
+      },
+      {
+        fr: "lorsque", ipa: "/lɔʁskə/", en: "when", zh: "当……时",
+        note: "Works like quand in a time clause and is common in writing.", noteZh: "引导时间从句时用法类似 quand，常见于书面语。",
+        example: "Lorsque le musée ouvre, les visiteurs entrent.", exampleEn: "When the museum opens, the visitors go inside.", exampleZh: "博物馆开门时，参观者就进去了。"
+      },
+      {
+        fr: "au moment où", ipa: "/o mɔ.mɑ̃ u/", en: "just as / at the moment when", zh: "正当……时／就在……的那一刻",
+        note: "Pinpoints the moment when two events coincide.", noteZh: "强调两件事恰好发生在同一时刻。",
+        example: "Le téléphone a sonné au moment où je fermais la porte.", exampleEn: "The phone rang just as I was closing the door.", exampleZh: "就在我关门的那一刻，电话响了。"
+      },
+      {
+        fr: "pendant que", ipa: "/pɑ̃.dɑ̃ kə/", en: "while", zh: "当……的时候／在……期间",
+        note: "Shows that two actions overlap in time. Use pendant que with a clause and pendant with a noun or a duration.",
+        noteZh: "表示两个动作在时间上有重叠。pendant que 后接从句，pendant 后接名词或一段时间。",
+        example: "Je prépare le dîner pendant que tu mets la table.", exampleEn: "I’ll make dinner while you set the table.", exampleZh: "我做晚饭，你同时摆好餐具。"
+      },
+      {
+        fr: "dès que", ipa: "/dɛ kə/", en: "as soon as", zh: "一……就……",
+        note: "Shows that the main action happens as soon as the other event occurs.", noteZh: "表示从句里的事一发生，主句里的动作就紧接着发生。",
+        example: "Dès que le bus arrivera, nous monterons.", exampleEn: "As soon as the bus arrives, we’ll get on.", exampleZh: "公交车一到，我们就上车。"
+      },
+      {
+        fr: "avant que", ipa: "/a.vɑ̃ kə/", en: "before + clause", zh: "在……之前",
+        note: "Use the subjunctive in the clause after avant que. With the same subject, you can usually use avant de with an infinitive.",
+        noteZh: "avant que 后的从句用虚拟式。两个动作的主语相同时，通常可以用 avant de 加动词原形。",
+        example: "Rentrons avant qu’il fasse nuit.", exampleEn: "Let’s go home before it gets dark.", exampleZh: "我们在天黑前回家吧。"
+      },
+      {
+        fr: "après que", ipa: "/a.pʁɛ kə/", en: "after + clause", zh: "在……之后／等……之后",
+        note: "Standard French uses the indicative in the clause after après que. For a future action completed first, you can use the future perfect.",
+        noteZh: "标准法语中，après que 后的从句用直陈式。如果从句表示将来先完成的动作，可以用先将来时。",
+        example: "Nous quitterons la gare après que le train sera parti.", exampleEn: "We’ll leave the station after the train has left.", exampleZh: "等火车开走后，我们就离开车站。"
+      }
+    ];
+
+    const timeScheduleWords = [
+      {
+        fr: "en + durée", speech: "en deux heures", ipa: "/ɑ̃/", en: "in + the time it takes to finish", zh: "花了……时间做完／用……时间完成",
+        note: "Gives the time it takes to complete a task or reach a result.",
+        noteZh: "说明完成一件事或达到某个结果用了多长时间。",
+        example: "J’ai lu ce livre en deux heures.", exampleEn: "I read this book in two hours.", exampleZh: "我花了两个小时读完这本书。"
+      },
+      {
+        fr: "pendant + durée", speech: "pendant deux heures", ipa: "/pɑ̃.dɑ̃/", en: "for + a period of time", zh: "持续……／做了……时间",
+        note: "Gives the length of the activity itself. The example says how long I spent reading. With an event noun, pendant means “during,” as in pendant le cours.",
+        noteZh: "说明一个动作本身持续了多久。例句只说明我读了多久。接表示事件的名词时，pendant 表示“在……期间”，如 pendant le cours（上课期间）。",
+        example: "J’ai lu ce livre pendant deux heures.", exampleEn: "I spent two hours reading this book.", exampleZh: "这本书我读了两个小时。"
+      },
+      {
+        fr: "depuis + point / durée", speech: "depuis deux heures", ipa: "/də.pɥi/", en: "since / for, with the activity still going on", zh: "自……以来／到现在已经……",
+        note: "Use a starting point (depuis midi) or an elapsed duration (depuis deux heures). When the activity is still going on now, French usually uses the present tense.",
+        noteZh: "可以接起点（depuis midi，从中午开始）或已经过去的时长（depuis deux heures，已经两个小时了）。动作现在还在持续时，法语通常用现在时。",
+        example: "Je lis ce livre depuis deux heures.", exampleEn: "I’ve been reading this book for two hours.", exampleZh: "这本书我已经读了两个小时了，还在读。"
+      },
+      {
+        fr: "il y a + durée", speech: "il y a deux heures", en: "an amount of time ago", zh: "……以前／……前",
+        note: "Counts back from now to when something happened. In the example, the two hours are measured from the moment I started reading.",
+        noteZh: "从现在往回数，说明过去的事情发生在多久以前。例句说的是开始读书的时间。",
+        example: "J’ai commencé à lire ce livre il y a deux heures.", exampleEn: "I started reading this book two hours ago.", exampleZh: "我两个小时前开始读这本书。"
+      },
+      {
+        fr: "dans + durée", speech: "dans vingt minutes", ipa: "/dɑ̃/", en: "in + an amount of time", zh: "……之后／再过……",
+        note: "Counts forward from now or another reference point to when something will happen.", noteZh: "从现在或某个参照时间往后数，说明再过多久事情就会发生。",
+        example: "Le cours commence dans vingt minutes.", exampleEn: "The class starts in twenty minutes.", exampleZh: "再过二十分钟就上课了。"
+      },
+      {
+        fr: "pour + durée", speech: "pour six mois", ipa: "/puʁ/", en: "for + a planned duration", zh: "计划持续……／为期……",
+        note: "Gives a planned length for an arrangement such as a visit or rental.", noteZh: "说明计划中的时长，常用于停留、租赁等安排。",
+        example: "Je vais louer cet appartement pour six mois.", exampleEn: "I am going to rent this apartment for six months.", exampleZh: "我打算租这套公寓六个月。"
       },
       {
         fr: "prochain / prochaine",
         speech: "prochain, prochaine",
         ipa: "/pʁɔ.ʃɛ̃/ · /pʁɔ.ʃɛn/",
         en: "next",
-        note: "It agrees with the noun. For the next calendar period, place it after the time noun: lundi prochain, la semaine prochaine. Before a noun, it can mean the next one in a sequence: le prochain train.",
+        zh: "下一个／下一次的",
+        note: "It agrees with the noun. Place it after a time noun for the next calendar period, as in lundi prochain or la semaine prochaine. Before a noun, it can mean the next one in a sequence, as in le prochain train.",
+        noteZh: "要与名词配合性数。表示下一个日历时段时，放在时间名词后。放在名词前可以表示顺序上的下一个，如 le prochain train（下一班火车）。",
         examples: [
-          { label: "specific day — no article", fr: "Nous partons lundi prochain.", en: "We are leaving next Monday." },
-          { label: "calendar period — agreement", fr: "Elle revient la semaine prochaine.", en: "She is returning next week." },
-          { label: "next in a sequence", fr: "Je prends le prochain train.", en: "I am taking the next train." }
+          { label: "Specific day", fr: "Nous partons lundi prochain.", en: "We are leaving next Monday.", zh: "我们下周一出发。" },
+          { label: "Calendar period", fr: "Elle revient la semaine prochaine.", en: "She is returning next week.", zh: "她下周回来。" },
+          { label: "Next in a sequence", fr: "Je prends le prochain train.", en: "I am taking the next train.", zh: "我坐下一班火车。" }
         ]
       },
       {
@@ -86,21 +275,31 @@
         speech: "dernier, dernière",
         ipa: "/dɛʁ.nje/ · /dɛʁ.njɛʁ/",
         en: "last / previous",
-        note: "It agrees with the noun. After a calendar noun, it means the previous one: mardi dernier, la semaine dernière. Before a noun, it means the final or last one in a sequence: le dernier train.",
+        zh: "上一个／最后一个",
+        note: "It agrees with the noun. After a calendar noun it means the previous one, as in mardi dernier. Before a noun it can mean the final one in a sequence, as in le dernier train.",
+        noteZh: "要与名词配合性数。放在时间名词后表示上一个日历时段。放在名词前可以表示顺序上的最后一个，如 le dernier train（末班火车）。",
         examples: [
-          { label: "specific day — no article", fr: "J’ai vu Paul mardi dernier.", en: "I saw Paul last Tuesday." },
-          { label: "calendar period — agreement", fr: "Elle a beaucoup travaillé la semaine dernière.", en: "She worked a lot last week." },
-          { label: "final in a sequence", fr: "Nous prenons le dernier train ce soir.", en: "We are taking the last train tonight." }
+          { label: "Specific day", fr: "J’ai vu Paul mardi dernier.", en: "I saw Paul last Tuesday.", zh: "我上周二见到了保罗。" },
+          { label: "Calendar period", fr: "Elle a beaucoup travaillé la semaine dernière.", en: "She worked a lot last week.", zh: "她上周工作很忙。" },
+          { label: "Final in a sequence", fr: "Nous prenons le dernier train ce soir.", en: "We are taking the last train tonight.", zh: "我们今晚坐末班火车。" }
         ]
       },
-      { fr: "dans + durée", speech: "dans vingt minutes", ipa: "/dɑ̃/", en: "in + an amount of time", note: "Marks how long from now (or another reference point) until an event begins. It answers ‘when?’, not ‘for how long?’", example: "Le cours commence dans vingt minutes.", exampleEn: "The class starts in twenty minutes." },
-      { fr: "pour + durée", speech: "pour six mois", ipa: "/puʁ/", en: "for + a planned duration", note: "Presents an intended or scheduled length, especially with plans, travel, rentals, and arrangements. For an actual completed duration, pendant is usually clearer.", example: "Je vais louer cet appartement pour six mois.", exampleEn: "I am going to rent this apartment for six months." },
-      { fr: "à partir de + moment", speech: "à partir de lundi", ipa: "/a paʁ.tiʁ də/", en: "starting from / as of", note: "Marks the point when a new situation begins and continues afterward.", example: "À partir de lundi, je travaille à la maison.", exampleEn: "Starting Monday, I work from home." },
-      { fr: "durée + plus tard", speech: "trois jours plus tard", ipa: "/ply taʁ/", en: "an amount of time later", note: "Places an event a measured time after an earlier reference in the story or conversation.", example: "Trois jours plus tard, elle a répondu.", exampleEn: "Three days later, she replied." },
-      { fr: "de ... à ...", speech: "de neuf heures à dix-huit heures", ipa: "/də ... a .../", en: "from ... to ...", note: "Gives the starting and ending boundaries of a schedule, date range, or period.", example: "La bibliothèque est ouverte de neuf heures à dix-huit heures.", exampleEn: "The library is open from nine a.m. to six p.m." },
-      { fr: "jusqu’en + mois / année", speech: "jusqu’en décembre", ipa: "/ʒys.kɑ̃/", en: "until + a month / year / season", note: "Use jusqu’en before a month, year, or season introduced by en. Compare jusqu’à lundi and jusqu’à dix heures.", example: "Nous restons ici jusqu’en décembre.", exampleEn: "We are staying here until December." },
-      { fr: "pendant + durée", speech: "pendant deux heures", ipa: "/pɑ̃.dɑ̃/", en: "for / during a bounded duration", note: "Measures the actual duration of an action, whether past, present, or future. It can also mean ‘during’: pendant le cours.", example: "Nous avons étudié pendant deux heures.", exampleEn: "We studied for two hours." },
-      { fr: "depuis + point / durée", speech: "depuis trois ans", ipa: "/də.pɥi/", en: "since / for, continuing at the reference time", note: "Use a starting point (depuis lundi) or a duration (depuis trois ans). If the situation still continues now, French normally uses the present tense.", example: "J’habite ici depuis trois ans.", exampleEn: "I have lived here for three years." }
+      {
+        fr: "à partir de + moment", speech: "à partir de lundi", ipa: "/a paʁ.tiʁ də/", en: "starting from / as of", zh: "从……开始／自……起",
+        note: "Marks the point when a new situation begins and continues afterward.", noteZh: "指出新情况开始并继续下去的时间点。",
+        example: "À partir de lundi, je travaille à la maison.", exampleEn: "Starting Monday, I work from home.", exampleZh: "从星期一开始，我就在家办公。"
+      },
+      {
+        fr: "de ... à ...", speech: "de neuf heures à dix-huit heures", ipa: "/də ... a .../", en: "from ... to ...", zh: "从……到……",
+        note: "Gives the start and end of a schedule or period.", noteZh: "同时说明一段时间的起点和终点。",
+        example: "La bibliothèque est ouverte de neuf heures à dix-huit heures.", exampleEn: "The library is open from nine a.m. to six p.m.", exampleZh: "图书馆从上午九点开到下午六点。"
+      },
+      {
+        fr: "jusqu’en + mois / année", speech: "jusqu’en décembre", ipa: "/ʒys.kɑ̃/", en: "until + a month / year", zh: "直到……月／年",
+        note: "Marks an endpoint. Use jusqu’en with months and years that take en. For a weekday or clock time, use jusqu’à, as in jusqu’à lundi or jusqu’à dix heures.",
+        noteZh: "表示终点。月份和年份通常用 jusqu’en。星期几或具体钟点用 jusqu’à，如 jusqu’à lundi 或 jusqu’à dix heures。",
+        example: "Nous restons ici jusqu’en décembre.", exampleEn: "We are staying here until December.", exampleZh: "我们会在这里待到十二月。"
+      }
     ];
 
     const timeSpanComparisons = [

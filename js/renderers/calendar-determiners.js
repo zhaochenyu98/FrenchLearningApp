@@ -5,25 +5,29 @@
         return;
       }
       list.forEach(item => {
-        const examples = item.examples || (item.example ? [{ fr: item.example, en: item.exampleEn }] : []);
+        const examples = item.examples || (item.example ? [{ fr: item.example, en: item.exampleEn, zh: item.exampleZh }] : []);
         const button = document.createElement("button");
         button.className = `example-card${examples.length > 1 ? " calendar-multi-example-card" : ""}`;
         button.type = "button";
         button.innerHTML = `
-          <div class="french-line">${item.fr}</div>
+          <div class="french-line" lang="fr">${item.fr}</div>
           ${item.ipa ? `<div class="calendar-ipa">${item.ipa}</div>` : ""}
           <div class="translation">${item.en}</div>
+          ${item.zh ? `<div class="translation" lang="zh-Hans">${item.zh}</div>` : ""}
           <div class="grammar-note">${item.note}</div>
+          ${item.noteZh ? `<div class="grammar-note" lang="zh-Hans">${item.noteZh}</div>` : ""}
           ${examples.length === 1 ? `
-            <div class="translation"><strong>Example:</strong> ${examples[0].fr}</div>
+            <div class="translation"><strong>Example:</strong> <span lang="fr">${examples[0].fr}</span></div>
             <div class="translation">${examples[0].en}</div>
+            ${examples[0].zh ? `<div class="translation" lang="zh-Hans">${examples[0].zh}</div>` : ""}
           ` : examples.length ? `
             <div class="calendar-example-list">
               ${examples.map((example, index) => `
                 <div class="calendar-example-item">
                   <div class="tiny-label">${example.label || `Example ${index + 1}`}</div>
-                  <div class="translation"><strong>${example.fr}</strong></div>
+                  <div class="translation"><strong lang="fr">${example.fr}</strong></div>
                   <div class="translation">${example.en}</div>
+                  ${example.zh ? `<div class="translation" lang="zh-Hans">${example.zh}</div>` : ""}
                 </div>
               `).join("")}
             </div>

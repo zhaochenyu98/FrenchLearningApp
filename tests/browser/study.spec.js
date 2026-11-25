@@ -99,6 +99,39 @@ test("search handles accents, apostrophes, keyboard navigation, and Escape", asy
   await expect(page.locator("#openGlobalSearch")).toBeFocused();
 });
 
+test("Time markers are searchable and show English and Chinese examples", async ({ page }) => {
+  await search(page, "au moment ou");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Time markers · Connecting clauses" }).click();
+  const clauses = page.locator("#timeClauseGrid");
+  await expect(clauses).toBeFocused();
+  const exactMoment = clauses.getByRole("button", { name: /^au moment où/ });
+  await expect(exactMoment).toContainText("just as / at the moment when");
+  await expect(exactMoment.locator('.grammar-note[lang="zh-Hans"]')).toContainText("同一时刻");
+  await expect(exactMoment.locator('.translation[lang="zh-Hans"]').last()).toContainText("电话响了");
+
+  await search(page, "刚才");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Time markers · Relative days and moments" }).click();
+  const relative = page.locator("#relativeTimeGrid");
+  await expect(relative).toBeFocused();
+  const earlierOrLater = relative.getByRole("button", { name: /^tout à l’heure/ });
+  await expect(earlierOrLater.locator('.calendar-example-item .translation[lang="zh-Hans"]')).toHaveText([
+    "我刚才给他打了电话。",
+    "我待会儿给他打电话。"
+  ]);
+
+  await search(page, "读完这本书");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Time markers · Duration and schedules" }).click();
+  const duration = page.locator("#timeScheduleGrid");
+  await expect(duration).toBeFocused();
+  await expect(duration.locator(".example-card:nth-child(-n+4) .french-line")).toHaveText([
+    "en + durée", "pendant + durée", "depuis + point / durée", "il y a + durée"
+  ]);
+  const completion = duration.getByRole("button", { name: /^en \+ durée/ });
+  await expect(completion).toContainText("I read this book in two hours.");
+  await expect(completion.locator('.translation[lang="zh-Hans"]').last()).toHaveText("我花了两个小时读完这本书。");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("search has no-match feedback and bounded, expandable results", async ({ page }) => {
   await search(page, "zzzz-no-match");
   await expect(page.locator("#globalSearchStatus")).toContainText("No matches");
