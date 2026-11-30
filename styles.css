@@ -2029,6 +2029,34 @@
       line-height: 1.35;
     }
 
+    .coi-person-table {
+      grid-column: 1 / -1;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .coi-person-table caption {
+      padding-bottom: 8px;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .coi-person-table th,
+    .coi-person-table td {
+      padding: 8px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .coi-person-table th {
+      background: var(--accent-soft);
+    }
+
+    .coi-person-examples {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    }
+
     .possessive-pronoun-panel {
       min-width: 0;
     }

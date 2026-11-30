@@ -587,7 +587,7 @@
       },
       {
         title: "pour + person as beneficiary",
-        pattern: "When pour + person means “for someone / on someone’s behalf” and the verb allows a beneficiary, COI can replace that person.",
+        pattern: "With verbs such as préparer, acheter, and faire, a person who benefits from the action can be expressed with a COI pronoun. The pronoun goes with the verb and pour drops out.",
         examples: [
           { from: "Je prépare le dîner pour mes parents.", to: "Je leur prépare le dîner.", en: "I prepare dinner for my parents. → I prepare them dinner." },
           { from: "Elle achète un cadeau pour Paul.", to: "Elle lui achète un cadeau.", en: "She buys a gift for Paul. → She buys him a gift." },
@@ -597,6 +597,35 @@
     ];
 
     const coiAvoidRules = [
+      {
+        title: "Penser à and tenir à with a person",
+        pattern: "Use a tonic pronoun (moi, toi, lui, elle, nous, vous, eux, or elles) after à. With these verbs, use y for a thing or idea, as in J’y pense.",
+        examples: [
+          { from: "Je pense à Marie.", to: "Je pense à elle.", avoid: "Not: Je lui pense.", en: "I think about Marie. → I think about her.", zh: "我想到 Marie。→ 我想到她。" },
+          { from: "Il tient à ses parents.", to: "Il tient à eux.", avoid: "Not: Il leur tient.", en: "He cares about his parents. → He cares about them.", zh: "他很在乎父母。→ 他很在乎他们。" },
+          { from: "Nous pensons à toi.", to: "Nous pensons à toi.", avoid: "Not: Nous te pensons.", en: "We are thinking about you.", zh: "我们在想你。" }
+        ]
+      },
+      {
+        title: "Être à, faire attention à, and avoir affaire à",
+        pattern: "Use à + a tonic pronoun for the owner in être à and for a person in faire attention à or avoir affaire à.",
+        examples: [
+          { from: "Ce vélo est à Léa.", to: "Ce vélo est à elle.", en: "This bike belongs to Léa. → This bike belongs to her.", zh: "这辆自行车是 Léa 的。→ 这辆自行车是她的。" },
+          { from: "Fais attention à ton petit frère.", to: "Fais attention à lui.", en: "Keep an eye on your little brother. → Keep an eye on him.", zh: "留意你弟弟。→ 留意他。" },
+          { from: "Tu as affaire à la directrice.", to: "Tu as affaire à elle.", en: "You’re dealing with the director. → You’re dealing with her.", zh: "你在跟那位主管打交道。→ 你在跟她打交道。" }
+        ]
+      },
+      {
+        title: "Pronominal verbs with à + person",
+        pattern: "With se fier à, s’habituer à, s’intéresser à, s’opposer à, and s’adresser à, keep the reflexive pronoun with the verb and use à + a tonic pronoun for the other person.",
+        examples: [
+          { from: "On peut se fier à Clara.", to: "On peut se fier à elle.", en: "We can trust Clara. → We can trust her.", zh: "可以信赖 Clara。→ 可以信赖她。" },
+          { from: "Lina s’est habituée à ses nouveaux collègues.", to: "Lina s’est habituée à eux.", en: "Lina got used to her new colleagues. → Lina got used to them.", zh: "Lina 已经习惯和新同事相处了。→ Lina 已经习惯和他们相处了。" },
+          { from: "La journaliste s’intéresse à ces deux actrices.", to: "La journaliste s’intéresse à elles.", en: "The journalist is interested in these two actresses. → The journalist is interested in them.", zh: "这位记者关注这两位女演员。→ 这位记者关注她们。" },
+          { from: "Plusieurs élus s’opposent au maire.", to: "Plusieurs élus s’opposent à lui.", en: "Several elected officials oppose the mayor. → Several elected officials oppose him.", zh: "几位民选官员反对市长。→ 几位民选官员反对他。" },
+          { from: "Adressez-vous à la réceptionniste.", to: "Adressez-vous à elle.", en: "Speak to the receptionist. → Speak to her.", zh: "请找前台接待员。→ 请找她。" }
+        ]
+      },
       {
         title: "Direct object, not indirect object",
         pattern: "If the person directly receives the action with no à/pour pattern, use COD pronouns le / la / les instead.",
@@ -626,20 +655,11 @@
       },
       {
         title: "à + place or à + thing: usually y",
-        pattern: "COI pronouns are mainly for people. For places, things, and ideas after à, use y.",
+        pattern: "Many complements that name a place, thing, or idea after à can be replaced by y.",
         examples: [
           { from: "Je vais à Paris.", to: "J’y vais.", avoid: "Not: Je lui vais.", en: "I am going to Paris. → I am going there." },
           { from: "Je pense à ce problème.", to: "J’y pense.", avoid: "Not: Je lui pense.", en: "I think about this problem. → I think about it." },
           { from: "Elle s’intéresse à ce cours.", to: "Elle s’y intéresse.", avoid: "Not: Elle lui s’intéresse.", en: "She is interested in this class. → She is interested in it." }
-        ]
-      },
-      {
-        title: "Some à + person verbs keep tonic pronouns",
-        pattern: "With verbs like penser à and tenir à, a person is normally kept as à + tonic pronoun; a thing still becomes y.",
-        examples: [
-          { from: "Je pense à Marie.", to: "Je pense à elle.", avoid: "Not: Je lui pense.", en: "I think about Marie. → I think about her." },
-          { from: "Il tient à ses parents.", to: "Il tient à eux.", avoid: "Not: Il leur tient.", en: "He cares about his parents. → He cares about them." },
-          { from: "Nous pensons à toi.", to: "Nous pensons à toi.", avoid: "Not: Nous te pensons.", en: "We are thinking about you." }
         ]
       },
       {
@@ -664,15 +684,16 @@
 
     const coiPatternRows = [
       {
-        title: "1. Statement",
-        placement: "Before the conjugated verb.",
-        note: "In a normal sentence, the COI pronoun goes directly before the verb it belongs to.",
+        title: "Simple tense and negation",
+        placement: "subject + COI + verb",
+        note: "In a negative sentence, use ne + COI + verb + pas. The COI also stays before the verb in a question.",
+        noteZh: "否定句的顺序是 ne + 间接宾语代词 + 动词 + pas。变成疑问句时，代词仍在动词前。",
         examples: [
           {
             meaning: "speak to him / her",
-            statement: { fr: "Je lui parle.", en: "I speak to him / her." },
-            negative: { fr: "Je ne lui parle pas.", en: "I do not speak to him / her." },
-            question: { fr: "Est-ce que je lui parle ?", en: "Do I speak to him / her?" }
+            statement: { fr: "Je lui parle.", en: "I speak to him / her.", zh: "我跟他／她说话。" },
+            negative: { fr: "Je ne lui parle pas.", en: "I do not speak to him / her.", zh: "我不跟他／她说话。" },
+            question: { fr: "Est-ce que je lui parle ?", en: "Do I speak to him / her?", zh: "我跟他／她说话吗？" }
           },
           {
             meaning: "answer them",
@@ -689,7 +710,7 @@
         ]
       },
       {
-        title: "2. Imperative",
+        title: "Imperative",
         placement: "Affirmative command: after the verb with a hyphen. Negative command: before the verb.",
         note: "Special case: me / te become moi / toi in affirmative commands, but return to me / te in negative commands.",
         labels: {
@@ -719,40 +740,16 @@
         ]
       },
       {
-        title: "3. Verb + infinitive",
-        placement: "Before the infinitive, not before the conjugated helper verb.",
-        note: "With aller + infinitive, pouvoir + infinitive, il faut + infinitive, etc., place COI before the infinitive.",
-        examples: [
-          {
-            meaning: "going to call him / her",
-            statement: { fr: "Je vais lui téléphoner.", en: "I am going to call him / her." },
-            negative: { fr: "Je ne vais pas lui téléphoner.", en: "I am not going to call him / her." },
-            question: { fr: "Vais-je lui téléphoner ?", en: "Am I going to call him / her?" }
-          },
-          {
-            meaning: "must answer them",
-            statement: { fr: "Il faut leur répondre.", en: "We need to answer them." },
-            negative: { fr: "Il ne faut pas leur répondre.", en: "We must not answer them." },
-            question: { fr: "Faut-il leur répondre ?", en: "Do we need to answer them?" }
-          },
-          {
-            meaning: "can give me your number",
-            statement: { fr: "Tu peux me donner ton numéro.", en: "You can give me your number." },
-            negative: { fr: "Tu ne peux pas me donner ton numéro.", en: "You cannot give me your number." },
-            question: { fr: "Peux-tu me donner ton numéro ?", en: "Can you give me your number?" }
-          }
-        ]
-      },
-      {
-        title: "4. Passé composé",
-        placement: "Before the auxiliary verb.",
-        note: "COI comes before avoir / être in passé composé. The past participle does not agree with the COI pronoun.",
+        title: "Passé composé of the main verb",
+        placement: "subject + COI + auxiliary + past participle",
+        note: "Before avoir, me and te become m’ and t’. The subject determines the form of avoir. In the negative, use ne + COI + auxiliary + pas + past participle. A COI has no effect on past-participle agreement.",
+        noteZh: "代词放在助动词前。me 和 te 在 avoir 的变位形式前省音为 m’ 和 t’。avoir 按主语变位。否定句的 pas 放在助动词后。间接宾语代词不影响过去分词的配合。",
         examples: [
           {
             meaning: "spoke to him / her",
-            statement: { fr: "Je lui ai parlé.", en: "I spoke to him / her." },
-            negative: { fr: "Je ne lui ai pas parlé.", en: "I did not speak to him / her." },
-            question: { fr: "Lui ai-je parlé ?", en: "Did I speak to him / her?" }
+            statement: { fr: "Je lui ai parlé.", en: "I spoke to him / her.", zh: "我跟他／她说过话。" },
+            negative: { fr: "Je ne lui ai pas parlé.", en: "I did not speak to him / her.", zh: "我没跟他／她说话。" },
+            question: { fr: "Lui ai-je parlé ?", en: "Did I speak to him / her?", zh: "我跟他／她说过话吗？" }
           },
           {
             meaning: "sent them a message",
@@ -765,6 +762,288 @@
             statement: { fr: "Nous lui avons répondu.", en: "We answered him / her." },
             negative: { fr: "Nous ne lui avons pas répondu.", en: "We did not answer him / her." },
             question: { fr: "Lui avons-nous répondu ?", en: "Did we answer him / her?" }
+          }
+        ],
+        coiPersonExamples: [
+          {
+            form: "me / m’", meaningZh: "跟我",
+            examples: [
+              {
+                statement: { fr: "Tu m’as parlé.", en: "You spoke to me.", zh: "你跟我说过话。" },
+                negative: { fr: "Tu ne m’as pas parlé.", en: "You didn’t speak to me.", zh: "你没跟我说话。" }
+              },
+              {
+                statement: { fr: "Elle m’a parlé.", en: "She spoke to me.", zh: "她跟我说过话。" },
+                negative: { fr: "Elle ne m’a pas parlé.", en: "She didn’t speak to me.", zh: "她没跟我说话。" }
+              }
+            ]
+          },
+          {
+            form: "te / t’", meaningZh: "跟你",
+            examples: [
+              {
+                statement: { fr: "Je t’ai parlé.", en: "I spoke to you.", zh: "我跟你说过话。" },
+                negative: { fr: "Je ne t’ai pas parlé.", en: "I didn’t speak to you.", zh: "我没跟你说话。" }
+              },
+              {
+                statement: { fr: "On t’a parlé.", en: "We spoke to you.", zh: "我们跟你说过话。" },
+                negative: { fr: "On ne t’a pas parlé.", en: "We didn’t speak to you.", zh: "我们没跟你说话。" }
+              }
+            ]
+          },
+          {
+            form: "lui", meaningZh: "跟他／她",
+            examples: [
+              {
+                statement: { fr: "Je lui ai parlé.", en: "I spoke to him / her.", zh: "我跟他／她说过话。" },
+                negative: { fr: "Je ne lui ai pas parlé.", en: "I didn’t speak to him / her.", zh: "我没跟他／她说话。" }
+              },
+              {
+                statement: { fr: "Vous lui avez parlé.", en: "You spoke to him / her.", zh: "您跟他／她说过话。" },
+                negative: { fr: "Vous ne lui avez pas parlé.", en: "You didn’t speak to him / her.", zh: "您没跟他／她说话。" }
+              }
+            ]
+          },
+          {
+            form: "nous", meaningZh: "跟我们",
+            examples: [
+              {
+                statement: { fr: "Il nous a parlé.", en: "He spoke to us.", zh: "他跟我们说过话。" },
+                negative: { fr: "Il ne nous a pas parlé.", en: "He didn’t speak to us.", zh: "他没跟我们说话。" }
+              },
+              {
+                statement: { fr: "Elles nous ont parlé.", en: "They spoke to us.", zh: "她们跟我们说过话。" },
+                negative: { fr: "Elles ne nous ont pas parlé.", en: "They didn’t speak to us.", zh: "她们没跟我们说话。" }
+              }
+            ]
+          },
+          {
+            form: "vous", meaningZh: "跟您／你们",
+            examples: [
+              {
+                statement: { fr: "Nous vous avons parlé.", en: "We spoke to you.", zh: "我们跟你们说过话。" },
+                negative: { fr: "Nous ne vous avons pas parlé.", en: "We didn’t speak to you.", zh: "我们没跟你们说话。" }
+              },
+              {
+                statement: { fr: "Ils vous ont parlé.", en: "They spoke to you.", zh: "他们跟您说过话。" },
+                negative: { fr: "Ils ne vous ont pas parlé.", en: "They didn’t speak to you.", zh: "他们没跟您说话。" }
+              }
+            ]
+          },
+          {
+            form: "leur", meaningZh: "跟他们／她们",
+            examples: [
+              {
+                statement: { fr: "Je leur ai parlé.", en: "I spoke to them.", zh: "我跟他们／她们说过话。" },
+                negative: { fr: "Je ne leur ai pas parlé.", en: "I didn’t speak to them.", zh: "我没跟他们／她们说话。" }
+              },
+              {
+                statement: { fr: "Tu leur as parlé.", en: "You spoke to them.", zh: "你跟他们／她们说过话。" },
+                negative: { fr: "Tu ne leur as pas parlé.", en: "You didn’t speak to them.", zh: "你没跟他们／她们说话。" }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        title: "COD and COI together",
+        placement: "le / la / les + lui / leur, or me / te / nous / vous + le / la / les",
+        note: "Both pronouns stay together before their verb or its auxiliary. In Je la lui ai expliquée, expliquée agrees with la (la recette). In J’ai pu la lui expliquer, la and lui both belong to expliquer.",
+        noteZh: "两个代词放在一起。例句中 la 指 la recette，lui 指听解释的人。expliquée 与提前的 la 配合。用了情态动词 pu 时，la lui 一起放在 expliquer 前。",
+        examples: [
+          {
+            meaning: "explained the recipe to him / her",
+            statement: { fr: "Je la lui ai expliquée.", en: "I explained it to him / her.", zh: "我把那道菜的做法解释给他／她听了。" },
+            negative: { fr: "Je ne la lui ai pas expliquée.", en: "I didn’t explain it to him / her.", zh: "我没把那道菜的做法解释给他／她听。" },
+            question: { fr: "Est-ce que je la lui ai expliquée ?", en: "Did I explain it to him / her?", zh: "我把那道菜的做法解释给他／她听了吗？" }
+          },
+          {
+            meaning: "managed to explain the recipe to him / her",
+            statement: { fr: "J’ai pu la lui expliquer.", en: "I was able to explain it to him / her.", zh: "我得以把那道菜的做法解释给他／她听。" },
+            negative: { fr: "Je n’ai pas pu la lui expliquer.", en: "I wasn’t able to explain it to him / her.", zh: "我没能把那道菜的做法解释给他／她听。" },
+            question: { fr: "Est-ce que j’ai pu la lui expliquer ?", en: "Was I able to explain it to him / her?", zh: "我当时能把那道菜的做法解释给他／她听吗？" }
+          },
+          {
+            meaning: "wants to show it to me",
+            statement: { fr: "Elle veut me le montrer.", en: "She wants to show it to me.", zh: "她想把它给我看。" },
+            negative: { fr: "Elle ne veut pas me le montrer.", en: "She doesn’t want to show it to me.", zh: "她不想把它给我看。" },
+            question: { fr: "Veut-elle me le montrer ?", en: "Does she want to show it to me?", zh: "她想把它给我看吗？" }
+          }
+        ]
+      }
+    ];
+
+    const coiModalPatternRows = [
+      {
+        title: "Present-tense modal + infinitive",
+        placement: "subject + modal + COI + infinitive",
+        note: "Me and te become m’ and t’ before a vowel or silent h. The same placement works with il faut + infinitive.",
+        noteZh: "me、te 在元音或哑音 h 前省音，如 m’écrire。il faut + 不定式也用相同的位置。",
+        examples: [
+          {
+            meaning: "can give me your number",
+            statement: { fr: "Tu peux me donner ton numéro.", en: "You can give me your number.", zh: "你可以把你的号码给我。" },
+            negative: { fr: "Tu ne peux pas me donner ton numéro.", en: "You cannot give me your number.", zh: "你不能把你的号码给我。" },
+            question: { fr: "Peux-tu me donner ton numéro ?", en: "Can you give me your number?", zh: "你能把你的号码给我吗？" }
+          },
+          {
+            meaning: "must write to them",
+            statement: { fr: "Elle doit leur écrire.", en: "She must write to them.", zh: "她必须给他们写信。" },
+            negative: { fr: "Elle ne doit pas leur écrire.", en: "She must not write to them.", zh: "她不能给他们写信。" },
+            question: { fr: "Doit-elle leur écrire ?", en: "Does she have to write to them?", zh: "她必须给他们写信吗？" }
+          },
+          {
+            meaning: "must answer them",
+            statement: { fr: "Il faut leur répondre.", en: "We need to answer them.", zh: "我们得回复他们。" },
+            negative: { fr: "Il ne faut pas leur répondre.", en: "We must not answer them.", zh: "我们不能回复他们。" },
+            question: { fr: "Faut-il leur répondre ?", en: "Do we need to answer them?", zh: "我们得回复他们吗？" }
+          }
+        ],
+        coiPersonExamplesTitle: "COI with pouvoir, devoir, and vouloir",
+        coiPersonExamples: [
+          {
+            form: "me / m’", meaningZh: "我",
+            examples: [{
+              statement: { fr: "Tu peux m’écrire.", en: "You can write to me.", zh: "你可以给我写信。" },
+              negative: { fr: "Tu ne peux pas m’écrire.", en: "You can’t write to me.", zh: "你没法给我写信。" }
+            }]
+          },
+          {
+            form: "te / t’", meaningZh: "你",
+            examples: [{
+              statement: { fr: "Je veux te parler.", en: "I want to talk to you.", zh: "我想跟你说话。" },
+              negative: { fr: "Je ne veux pas te parler.", en: "I don’t want to talk to you.", zh: "我不想跟你说话。" }
+            }]
+          },
+          {
+            form: "lui", meaningZh: "他／她",
+            examples: [{
+              statement: { fr: "Elle doit lui répondre.", en: "She has to reply to him / her.", zh: "她得回复他／她。" },
+              negative: { fr: "Elle ne doit pas lui répondre.", en: "She must not reply to him / her.", zh: "她不能回复他／她。" }
+            }]
+          },
+          {
+            form: "nous", meaningZh: "我们",
+            examples: [{
+              statement: { fr: "Vous pouvez nous écrire.", en: "You can write to us.", zh: "您可以给我们写信。" },
+              negative: { fr: "Vous ne pouvez pas nous écrire.", en: "You can’t write to us.", zh: "您没法给我们写信。" }
+            }]
+          },
+          {
+            form: "vous", meaningZh: "您／你们",
+            examples: [{
+              statement: { fr: "Nous devons vous parler.", en: "We have to talk to you.", zh: "我们得和您谈谈。" },
+              negative: { fr: "Nous ne devons pas vous parler.", en: "We must not talk to you.", zh: "我们不能和您说话。" }
+            }]
+          },
+          {
+            form: "leur", meaningZh: "他们／她们",
+            examples: [{
+              statement: { fr: "Ils veulent leur répondre.", en: "They want to reply to them.", zh: "他们想给对方回复。" },
+              negative: { fr: "Ils ne veulent pas leur répondre.", en: "They don’t want to reply to them.", zh: "他们不想给对方回复。" }
+            }]
+          }
+        ]
+      },
+      {
+        title: "Modal in the passé composé + infinitive",
+        placement: "subject + auxiliary + modal participle + COI + infinitive",
+        note: "In a negative sentence, ne … pas or ne … jamais surrounds the modal’s auxiliary. The COI goes directly before its infinitive.",
+        noteZh: "情态动词用复合过去时，ne … pas 或 ne … jamais 夹住它的助动词。lui 属于 parler，所以放在 parler 前。",
+        examples: [
+          {
+            meaning: "managed to speak to him / her",
+            statement: { fr: "J’ai pu lui parler.", en: "I was able to speak to him / her.", zh: "我得以跟他／她说话。" },
+            negative: { fr: "Je n’ai pas pu lui parler.", en: "I wasn’t able to speak to him / her.", zh: "我没能跟他／她说话。" },
+            question: { fr: "Est-ce que j’ai pu lui parler ?", en: "Was I able to speak to him / her?", zh: "我当时能跟他／她说话吗？" }
+          },
+          {
+            meaning: "wanted to answer them",
+            statement: { fr: "Elle a voulu leur répondre.", en: "She wanted to answer them.", zh: "她当时想回复他们。" },
+            negative: { fr: "Elle n’a jamais voulu leur répondre.", en: "She never wanted to answer them.", zh: "她从来都没想过要回复他们。" },
+            question: { fr: "A-t-elle voulu leur répondre ?", en: "Did she want to answer them?", zh: "她当时想回复他们吗？" }
+          }
+        ]
+      }
+    ];
+
+    const coiNearTimeRows = [
+      {
+        form: "me", meaningZh: "我",
+        examples: [
+          {
+            statement: { fr: "Tu vas me parler.", en: "You’re going to talk to me.", zh: "你要跟我说话。" },
+            negative: { fr: "Tu ne vas pas me parler.", en: "You aren’t going to talk to me.", zh: "你不会跟我说话。" }
+          },
+          {
+            statement: { fr: "Tu viens de me parler.", en: "You just spoke to me.", zh: "你刚跟我说过话。" },
+            negative: { fr: "Tu ne viens pas de me parler.", en: "It wasn’t just now that you spoke to me.", zh: "你不是刚刚跟我说的。" }
+          }
+        ]
+      },
+      {
+        form: "te", meaningZh: "你",
+        examples: [
+          {
+            statement: { fr: "Je vais te parler.", en: "I’m going to talk to you.", zh: "我要跟你说话。" },
+            negative: { fr: "Je ne vais pas te parler.", en: "I’m not going to talk to you.", zh: "我不会跟你说话。" }
+          },
+          {
+            statement: { fr: "Je viens de te parler.", en: "I just spoke to you.", zh: "我刚跟你说过话。" },
+            negative: { fr: "Je ne viens pas de te parler. Je t’ai parlé ce matin.", en: "It wasn’t just now that I spoke to you. I spoke to you this morning.", zh: "我不是刚刚跟你说的。我是今天早上跟你说的。" }
+          }
+        ]
+      },
+      {
+        form: "lui", meaningZh: "他／她",
+        examples: [
+          {
+            statement: { fr: "Je vais lui téléphoner.", en: "I’m going to call him / her.", zh: "我要给他／她打电话。" },
+            negative: { fr: "Je ne vais pas lui téléphoner.", en: "I’m not going to call him / her.", zh: "我不会给他／她打电话。" },
+            question: { fr: "Vais-je lui téléphoner ?", en: "Am I going to call him / her?", zh: "我要给他／她打电话吗？" }
+          },
+          {
+            statement: { fr: "Il vient de lui téléphoner.", en: "He just called him / her.", zh: "他刚给那个人打了电话。" },
+            negative: { fr: "Il ne vient pas de lui téléphoner. Il lui a téléphoné hier.", en: "It wasn’t just now that he called. He called him / her yesterday.", zh: "他不是刚刚打的。他是昨天给那个人打的电话。" }
+          }
+        ]
+      },
+      {
+        form: "nous", meaningZh: "我们",
+        examples: [
+          {
+            statement: { fr: "Vous allez nous parler.", en: "You’re going to talk to us.", zh: "您要跟我们说话。" },
+            negative: { fr: "Vous n’allez pas nous parler.", en: "You aren’t going to talk to us.", zh: "您不会跟我们说话。" }
+          },
+          {
+            statement: { fr: "Vous venez de nous parler.", en: "You just spoke to us.", zh: "您刚跟我们说过话。" },
+            negative: { fr: "Vous ne venez pas de nous parler.", en: "It wasn’t just now that you spoke to us.", zh: "您不是刚刚跟我们说的。" }
+          }
+        ]
+      },
+      {
+        form: "vous", meaningZh: "您／你们",
+        examples: [
+          {
+            statement: { fr: "Nous allons vous parler.", en: "We’re going to talk to you.", zh: "我们要跟您说话。" },
+            negative: { fr: "Nous n’allons pas vous parler.", en: "We aren’t going to talk to you.", zh: "我们不会跟您说话。" }
+          },
+          {
+            statement: { fr: "Nous venons de vous parler.", en: "We just spoke to you.", zh: "我们刚跟您说过话。" },
+            negative: { fr: "Nous ne venons pas de vous parler.", en: "It wasn’t just now that we spoke to you.", zh: "我们不是刚刚跟您说的。" }
+          }
+        ]
+      },
+      {
+        form: "leur", meaningZh: "他们／她们",
+        examples: [
+          {
+            statement: { fr: "Ils vont leur parler.", en: "They’re going to talk to them.", zh: "他们要跟对方说话。" },
+            negative: { fr: "Ils ne vont pas leur parler.", en: "They aren’t going to talk to them.", zh: "他们不会跟对方说话。" }
+          },
+          {
+            statement: { fr: "Ils viennent de leur parler.", en: "They just spoke to them.", zh: "他们刚跟对方说过话。" },
+            negative: { fr: "Ils ne viennent pas de leur parler.", en: "It wasn’t just now that they spoke to them.", zh: "他们不是刚刚跟对方说的。" }
           }
         ]
       }

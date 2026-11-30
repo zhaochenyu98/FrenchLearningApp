@@ -3,6 +3,9 @@
   const FR = global.FR;
   // Authored lexical metadata. IDs are permanent; labels may change independently.
   const metadata = Object.freeze({
+    destiner: Object.freeze({"infinitive": "destiner", "infinitiveIpa": "/dɛs.ti.ne/"}),
+    empecher: Object.freeze({"infinitive": "empêcher", "infinitiveIpa": "/ɑ̃.pɛ.ʃe/"}),
+    sEmpecher: Object.freeze({"infinitive": "s’empêcher", "infinitiveIpa": "/sɑ̃.pɛ.ʃe/"}),
     emmener: Object.freeze({"infinitive": "emmener", "infinitiveIpa": "/ɑ̃.mə.ne/"}),
     emporter: Object.freeze({"infinitive": "emporter", "infinitiveIpa": "/ɑ̃.pɔʁ.te/"}),
     amener: Object.freeze({"infinitive": "amener", "infinitiveIpa": "/a.mə.ne/"}),

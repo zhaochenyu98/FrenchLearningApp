@@ -62,13 +62,13 @@ ready for editorial enrichment without inventing provenance for existing text.
   subjects. Pronominal cards reuse these forms and examples. This module loads
   independently of the other tenses.
 - `gerondif.js` derives en + present participle from present nous, with exceptions
-  for être, avoir, and savoir. It covers 165 entries with invariant forms, IPA,
+  for être, avoir, and savoir. It covers 168 entries with invariant forms, IPA,
   and authored bilingual contexts. Pronominal entries expose eight subject-linked
   reflexive forms without adding a finite subject to the gérondif. Seven
   impersonal entries have explicit exclusion notes; missing classifications fail
   catalog registration. Pronominal cards reuse the shared forms and examples.
-- `content-catalog.js` adapts the current authoring structures into 172 verb
-  records and 1322 available verb/tense lessons. Unsupported imperatives and
+- `content-catalog.js` adapts the current authoring structures into 175 verb
+  records and 1345 available verb/tense lessons. Unsupported imperatives and
   excluded gérondif constructions are absent.
   Ordinary passé composé lessons expose the taught participle and sentences;
   pronominal lessons expose their full specialized paradigms.

@@ -2,6 +2,8 @@
   "use strict";
 
   const sources = Object.freeze({
+    destiner: { title: "Larousse · Destiner", url: "https://www.larousse.fr/dictionnaires/francais/destiner/24697" },
+    empecher: { title: "Académie française · Empêcher", url: "https://www.dictionnaire-academie.fr/article/A9E1137" },
     emmener: { title: "Larousse · Emmener / Emporter", url: "https://www.larousse.fr/dictionnaires/francais/emmener/28788" },
     amener: { title: "Larousse · Amener", url: "https://www.larousse.fr/dictionnaires/francais/amener/2794" },
     apporter: { title: "Larousse · Apporter / Emporter", url: "https://www.larousse.fr/dictionnaires/francais/apporter/4729" },
@@ -61,6 +63,20 @@
   // destination/origin complements. Partitive articles (boire du café), generic
   // time/manner adjuncts, and archaic constructions are not verb government.
   const byVerb = {
+    destiner: [
+      u("a-recipient-use", "destiner quelque chose à quelqu’un / à un usage", "intend or earmark something for a recipient or use", "Je destine ces livres aux enfants.", "I intend these books for the children.", "The thing is direct; à introduces its recipient or purpose. À + les becomes aux. Passive: Ces livres sont destinés aux enfants.", "destiner"),
+      u("a-infinitive", "destiner quelque chose à + infinitive", "intend something to be used to do something", "Elle destine cette salle à accueillir les visiteurs.", "She intends this room to be used for welcoming visitors.", "À introduces the intended function. Compare the common passive Cette salle est destinée à accueillir les visiteurs.", "destiner")
+    ],
+    empecher: [
+      u("person-de-infinitive", "empêcher quelqu’un de + infinitive", "prevent someone from doing something", "J’empêche Paul de partir.", "I prevent Paul from leaving.", "The person is a direct object: Je l’empêche de partir. De introduces the prevented action and elides before a vowel: empêcher d’entrer.", "empecher"),
+      u("de-infinitive", "empêcher de + infinitive", "make it impossible to do something", "Ce bruit empêche de dormir.", "This noise makes it impossible to sleep.", "The person affected can be left unstated. Compare Ce bruit m’empêche de dormir, where me is a direct object.", "empecher"),
+      u("que-subjunctive", "empêcher que + subjunctive", "prevent something from happening", "Ce verrou empêche que la porte ne s’ouvre.", "This lock prevents the door from opening.", "The optional ne is expletive: it is not a negation and does not mean the door stays open. Ce verrou empêche que la porte s’ouvre has the same meaning.", "empecher")
+    ],
+    sEmpecher: [
+      u("de-infinitive", "s’empêcher de + infinitive", "restrain oneself from doing something", "Je m’empêche de rire pendant le discours.", "I restrain myself from laughing during the speech.", "The reflexive pronoun names the person being stopped. De introduces the action you hold back from.", "empecher"),
+      u("ne-pas-pouvoir-de", "ne pas pouvoir s’empêcher de + infinitive", "cannot help doing something", "Je ne peux pas m’empêcher de rire.", "I can’t help laughing.", "The inability comes from ne pas pouvoir. Je ne m’empêche pas de rire means I do not stop myself from laughing, without implying that I cannot stop.", "empecher"),
+      u("past-ne-pas-pouvoir-de", "ne pas avoir pu s’empêcher de + infinitive", "could not help doing something", "Elles n’ont pas pu s’empêcher de rire.", "They couldn’t help laughing.", "Here pouvoir is conjugated with avoir and pu; s’empêcher remains infinitive. Compare Elles se sont empêchées de rire, where empêcher itself is conjugated with être and subject agreement.", "empecher")
+    ],
     emmener: [
       u("a-destination", "emmener quelqu’un à + place", "take someone along to a place", "J’emmène les enfants au parc avec moi.", "I take the children to the park with me.", "The person is direct; à introduces the destination. The emphasis is on taking them with you. Au = à + le.", "emmener"),
       u("de-a-route", "emmener quelqu’un de + origin + à + destination", "take someone from one place to another", "Nous emmenons les enfants de l’école au parc.", "We take the children from school to the park.", "De introduces the starting point; à introduces the destination.", "emmener")

@@ -8,6 +8,7 @@
   const MATRIX_PRONOUNS = ["je", "nous", "tu", "vous", "il", "ils", "elle", "elles"];
 
   const imperfectIpaProfiles = Object.freeze({
+    sEmpecher: Object.freeze({ common: "ɑ̃.pɛ.ʃɛ", nous: "ɑ̃.pɛ.ʃjɔ̃", vous: "ɑ̃.pɛ.ʃje" }),
     seRencontrer: Object.freeze({"common":"ʁɑ̃.kɔ̃.tʁɛ","nous":"ʁɑ̃.kɔ̃.tʁi.jɔ̃","vous":"ʁɑ̃.kɔ̃.tʁi.je"}),
     seDonner: Object.freeze({"common":"dɔ.nɛ","nous":"dɔ.njɔ̃","vous":"dɔ.nje"}),
     sOffrir: Object.freeze({"common":"ɔ.fʁɛ","nous":"ɔ.fʁi.jɔ̃","vous":"ɔ.fʁi.je"}),
@@ -285,6 +286,27 @@
   });
 
   const seeds = [
+    {
+      key: "sEmpecher",
+      infinitive: "s’empêcher de",
+      sourceInfinitive: "s’empêcher",
+      ipa: "/sɑ̃.pɛ.ʃe də/",
+      meaning: "to restrain oneself from / stop oneself from",
+      meaningZh: "克制自己不做；忍住",
+      type: "reflexive",
+      lexicalStatus: "occasional",
+      agreementMode: "direct-se",
+      agreementTitle: "Direct se: agree with the person restrained",
+      agreementExplanation: "Empêcher quelqu’un de faire quelque chose takes the person as a direct object. In s’empêcher de, se is the preceding direct object, so the participle agrees: elles se sont empêchées de rire.",
+      agreementExplanationZh: "empêcher quelqu’un de faire quelque chose 中，被阻止的人是直接宾语。s’empêcher de 中，se 就是放在过去分词前的直接宾语，因此 elles se sont empêchées de rire 要随 se 所指的阴性复数主语配合；后面的 de rire 不改变这一点。",
+      participle: "empêché",
+      specialNote: "Especially common in ne pas pouvoir s’empêcher de: Je ne peux pas m’empêcher de rire, I can’t help laughing. Je ne m’empêche pas de rire merely means I do not restrain myself from laughing. In Elles n’ont pas pu s’empêcher de rire, pouvoir is conjugated; s’empêcher is infinitive.",
+      specialNoteZh: "最常用的是 ne pas pouvoir s’empêcher de：Je ne peux pas m’empêcher de rire 表示“我忍不住笑”。Je ne m’empêche pas de rire 只是“我不阻止自己笑”，不表示“做不到”。Elles n’ont pas pu s’empêcher de rire 中，变位的是 pouvoir，所以用 avoir + pu；s’empêcher 保持不定式。",
+      present: examples(sentence("Elles s’empêchent de rire pendant le discours.", "They restrain themselves from laughing during the speech."), sentence("Elles ne s’empêchent pas de rire pendant le discours.", "They do not restrain themselves from laughing during the speech."), sentence("S’empêchent-elles de rire pendant le discours ?", "Do they restrain themselves from laughing during the speech?")),
+      imperfect: examples(sentence("Elles s’empêchaient de rire pendant le discours.", "They were restraining themselves from laughing during the speech."), sentence("Elles ne s’empêchaient pas de rire pendant le discours.", "They were not restraining themselves from laughing during the speech."), sentence("S’empêchaient-elles de rire pendant le discours ?", "Were they restraining themselves from laughing during the speech?")),
+      passeCompose: examples(sentence("Elles se sont empêchées de rire pendant le discours.", "They restrained themselves from laughing during the speech."), sentence("Elles ne se sont pas empêchées de rire pendant le discours.", "They did not restrain themselves from laughing during the speech."), sentence("Se sont-elles empêchées de rire pendant le discours ?", "Did they restrain themselves from laughing during the speech?")),
+      imperative: imperativeExamples(sentence("Pour cette scène, empêche-toi de rire !", "For this scene, stop yourself from laughing!"), sentence("Ne t’empêche pas de poser des questions !", "Do not hold yourself back from asking questions!"), "Empêche-toi, empêchons-nous, empêchez-vous. Keep ê and drop -s in empêche-toi. The affirmative uses deliberate self-restraint; ne pas pouvoir s’empêcher de is the more common everyday expression.")
+    },
     {
       "key": "seRencontrer",
       "infinitive": "se rencontrer",

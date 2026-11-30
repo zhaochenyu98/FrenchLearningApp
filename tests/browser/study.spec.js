@@ -119,6 +119,17 @@ test("Time markers are searchable and show English and Chinese examples", async 
     "我待会儿给他打电话。"
   ]);
 
+  await search(page, "a tout moment");
+  await page.locator("#globalSearchResults button").filter({ hasText: "Time markers · Expressions with moment" }).click();
+  const moments = page.locator("#momentExpressionsGrid");
+  await expect(moments).toBeFocused();
+  await expect(moments.locator(".french-line")).toHaveText([
+    "à un moment", "à ce moment-là", "en ce moment", "dans un moment", "à tout moment"
+  ]);
+  const anyTime = moments.getByRole("button", { name: /^à tout moment/ });
+  await expect(anyTime).toContainText("You can call me at any time.");
+  await expect(anyTime.locator('.translation[lang="zh-Hans"]').last()).toHaveText("你随时都可以给我打电话。");
+
   await search(page, "读完这本书");
   await page.locator("#globalSearchResults button").filter({ hasText: "Time markers · Duration and schedules" }).click();
   const duration = page.locator("#timeScheduleGrid");

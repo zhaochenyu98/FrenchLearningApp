@@ -18,6 +18,20 @@
   }
 
   const curated = Object.freeze({
+    destiner: command(
+      "Destine ces livres aux enfants !",
+      "Set these books aside for the children!",
+      "Ne destine pas tout le budget à un seul projet !",
+      "Do not earmark the whole budget for a single project!",
+      "Regular -er imperative: destine, destinons, destinez. Drop -s in the tu form; keep à before the recipient or intended use."
+    ),
+    empecher: command(
+      "Empêche le chien d’entrer !",
+      "Stop the dog from coming in!",
+      "N’empêche pas tes amis de poser des questions !",
+      "Do not stop your friends from asking questions!",
+      "Empêche, empêchons, empêchez. Keep ê throughout. The person is direct: empêche-le de partir, not an indirect-object lui."
+    ),
     emmener: command(
       "Emmène ton frère au parc !",
       "Take your brother to the park!",

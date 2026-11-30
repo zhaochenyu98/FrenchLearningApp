@@ -68,11 +68,6 @@
         example: "On peut commencer maintenant.", exampleEn: "We can start now.", exampleZh: "我们现在可以开始了。"
       },
       {
-        fr: "en ce moment", ipa: "/ɑ̃ sə mɔ.mɑ̃/", en: "at the moment / these days", zh: "此刻／最近这段时间",
-        note: "Describes what is happening now or what is true during the current period.", noteZh: "可指此刻正在发生的事，也可指最近这段时间的情况。",
-        example: "En ce moment, je travaille à la maison.", exampleEn: "I’m working from home at the moment.", exampleZh: "我最近这段时间在家办公。"
-      },
-      {
         fr: "tout de suite", ipa: "/tu də sɥit/", en: "immediately / right away", zh: "马上／立刻",
         note: "The action happens immediately, without waiting.", noteZh: "表示动作立刻发生，一点也不用等。",
         example: "Appelle-moi tout de suite.", exampleEn: "Call me right away.", exampleZh: "马上给我打电话。"
@@ -98,7 +93,7 @@
       }
     ];
 
-    const timeSequenceWords = [
+    const momentExpressions = [
       {
         fr: "à un moment", ipa: "/a œ̃ mɔ.mɑ̃/", en: "at one point / at some point", zh: "在某个时候／有那么一刻",
         note: "Introduces an unspecified point in a story or situation. À un moment donné is a common version of the same expression.",
@@ -110,6 +105,25 @@
         note: "Refers back to a specific moment already mentioned or understood from context.", noteZh: "指前面已经提到或根据上下文可以确定的那个时间点。",
         example: "La porte s’est ouverte. À ce moment-là, le chien est sorti.", exampleEn: "The door opened. At that moment, the dog went out.", exampleZh: "门开了。就在那时，狗跑了出去。"
       },
+      {
+        fr: "en ce moment", ipa: "/ɑ̃ sə mɔ.mɑ̃/", en: "at the moment / these days", zh: "此刻／最近这段时间",
+        note: "Describes what is happening now or what is true during the current period.", noteZh: "可指此刻正在发生的事，也可指最近这段时间的情况。",
+        example: "En ce moment, je travaille à la maison.", exampleEn: "I’m working from home at the moment.", exampleZh: "我最近这段时间在家办公。"
+      },
+      {
+        fr: "dans un moment", ipa: "/dɑ̃.zœ̃ mɔ.mɑ̃/", en: "in a moment / in a little while", zh: "过一会儿／待会儿",
+        note: "Places an action a short time from now.", noteZh: "表示再过一小会儿就会发生。",
+        example: "Je te rappellerai dans un moment.", exampleEn: "I’ll call you back in a little while.", exampleZh: "我过一会儿给你回电话。"
+      },
+      {
+        fr: "à tout moment", ipa: "/a tu mɔ.mɑ̃/", en: "at any time / at any moment", zh: "随时",
+        note: "Use it when any time is possible or when something could happen at any moment.",
+        noteZh: "表示任何时候都可以做某事，或某件事随时可能发生。",
+        example: "Tu peux m’appeler à tout moment.", exampleEn: "You can call me at any time.", exampleZh: "你随时都可以给我打电话。"
+      }
+    ];
+
+    const timeSequenceWords = [
       {
         fr: "la veille", ipa: "/la vɛj/", en: "the day before / the previous day", zh: "前一天",
         note: "The day before a date or event in the story. Use hier for the day before today.", noteZh: "以叙述中的日期或事件为准，指前一天。以今天为准的“昨天”用 hier。",
@@ -1384,6 +1398,77 @@
           { fr: "Le dîner est presque prêt.", en: "Dinner is almost ready." },
           { fr: "J’ai presque fini mes devoirs.", en: "I have almost finished my homework." },
           { fr: "Elle arrive presque toujours à l’heure.", en: "She almost always arrives on time." }
+        ]
+      }
+    ];
+
+    const adverbFormationRows = [
+      {
+        fr: "clair → claire → clairement",
+        meaning: "clear → clearly · 清楚地",
+        type: "Feminine singular + -ment · 阴性单数加 -ment",
+        note: "Add <strong>-ment</strong> to the feminine singular. For an adjective with the same form in both genders, such as <strong>rapide</strong>, add <strong>-ment</strong> directly.",
+        examples: [
+          { subject: "clair → clairement", fr: "Elle explique clairement la règle.", en: "She explains the rule clearly. · 她把规则解释得很清楚。" },
+          { subject: "rapide → rapidement", fr: "Il a répondu rapidement.", en: "He replied quickly. · 他很快就回复了。" }
+        ]
+      },
+      {
+        fr: "-ai, -é, -i, -u + -ment",
+        meaning: "vraiment · aisément · poliment · absolument",
+        type: "Masculine singular + -ment · 阳性单数加 -ment",
+        note: "When the masculine singular ends in <strong>-ai, -é, -i</strong> or <strong>-u</strong>, usually add <strong>-ment</strong> directly to that form. For example, <strong>vrai → vraiment</strong> and <strong>aisé → aisément</strong>.",
+        examples: [
+          { subject: "poli → poliment", fr: "Elle a refusé poliment.", en: "She declined politely. · 她礼貌地拒绝了。" },
+          { subject: "absolu → absolument", fr: "Il faut absolument partir avant midi.", en: "We absolutely have to leave before noon. · 我们一定要在中午前出发。" }
+        ]
+      },
+      {
+        fr: "-ant → -amment",
+        meaning: "courant → couramment · 流利地",
+        type: "Replace the ending · 替换词尾",
+        note: "Replace <strong>-ant</strong> with <strong>-amment</strong>. The ending sounds like <strong>/a.mɑ̃/</strong>.",
+        examples: [
+          { subject: "courant → couramment", fr: "Elle parle couramment français.", en: "She speaks French fluently. · 她法语说得很流利。" },
+          { subject: "suffisant → suffisamment", fr: "Nous avons suffisamment de temps.", en: "We have enough time. · 我们有足够的时间。" }
+        ]
+      },
+      {
+        fr: "-ent → -emment",
+        meaning: "prudent → prudemment · 谨慎地",
+        type: "Replace the ending · 替换词尾",
+        note: "Most adjectives ending in <strong>-ent</strong> form the adverb by replacing it with <strong>-emment</strong>. The first <strong>e</strong> sounds like <strong>/a/</strong>, so the ending is pronounced <strong>/a.mɑ̃/</strong>.",
+        examples: [
+          { subject: "prudent → prudemment", fr: "Il conduit prudemment sous la pluie.", en: "He drives carefully in the rain. · 他雨天开车很谨慎。" },
+          { subject: "patient → patiemment", fr: "Ils attendent patiemment leur tour.", en: "They’re waiting patiently for their turn. · 他们耐心地等着轮到自己。" }
+        ]
+      },
+      {
+        fr: "lent → lente → lentement",
+        meaning: "slow → slowly · 慢慢地",
+        type: "Exception with -ent · -ent 的例外",
+        note: "<strong>Lent</strong> uses the feminine form <strong>lente</strong> plus <strong>-ment</strong>.",
+        examples: [
+          { subject: "lente + -ment", fr: "Pouvez-vous parler plus lentement ?", en: "Can you speak more slowly? · 您能说慢一点吗？" }
+        ]
+      },
+      {
+        fr: "précis → précise → précisément",
+        meaning: "precise → precisely · 准确地",
+        type: "Accent change · 重音符号变化",
+        note: "In some words, the final <strong>e</strong> of the feminine form becomes <strong>é</strong> before <strong>-ment</strong>. Another example is <strong>intense → intensément</strong>.",
+        examples: [
+          { subject: "précis → précisément", fr: "Elle décrit précisément le problème.", en: "She describes the problem precisely. · 她准确地描述了问题。" }
+        ]
+      },
+      {
+        fr: "gentil → gentiment · bref → brièvement",
+        meaning: "kindly · briefly · 友善地 · 简短地",
+        type: "Irregular forms · 不规则形式",
+        note: "Learn these adverbs alongside the adjective forms <strong>gentil / gentille</strong> and <strong>bref / brève</strong>.",
+        examples: [
+          { subject: "gentil → gentiment", fr: "Elle m’a gentiment proposé son aide.", en: "She kindly offered to help me. · 她好心地提出帮我。" },
+          { subject: "bref → brièvement", fr: "Il a brièvement présenté le projet.", en: "He briefly introduced the project. · 他简短地介绍了这个项目。" }
         ]
       }
     ];

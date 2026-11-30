@@ -3,6 +3,9 @@
   // Shared sentence complements, independent of any tense module.
   // Negative complements are explicit when article choice depends on meaning.
   const exampleUsage = Object.freeze({
+    destiner: Object.freeze({"frComplement": "les bénéfices à une association", "enPredicate": "earmark the profits for an association"}),
+    empecher: Object.freeze({"frComplement": "les enfants de traverser seuls", "enPredicate": "stop the children from crossing alone"}),
+    sEmpecher: Object.freeze({"frComplement": "de rire pendant le discours", "enPredicate": "restrain ourselves from laughing during the speech"}),
     emmener: Object.freeze({"frComplement": "les enfants au parc", "enPredicate": "take the children to the park"}),
     emporter: Object.freeze({"frComplement": "nos valises en partant", "enPredicate": "take our suitcases with us when leaving"}),
     amener: Object.freeze({"frComplement": "nos amis à la fête", "enPredicate": "bring our friends to the party"}),

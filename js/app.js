@@ -39,6 +39,8 @@
           { id: "cod", title: "直接宾语代词 · COD", open: true, elements: ['[data-study-section="object-cod"]'] },
           { id: "tout", title: "表示全部 · Les + tous / toutes", open: true, elements: ['[data-study-section="object-tout"]'] },
           { id: "coi", title: "间接宾语代词 · COI", open: true, elements: ['[data-study-section="object-coi"]'] },
+          { id: "coi-modals", title: "COI · 情态动词", open: true, elements: ['[data-study-section="object-coi-modals"]'] },
+          { id: "coi-near-time", title: "COI · 近将来与最近过去", open: true, elements: ['[data-study-section="object-coi-near-time"]'] },
           { id: "y", title: "副代词 · Y", elements: ['[data-study-section="object-y"]'] },
           { id: "en", title: "副代词 · En", elements: ['[data-study-section="object-en"]'] },
           { id: "ca", title: "指示代词与重读代词 · Ça & tonic fallback", elements: ['[data-study-section="object-ca"]'] },
@@ -74,6 +76,7 @@
         title: "Adverb index",
         sections: [
           { id: "quick-notes", title: "Quick notes", open: true, elements: ['[data-study-section="adverb-quick-notes"]'] },
+          { id: "formation", title: "副词构成 · Adjectives to adverbs", open: true, elements: ['[data-study-section="adverb-formation"]'] },
           { id: "amounts", title: "Amounts", open: true, elements: ['[data-study-section="adverb-amounts"]'] },
           { id: "comparatives", title: "比较级 · Plus / moins / aussi / autant", open: true, elements: ['[data-study-section="adverb-comparatives"]'] },
           { id: "superlatives", title: "最高级 · Le plus / le moins / le mieux", open: true, elements: ['[data-study-section="adverb-superlatives"]'] },
@@ -259,6 +262,7 @@
         initializeStudyIndex("adjectives");
       },
       adverbs() {
+        renderModifierRuleTable(document.getElementById("adverbFormationGrid"), adverbFormationRows, "No adverb formation examples available.");
         renderFocusWords();
         renderAdverbAmountComparison();
         renderAdverbComparatives();
@@ -324,6 +328,7 @@
       calendar() {
         renderTimeSpanComparisons();
         renderCalendarCards(relativeTimeGrid, relativeTimeWords, "No relative time words available.");
+        renderCalendarCards(momentExpressionsGrid, momentExpressions, "No expressions with moment available.");
         renderCalendarCards(timeSequenceGrid, timeSequenceWords, "No sequence markers available.");
         renderCalendarCards(timeClauseGrid, timeClauseMarkers, "No time-clause markers available.");
         renderCalendarCards(timeScheduleGrid, timeScheduleWords, "No duration or schedule markers available.");
@@ -1761,6 +1766,7 @@
         ["Pronominal agreement", "pronominal", "pronominalAgreementGrid", ["accord", FR.data.pronominalVerbs.agreementModes, FR.data.pronominalVerbs.agreementContrasts]],
         ["Pronominal verb types", "pronominal", "pronominalOverviewGrid", FR.data.pronominalVerbs.types],
         ["Time markers · Relative days and moments", "calendar", "relativeTimeGrid", relativeTimeWords],
+        ["Time markers · Expressions with moment", "calendar", "momentExpressionsGrid", momentExpressions],
         ["Time markers · Before, after, and sequence", "calendar", "timeSequenceGrid", timeSequenceWords],
         ["Time markers · Connecting clauses", "calendar", "timeClauseGrid", timeClauseMarkers],
         ["Time markers · Duration and schedules", "calendar", "timeScheduleGrid", timeScheduleWords],

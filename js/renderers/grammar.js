@@ -126,10 +126,10 @@
               ${rule.examples.map((example, exampleIndex) => `
                 <button class="noun-example-btn" type="button" data-rule-index="${ruleIndex}" data-example-index="${exampleIndex}">
                   <span class="tiny-label">${options.fromLabel}</span>
-                  <span class="noun-example-main">${example.from}</span>
+                  <span class="noun-example-main" lang="fr">${example.from}</span>
                   ${example.to ? `
                     <span class="tiny-label">${options.toLabel}</span>
-                    <span class="noun-example-main">${example.to}</span>
+                    <span class="noun-example-main" lang="fr">${example.to}</span>
                   ` : ""}
                   ${example.result ? `
                     <span class="tiny-label">Correct choice</span>
@@ -140,6 +140,7 @@
                     <span class="grammar-note">${example.avoid}</span>
                   ` : ""}
                   <span class="translation">${example.en}</span>
+                  ${example.zh ? `<span class="translation" lang="zh-Hans">${example.zh}</span>` : ""}
                 </button>
               `).join("")}
             </div>
@@ -165,6 +166,46 @@
         { label: labels.negative || "Negative", ...example.negative },
         { label: labels.question || "Question", ...example.question }
       ].filter(sentence => sentence.fr);
+    }
+
+    function createCoiPersonExamplesTable(rows, title = "COI in the passé composé", pairLabels = []) {
+      const table = document.createElement("table");
+      const labels = { statement: "Affirmative · 肯定", negative: "Negative · 否定", question: "Question · 疑问" };
+      table.className = "coi-person-table";
+      table.innerHTML = `
+        <caption>${title} <span lang="zh-Hans">· 各人称例句</span></caption>
+        <thead><tr>
+          <th scope="col">COI</th>
+          <th scope="col">Examples</th>
+        </tr></thead>
+        <tbody>${rows.map(row => `
+          <tr>
+            <th scope="row">
+              <span lang="fr">${row.form}</span>
+              <span class="translation" lang="zh-Hans">${row.meaningZh}</span>
+            </th>
+            <td><div class="noun-example-list coi-person-examples">
+              ${row.examples.map((example, index) => `
+                <div class="noun-example-list">
+                  ${pairLabels[index] ? `<strong class="grammar-note">${pairLabels[index]}</strong>` : ""}
+                  ${getObjectPronounPatternSentences(example, labels).map(sentence => `
+                    <button class="noun-example-btn" type="button" data-speech="${FR.utils.escapeAttribute(sentence.fr)}">
+                      <span class="tiny-label">${sentence.label}</span>
+                      <span class="noun-example-main" lang="fr">${sentence.fr}</span>
+                      <span class="translation" lang="en">${sentence.en}</span>
+                      <span class="translation" lang="zh-Hans">${sentence.zh}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              `).join("")}
+            </div></td>
+          </tr>
+        `).join("")}</tbody>
+      `;
+      table.querySelectorAll("button[data-speech]").forEach(button => {
+        button.addEventListener("click", () => speak(button.dataset.speech, button));
+      });
+      return table;
     }
 
     function renderObjectPronounPatterns(targetGrid, rows, emptyMessage) {
@@ -195,6 +236,7 @@
             <span class="question-cell-label">Placement</span>
             <div class="grammar-note">${rowData.placement}</div>
             <div class="matrix-label">${rowData.note}</div>
+            ${rowData.noteZh ? `<div class="matrix-label" lang="zh-Hans">${rowData.noteZh}</div>` : ""}
           </div>
           <div>
             <span class="question-cell-label">Examples</span>
@@ -204,8 +246,9 @@
                   <span class="subject-form-tag">${example.meaning}</span>
                   ${getObjectPronounPatternSentences(example, rowData.labels).map(sentence => `
                     <span class="tiny-label">${sentence.label}</span>
-                    <span class="noun-example-main">${sentence.fr}</span>
+                    <span class="noun-example-main" lang="fr">${sentence.fr}</span>
                     <span class="translation">${sentence.en}</span>
+                    ${sentence.zh ? `<span class="translation" lang="zh-Hans">${sentence.zh}</span>` : ""}
                   `).join("")}
                 </button>
               `).join("")}
@@ -222,12 +265,20 @@
             })), button);
           });
         });
+        if (rowData.coiPersonExamples) {
+          row.appendChild(createCoiPersonExamplesTable(rowData.coiPersonExamples, rowData.coiPersonExamplesTitle));
+        }
         targetGrid.appendChild(row);
       });
     }
 
     function renderCoiPatterns(rows = coiPatternRows) {
       renderObjectPronounPatterns(coiPatternGrid, rows, "No COI placement patterns available.");
+      renderObjectPronounPatterns(document.getElementById("coiModalPatternGrid"), coiModalPatternRows, "No modal examples available.");
+      const nearTimeGrid = document.getElementById("coiNearTimeGrid");
+      nearTimeGrid.replaceChildren(createCoiPersonExamplesTable(coiNearTimeRows, "Futur proche and passé récent", [
+        "Near future · 近将来", "Recent past · 最近过去"
+      ]));
     }
 
     function renderCodPatterns(rows = codPatternRows) {
@@ -277,7 +328,7 @@
 
     function renderCoiAvoidRules(rules = coiAvoidRules) {
       renderCoiGuideTable(coiAvoidGrid, rules, {
-        titleHeader: "Do not use COI",
+        titleHeader: "Construction",
         patternHeader: "Why",
         examplesHeader: "Correct contrast",
         fromLabel: "Original",

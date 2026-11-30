@@ -21,16 +21,20 @@
     },
     {
       id: "coi",
-      cue: "à + person, when the verb licenses an indirect clitic",
+      cue: "à + person or pour + beneficiary, with verbs that allow COI pronouns",
       choice: "COI",
       forms: "me / te / lui / nous / vous / leur",
-      rule: "Choose COI only when the French verb normally takes à + person and permits an indirect pronoun placed with the verb, as in parler à or téléphoner à.",
-      ruleZh: "只有动词允许时，才把 à + 人换成间接宾语代词。Téléphoner à Léa 可以用 lui。penser à Marie 则保留 à elle。",
-      warning: "The presence of à alone is not enough: penser à Marie becomes penser à elle, not lui penser.",
+      rule: "Use an indirect pronoun with verbs such as téléphoner à quelqu’un. With verbs such as préparer, a beneficiary introduced by pour can also be expressed with an indirect pronoun.",
+      ruleZh: "动词允许时，à + 人可以用间接宾语代词。用 préparer 等动词为某人做某事时，pour + 人也可以用间接宾语代词来表达。",
+      warning: "With penser à Marie, keep à and use the tonic pronoun elle. With être pour Léa, keep pour and use elle.",
       examples: [
         {
           original: { fr: "Je téléphone à Léa.", en: "I am calling Léa." },
           replacement: { fr: "Je lui téléphone.", en: "I am calling her." }
+        },
+        {
+          original: { fr: "Je prépare un café pour Léa.", en: "I am making coffee for Léa." },
+          replacement: { fr: "Je lui prépare un café.", en: "I am making her a coffee." }
         }
       ]
     },
@@ -77,9 +81,8 @@
       cue: "A person retained after a preposition",
       choice: "Tonic pronoun",
       forms: "moi / toi / lui / elle / nous / vous / eux / elles",
-      rule: "Keep the preposition and use a tonic pronoun after avec, chez, pour, sans, de, and after selected verb patterns such as penser à + person.",
-      ruleZh: "Avec、chez、pour 等介词后指人时，保留介词，换成 moi、toi、lui、elle 等重读代词。",
-      warning: "Pour + person does not mechanically become COI. A beneficiary can become me / te / lui / nous / vous / leur only when that particular verb licenses the construction.",
+      rule: "Keep the preposition and use a tonic pronoun with patterns such as venir avec, être chez, être pour, partir sans, parler de, and penser à + person.",
+      ruleZh: "在 venir avec、être chez、être pour、partir sans、parler de、penser à 等搭配中，指人时保留介词，用 moi、toi、lui、elle 等重读代词。",
       examples: [
         {
           original: { fr: "Je pense à Marie.", en: "I am thinking about Marie." },

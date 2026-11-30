@@ -20,6 +20,34 @@
         },
         verbs: [
           {
+            verbId: "destiner",
+            infinitive: "destiner",
+            infinitiveIpa: "/dɛs.ti.ne/",
+            meaning: "to intend / earmark / destine",
+            auxiliary: "avoir",
+            pastParticiple: "destiné",
+            pastParticipleIpa: "/dɛs.ti.ne/",
+            pattern: "destiner → destiné",
+            note: "Regular -er participle with avoir. Do not confuse active avons destiné with passive sont destinés, are intended for.",
+            statement: { fr: "Nous avons destiné les bénéfices à une association.", en: "We earmarked the profits for an association." },
+            negative: { fr: "Nous n’avons pas destiné les bénéfices à une association.", en: "We did not earmark the profits for an association." },
+            question: { fr: "À qui avez-vous destiné ces livres ?", en: "Who did you intend these books for?" }
+          },
+          {
+            verbId: "empecher",
+            infinitive: "empêcher",
+            infinitiveIpa: "/ɑ̃.pɛ.ʃe/",
+            meaning: "to prevent / stop from",
+            auxiliary: "avoir",
+            pastParticiple: "empêché",
+            pastParticipleIpa: "/ɑ̃.pɛ.ʃe/",
+            pattern: "empêcher → empêché",
+            note: "Regular -er participle with avoir. Keep ê. The person prevented is direct: J’ai empêché Paul de partir → Je l’ai empêché de partir.",
+            statement: { fr: "Nous avons empêché les enfants de traverser seuls.", en: "We stopped the children from crossing alone." },
+            negative: { fr: "Nous n’avons pas empêché les enfants de traverser seuls.", en: "We did not stop the children from crossing alone." },
+            question: { fr: "Avez-vous empêché le chien d’entrer ?", en: "Did you stop the dog from coming in?" }
+          },
+          {
             verbId: "emmener",
             infinitive: "emmener",
             infinitiveIpa: "/ɑ̃.mə.ne/",
@@ -1747,6 +1775,20 @@
           examples: "Statement / negation / question"
         },
         verbs: [
+          {
+            verbId: "sEmpecher",
+            infinitive: "s’empêcher",
+            infinitiveIpa: "/sɑ̃.pɛ.ʃe/",
+            meaning: "to restrain oneself / stop oneself from",
+            auxiliary: "être",
+            pastParticiple: "empêché",
+            pastParticipleIpa: "/ɑ̃.pɛ.ʃe/",
+            pattern: "s’empêcher → empêché",
+            note: "In this direct-reflexive use, agree with the subject: elles se sont empêchées de rire. In elles n’ont pas pu s’empêcher de rire, pouvoir uses avoir + pu and s’empêcher stays infinitive.",
+            statement: { fr: "Elles se sont empêchées de rire pendant le discours.", en: "They restrained themselves from laughing during the speech." },
+            negative: { fr: "Elles ne se sont pas empêchées de rire pendant le discours.", en: "They did not restrain themselves from laughing during the speech." },
+            question: { fr: "Se sont-elles empêchées de rire pendant le discours ?", en: "Did they restrain themselves from laughing during the speech?" }
+          },
           {
             "verbId": "seRencontrer",
             "infinitive": "se rencontrer",

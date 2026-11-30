@@ -1688,6 +1688,39 @@
       { pronoun: "elles", form: "se contrôlent", full: "elles se contrôlent", ipa: "/ɛl sə kɔ̃.tʁol/", en: "they control themselves", example: "Elles se contrôlent pendant le débat.", exampleEn: "They control themselves during the debate.", negative: "Elles ne se contrôlent pas pendant le débat.", negativeEn: "They do not control themselves during the debate.", question: "Se contrôlent-elles pendant le débat ?" }
     ];
 
+    const destinerRows = [
+      { pronoun: "je", form: "destine", full: "je destine", ipa: "/ʒə dɛs.tin/", en: "I intend / earmark", example: "Je destine ces livres aux enfants.", exampleEn: "I intend these books for the children.", negative: "Je ne destine pas ces livres aux enfants.", negativeEn: "I do not intend these books for the children.", question: "À qui est-ce que je destine ces livres ?" },
+      { pronoun: "tu", form: "destines", full: "tu destines", ipa: "/ty dɛs.tin/", en: "you intend / earmark", example: "Tu destines cet argent à l’achat d’un vélo.", exampleEn: "You earmark this money for buying a bike.", negative: "Tu ne destines pas cet argent à l’achat d’un vélo.", negativeEn: "You do not earmark this money for buying a bike.", question: "À quel achat destines-tu cet argent ?" },
+      { pronoun: "il", form: "destine", full: "il destine", ipa: "/il dɛs.tin/", en: "he intends / earmarks", example: "Il destine ce paquet à sa sœur.", exampleEn: "He intends this package for his sister.", negative: "Il ne destine pas ce paquet à sa sœur.", negativeEn: "He does not intend this package for his sister.", question: "À qui destine-t-il ce paquet ?" },
+      { pronoun: "elle", form: "destine", full: "elle destine", ipa: "/ɛl dɛs.tin/", en: "she intends / earmarks", example: "Elle destine cette salle à accueillir les visiteurs.", exampleEn: "She intends this room to be used for welcoming visitors.", negative: "Elle ne destine pas cette salle à accueillir les visiteurs.", negativeEn: "She does not intend this room to be used for welcoming visitors.", question: "À quel usage destine-t-elle cette salle ?" },
+      { pronoun: "nous", form: "destinons", full: "nous destinons", ipa: "/nu dɛs.ti.nɔ̃/", en: "we intend / earmark", example: "Nous destinons les bénéfices à une association.", exampleEn: "We earmark the profits for an association.", negative: "Nous ne destinons pas les bénéfices à une association.", negativeEn: "We do not earmark the profits for an association.", question: "À quelle association destinons-nous les bénéfices ?" },
+      { pronoun: "vous", form: "destinez", full: "vous destinez", ipa: "/vu dɛs.ti.ne/", en: "you intend / earmark", example: "Vous destinez ce matériel aux écoles.", exampleEn: "You earmark this equipment for the schools.", negative: "Vous ne destinez pas ce matériel aux écoles.", negativeEn: "You do not earmark this equipment for the schools.", question: "À quelles écoles destinez-vous ce matériel ?" },
+      { pronoun: "ils", form: "destinent", full: "ils destinent", ipa: "/il dɛs.tin/", en: "they intend / earmark", example: "Ils destinent cet appartement à la location.", exampleEn: "They intend this apartment for rental.", negative: "Ils ne destinent pas cet appartement à la location.", negativeEn: "They do not intend this apartment for rental.", question: "À quel usage destinent-ils cet appartement ?" },
+      { pronoun: "elles", form: "destinent", full: "elles destinent", ipa: "/ɛl dɛs.tin/", en: "they intend / earmark", example: "Elles destinent une partie des dons à la bibliothèque.", exampleEn: "They earmark part of the donations for the library.", negative: "Elles ne destinent aucune partie des dons à la bibliothèque.", negativeEn: "They earmark none of the donations for the library.", question: "Que destinent-elles à la bibliothèque ?" }
+    ];
+
+    const empecherRows = [
+      { pronoun: "j’", form: "empêche", full: "j’empêche", ipa: "/ʒɑ̃.pɛʃ/", en: "I prevent / stop", example: "J’empêche le chien d’entrer dans la cuisine.", exampleEn: "I stop the dog from entering the kitchen.", negative: "Je n’empêche pas le chien d’entrer dans la cuisine.", negativeEn: "I do not stop the dog from entering the kitchen.", question: "Qui est-ce que j’empêche d’entrer dans la cuisine ?" },
+      { pronoun: "tu", form: "empêches", full: "tu empêches", ipa: "/ty ɑ̃.pɛʃ/", en: "you prevent / stop", example: "Tu empêches Paul de partir.", exampleEn: "You prevent Paul from leaving.", negative: "Tu n’empêches pas Paul de partir.", negativeEn: "You do not prevent Paul from leaving.", question: "Empêches-tu Paul de partir ?" },
+      { pronoun: "il", form: "empêche", full: "il empêche", ipa: "/il ɑ̃.pɛʃ/", en: "he / it prevents", example: "Ce bruit ? Il m’empêche de dormir.", exampleEn: "This noise? It keeps me from sleeping.", negative: "Ce bruit ? Il ne m’empêche pas de dormir.", negativeEn: "This noise? It does not keep me from sleeping.", question: "Ce bruit t’empêche-t-il de dormir ?" },
+      { pronoun: "elle", form: "empêche", full: "elle empêche", ipa: "/ɛl ɑ̃.pɛʃ/", en: "she prevents / stops", example: "Elle empêche un accident.", exampleEn: "She prevents an accident.", negative: "Elle n’empêche pas d’accident.", negativeEn: "She does not prevent an accident.", question: "Quel accident empêche-t-elle ?" },
+      { pronoun: "nous", form: "empêchons", full: "nous empêchons", ipa: "/nu.z‿ɑ̃.pɛ.ʃɔ̃/", en: "we prevent / stop", example: "Nous empêchons les enfants de traverser seuls.", exampleEn: "We stop the children from crossing alone.", negative: "Nous n’empêchons pas les enfants de traverser seuls.", negativeEn: "We do not stop the children from crossing alone.", question: "Qui empêchons-nous de traverser seuls ?" },
+      { pronoun: "vous", form: "empêchez", full: "vous empêchez", ipa: "/vu.z‿ɑ̃.pɛ.ʃe/", en: "you prevent / stop", example: "Vous empêchez les visiteurs de toucher les œuvres.", exampleEn: "You stop the visitors from touching the artworks.", negative: "Vous n’empêchez pas les visiteurs de toucher les œuvres.", negativeEn: "You do not stop the visitors from touching the artworks.", question: "Qu’empêchez-vous les visiteurs de faire ?" },
+      { pronoun: "ils", form: "empêchent", full: "ils empêchent", ipa: "/il.z‿ɑ̃.pɛʃ/", en: "they prevent / stop", example: "Ils empêchent l’eau de pénétrer dans le bâtiment.", exampleEn: "They prevent water from entering the building.", negative: "Ils n’empêchent pas l’eau de pénétrer dans le bâtiment.", negativeEn: "They do not prevent water from entering the building.", question: "Qu’empêchent-ils de pénétrer dans le bâtiment ?" },
+      { pronoun: "elles", form: "empêchent", full: "elles empêchent", ipa: "/ɛl.z‿ɑ̃.pɛʃ/", en: "they prevent / stop", example: "Ces barrières ? Elles empêchent les voitures de passer.", exampleEn: "These barriers? They stop cars from passing through.", negative: "Ces barrières ? Elles n’empêchent pas les voitures de passer.", negativeEn: "These barriers? They do not stop cars from passing through.", question: "Ces barrières empêchent-elles les voitures de passer ?" }
+    ];
+
+    const sEmpecherRows = [
+      { pronoun: "je", form: "m’empêche", full: "je m’empêche", ipa: "/ʒə mɑ̃.pɛʃ/", en: "I restrain myself", example: "Je m’empêche de rire pendant le discours.", exampleEn: "I restrain myself from laughing during the speech.", negative: "Je ne m’empêche pas de rire.", negativeEn: "I do not restrain myself from laughing.", question: "Est-ce que je m’empêche de rire ?" },
+      { pronoun: "tu", form: "t’empêches", full: "tu t’empêches", ipa: "/ty tɑ̃.pɛʃ/", en: "you restrain yourself", example: "Tu t’empêches de répondre trop vite.", exampleEn: "You stop yourself from answering too quickly.", negative: "Tu ne t’empêches pas de répondre trop vite.", negativeEn: "You do not stop yourself from answering too quickly.", question: "T’empêches-tu de répondre trop vite ?" },
+      { pronoun: "il", form: "s’empêche", full: "il s’empêche", ipa: "/il sɑ̃.pɛʃ/", en: "he restrains himself", example: "Il s’empêche de regarder son téléphone pendant le cours.", exampleEn: "He stops himself from looking at his phone during class.", negative: "Il ne s’empêche pas de regarder son téléphone pendant le cours.", negativeEn: "He does not stop himself from looking at his phone during class.", question: "Que s’empêche-t-il de faire pendant le cours ?" },
+      { pronoun: "elle", form: "s’empêche", full: "elle s’empêche", ipa: "/ɛl sɑ̃.pɛʃ/", en: "she restrains herself", example: "Elle s’empêche de poser cette question.", exampleEn: "She holds herself back from asking this question.", negative: "Elle ne s’empêche pas de poser cette question.", negativeEn: "She does not hold herself back from asking this question.", question: "S’empêche-t-elle de poser cette question ?" },
+      { pronoun: "nous", form: "nous empêchons", full: "nous nous empêchons", ipa: "/nu nu.z‿ɑ̃.pɛ.ʃɔ̃/", en: "we restrain ourselves", example: "Nous nous empêchons de rire pendant le discours.", exampleEn: "We restrain ourselves from laughing during the speech.", negative: "Nous ne nous empêchons pas de rire pendant le discours.", negativeEn: "We do not restrain ourselves from laughing during the speech.", question: "Nous empêchons-nous de rire pendant le discours ?" },
+      { pronoun: "vous", form: "vous empêchez", full: "vous vous empêchez", ipa: "/vu vu.z‿ɑ̃.pɛ.ʃe/", en: "you restrain yourself / yourselves", example: "Vous vous empêchez de réagir immédiatement.", exampleEn: "You stop yourself from reacting immediately.", negative: "Vous ne vous empêchez pas de réagir immédiatement.", negativeEn: "You do not stop yourself from reacting immediately.", question: "Vous empêchez-vous de réagir immédiatement ?" },
+      { pronoun: "ils", form: "s’empêchent", full: "ils s’empêchent", ipa: "/il sɑ̃.pɛʃ/", en: "they restrain themselves", example: "Ils s’empêchent de critiquer sans réfléchir.", exampleEn: "They stop themselves from criticizing without thinking.", negative: "Ils ne s’empêchent pas de critiquer sans réfléchir.", negativeEn: "They do not stop themselves from criticizing without thinking.", question: "S’empêchent-ils de critiquer sans réfléchir ?" },
+      { pronoun: "elles", form: "s’empêchent", full: "elles s’empêchent", ipa: "/ɛl sɑ̃.pɛʃ/", en: "they restrain themselves", example: "Elles s’empêchent de rire pendant le discours.", exampleEn: "They restrain themselves from laughing during the speech.", negative: "Elles ne s’empêchent pas de rire pendant le discours.", negativeEn: "They do not restrain themselves from laughing during the speech.", question: "S’empêchent-elles de rire pendant le discours ?" }
+    ];
+
     const emmenerRows = [
       { pronoun: "j’", form: "emmène", full: "j’emmène", ipa: "/ʒɑ̃.mɛn/", en: "I take along / away", example: "J’emmène les enfants au parc avec moi.", exampleEn: "I take the children to the park with me.", negative: "Je n’emmène pas les enfants au parc avec moi.", negativeEn: "I do not take the children to the park with me.", question: "Qui est-ce que j’emmène au parc ?" },
       { pronoun: "tu", form: "emmènes", full: "tu emmènes", ipa: "/ty ɑ̃.mɛn/", en: "you take along / away", example: "Tu emmènes ton chien en promenade.", exampleEn: "You take your dog for a walk.", negative: "Tu n’emmènes pas ton chien en promenade.", negativeEn: "You do not take your dog for a walk.", question: "Emmènes-tu ton chien en promenade ?" },
@@ -2224,6 +2257,32 @@
     ];
 
     const verbStudyItems = [
+      {
+        key: "destiner",
+        group: "regularEr",
+        label: "destiner",
+        title: "Destiner — to intend / earmark / destine",
+        tag: "regular -er / à + recipient or use",
+        descriptionHtml: "<strong>Destiner</strong> means to intend or reserve something for a recipient or purpose: <strong>destiner ces livres aux enfants</strong>, <strong>destiner cet argent à l’achat d’un vélo</strong>. The thing intended is a direct object; use <strong>à</strong> for its recipient or use, including <strong>à + infinitive</strong>: <strong>destiner une salle à accueillir des visiteurs</strong>. The common passive <strong>être destiné à</strong> means to be intended for: <strong>Ce livre est destiné aux débutants.</strong> Destiner follows the regular -er pattern and uses <strong>avoir + destiné</strong> in the passé composé. Compare active <strong>nous avons destiné ces livres aux enfants</strong> with passive <strong>ces livres sont destinés aux enfants</strong>.",
+        rows: destinerRows
+      },
+      {
+        key: "empecher",
+        group: "regularEr",
+        label: "empêcher",
+        title: "Empêcher — to prevent / stop from",
+        tag: "regular -er / de + infinitive",
+        descriptionHtml: "Use <strong>empêcher quelqu’un de + infinitive</strong> to prevent someone from doing something: <strong>J’empêche Paul de partir</strong> → <strong>Je l’empêche de partir.</strong> The person is a direct object, so use <strong>le / la / les</strong>, rather than lui / leur. With a noun, <strong>empêcher un accident</strong> means to prevent an accident. The person can remain unstated: <strong>Ce bruit empêche de dormir.</strong> In <strong>empêcher que + subjunctive</strong>, an optional <strong>ne</strong> can be expletive and does not mean not. This regular -er verb keeps <strong>ê</strong> throughout; its passé composé uses <strong>avoir + empêché</strong>.",
+        rows: empecherRows
+      },
+      {
+        key: "sEmpecher",
+        group: "pronominal",
+        label: "s’empêcher",
+        title: "S’empêcher — to restrain oneself / stop oneself from",
+        descriptionHtml: "Use <strong>s’empêcher de + infinitive</strong> for restraining yourself from doing something: <strong>Je m’empêche de rire.</strong> It is especially common in <strong>ne pas pouvoir s’empêcher de</strong>: <strong>Je ne peux pas m’empêcher de rire</strong> means “I can’t help laughing.” <strong>Je ne m’empêche pas de rire</strong> instead means “I don’t stop myself from laughing.” Compare <strong>empêcher quelqu’un de</strong> with <strong>s’empêcher de</strong>. The passé composé uses <strong>être</strong>, with agreement in this direct-reflexive use: <strong>elles se sont empêchées de rire</strong>. In <strong>elles n’ont pas pu s’empêcher de rire</strong>, it is pouvoir that is conjugated; s’empêcher stays infinitive.",
+        rows: sEmpecherRows
+      },
       {
         key: "emmener",
         group: "regularEr",
@@ -3697,6 +3756,9 @@
     ];
 
     const presentVerbHighlights = {
+      destiner: ["The t stays audible: <strong>destine / destines / destinent /dɛs.tin/</strong>. Contrast <strong>destinons /dɛs.ti.nɔ̃/</strong> and <strong>destinez /dɛs.ti.ne/</strong>. The infinitive and participle sound alike: <strong>destiner / destiné /dɛs.ti.ne/</strong>."],
+      empecher: ["Keep <strong>ê</strong>, pronounced <strong>/ɛ/</strong>, and the nasal initial vowel <strong>/ɑ̃/</strong>: <strong>empêche /ɑ̃.pɛʃ/</strong>. The written ch is <strong>/ʃ/</strong>. Hear liaison in <strong>nous empêchons /nu.z‿ɑ̃.pɛ.ʃɔ̃/</strong>."],
+      sEmpecher: ["Elide me / te / se before the vowel: <strong>je m’empêche /ʒə mɑ̃.pɛʃ/</strong>, <strong>elle s’empêche /ɛl sɑ̃.pɛʃ/</strong>. In <strong>nous nous empêchons /nu nu.z‿ɑ̃.pɛ.ʃɔ̃/</strong>, only the second nous links to the verb."],
       emmener: ["Distinguish short <strong>emmène / emmènent /ɑ̃.mɛn/</strong> from longer <strong>emmenons /ɑ̃.mə.nɔ̃/</strong> and <strong>emmenez /ɑ̃.mə.ne/</strong>. The first vowel is nasal <strong>/ɑ̃/</strong>; pronounce the following m. The future uses <strong>è</strong>: <strong>emmènerai /ɑ̃.mɛn.ʁe/</strong>."],
       emporter: ["The first vowel is nasal <strong>/ɑ̃/</strong>: <strong>emporte /ɑ̃.pɔʁt/</strong>. Keep the pronounced <strong>/t/</strong> before silent present endings. Contrast <strong>emportons /ɑ̃.pɔʁ.tɔ̃/</strong> with <strong>emportez /ɑ̃.pɔʁ.te/</strong>."],
       amener: ["The vowel changes with the spelling: <strong>amène /a.mɛn/</strong>, but <strong>amenons /a.mə.nɔ̃/</strong> and <strong>amenez /a.mə.ne/</strong>. Elide je: <strong>j’amène /ʒa.mɛn/</strong>. Keep <strong>è</strong> in the future and conditional: <strong>amènerai</strong>, <strong>amènerais</strong>."],

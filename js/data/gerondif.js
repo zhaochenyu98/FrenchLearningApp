@@ -62,6 +62,9 @@
   // One authored, translated context per verb. {g} is a complete gérondif;
   // no finite subject is inserted into it. Both actions always share a subject.
   const contexts = Object.freeze({
+    destiner: ["Nous aidons les écoles {g} une partie des dons à l’achat de livres.", "We help schools by earmarking part of the donations for buying books."],
+    empecher: ["Nous protégeons le jardin {g} le chien d’entrer.", "We protect the garden by stopping the dog from entering."],
+    sEmpecher: ["Nous gardons notre sérieux {g} de rire.", "We keep a straight face by restraining ourselves from laughing."],
     emmener: ["Nous passons du temps en famille {g} les enfants au parc.", "We spend time as a family by taking the children to the park."],
     emporter: ["Nous restons au sec {g} un parapluie.", "We stay dry by taking an umbrella with us."],
     amener: ["Nous aidons nos amis {g} leurs enfants à l’école.", "We help our friends by bringing their children to school."],
