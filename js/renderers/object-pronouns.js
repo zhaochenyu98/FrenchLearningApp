@@ -71,6 +71,12 @@
       button.appendChild(translation);
     }
 
+    if (sentence.zh) {
+      const translation = createElement("span", "translation", sentence.zh);
+      translation.lang = "zh-Hans";
+      button.appendChild(translation);
+    }
+
     button.addEventListener("click", () => playSentence(sentence, button));
     return button;
   }
@@ -326,14 +332,41 @@
     });
   }
 
-  function renderImperative(target, imperative) {
-    target.appendChild(createSectionHeading(imperative.label, imperative.note));
+  function createPronounOrderGuide(order) {
+    const guide = createElement("div", "object-pronoun-order-banner");
+    const table = createElement("table", "object-pronoun-order-table");
+    const caption = table.createCaption();
+    caption.append(`${order.label} · `);
+    const captionZh = createElement("span", "", order.labelZh);
+    captionZh.lang = "zh-Hans";
+    caption.appendChild(captionZh);
 
-    const sequence = createElement("div", "object-pronoun-order-banner");
-    sequence.setAttribute("role", "note");
-    sequence.appendChild(createElement("span", "tiny-label", "Order"));
-    sequence.appendChild(createElement("strong", "french-line", imperative.sequence));
-    target.appendChild(sequence);
+    const headers = table.createTHead().insertRow();
+    const forms = table.createTBody().insertRow();
+    let position = 0;
+    order.sequence.forEach(slot => {
+      const isVerb = slot === "verb";
+      const heading = createElement("th", "", isVerb ? "Verb" : String(++position));
+      heading.scope = "col";
+      headers.appendChild(heading);
+
+      const cell = forms.insertCell();
+      if (isVerb) {
+        cell.lang = "zh-Hans";
+        cell.textContent = "相关动词";
+      } else {
+        cell.lang = "fr";
+        slot.forEach(form => cell.appendChild(createElement("span", "", form)));
+      }
+    });
+
+    guide.append(table, createNote(order.note));
+    FR.utils.appendChineseNote(guide, order.noteZh);
+    return guide;
+  }
+
+  function renderImperativeExamples(target, imperative) {
+    target.appendChild(createSectionHeading("Affirmative command examples"));
 
     const examples = createElement("div", "object-pronoun-card-grid object-imperative-grid");
     imperative.examples.forEach(example => examples.appendChild(createAudioSentence(example, example.label)));
@@ -363,19 +396,17 @@
   function renderPlacementGuide() {
     return renderSafely(targetIds.placement, "Object-pronoun placement guide", (target, data) => {
       const guide = data.placement;
-      if (!guide || !Array.isArray(guide.rows) || !guide.affirmativeImperative) {
+      if (!guide || !Array.isArray(guide.rows) || !guide.regularOrder || !guide.affirmativeImperative) {
         throw new Error("The placement guide is incomplete.");
       }
 
-      const order = createElement("div", "object-pronoun-order-banner object-normal-order");
-      order.setAttribute("role", "note");
-      order.appendChild(createElement("span", "tiny-label", guide.regularOrder.label));
-      order.appendChild(createElement("strong", "french-line", guide.regularOrder.sequence));
-      order.appendChild(createNote(guide.regularOrder.note));
-      target.appendChild(order);
+      target.append(createPronounOrderGuide(guide.regularOrder), createPronounOrderGuide(guide.affirmativeImperative));
+      const contrast = createElement("div", "object-contrast-sides");
+      guide.imperativeContrast.forEach(example => contrast.appendChild(createAudioSentence(example, example.label)));
+      target.appendChild(contrast);
 
       renderPlacementRows(target, guide.rows);
-      renderImperative(target, guide.affirmativeImperative);
+      renderImperativeExamples(target, guide.affirmativeImperative);
       renderAgreementNotes(target, guide.agreementNotes || []);
     });
   }

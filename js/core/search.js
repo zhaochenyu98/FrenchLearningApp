@@ -34,6 +34,7 @@
         const score = (entry.titleKey === key ? 200 : 0)
           + (entry.titleKey.startsWith(key) ? 100 : 0)
           + tokens.reduce((sum, token) => sum + (entry.titleKey.split(" ").includes(token) ? 25 : entry.titleKey.includes(token) ? 15 : 0), 0)
+          + (tokens.length > 1 && ` ${entry.bodyKey} `.includes(` ${key} `) ? 30 : 0)
           + (entry.categoryKey.includes(key) ? 10 : 0);
         return { entry, score };
       }).sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title, "fr") || a.entry.id.localeCompare(b.entry.id));

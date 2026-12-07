@@ -20,6 +20,48 @@
         },
         verbs: [
           {
+            verbId: "exprimer",
+            infinitive: "exprimer",
+            infinitiveIpa: "/ɛk.spʁi.me/",
+            meaning: "to express / convey",
+            auxiliary: "avoir",
+            pastParticiple: "exprimé",
+            pastParticipleIpa: "/ɛk.spʁi.me/",
+            pattern: "exprimer → exprimé",
+            note: "Regular -er participle with avoir. The feeling or idea is direct. Use à for the person addressed.",
+            statement: { fr: "Nous avons exprimé nos inquiétudes au directeur.", en: "We expressed our concerns to the director." },
+            negative: { fr: "Nous n’avons pas exprimé nos inquiétudes au directeur.", en: "We did not express our concerns to the director." },
+            question: { fr: "Avez-vous exprimé votre avis ?", en: "Did you express your opinion?" }
+          },
+          {
+            verbId: "evoquer",
+            infinitive: "évoquer",
+            infinitiveIpa: "/e.vɔ.ke/",
+            meaning: "to mention / recall / evoke",
+            auxiliary: "avoir",
+            pastParticiple: "évoqué",
+            pastParticipleIpa: "/e.vɔ.ke/",
+            pattern: "évoquer → évoqué",
+            note: "Regular -er participle with avoir. Keep the initial é and qu: évoquer → évoqué. The infinitive and participle sound alike.",
+            statement: { fr: "Nous avons évoqué nos souvenirs de voyage.", en: "We recalled our travel memories." },
+            negative: { fr: "Nous n’avons pas évoqué nos souvenirs de voyage.", en: "We did not recall our travel memories." },
+            question: { fr: "Avez-vous évoqué ce problème pendant la réunion ?", en: "Did you mention this problem during the meeting?" }
+          },
+          {
+            verbId: "remarquer",
+            infinitive: "remarquer",
+            infinitiveIpa: "/ʁə.maʁ.ke/",
+            meaning: "to notice / observe / remark",
+            auxiliary: "avoir",
+            pastParticiple: "remarqué",
+            pastParticipleIpa: "/ʁə.maʁ.ke/",
+            pattern: "remarquer → remarqué",
+            note: "Regular -er participle with avoir. Remarquer une erreur means notice an error; faire remarquer une erreur à quelqu’un means point an error out to someone.",
+            statement: { fr: "Nous avons remarqué une erreur dans le texte.", en: "We noticed an error in the text." },
+            negative: { fr: "Nous n’avons pas remarqué d’erreur dans le texte.", en: "We did not notice an error in the text." },
+            question: { fr: "Avez-vous remarqué que la porte était ouverte ?", en: "Did you notice that the door was open?" }
+          },
+          {
             verbId: "destiner",
             infinitive: "destiner",
             infinitiveIpa: "/dɛs.ti.ne/",
@@ -984,6 +1026,20 @@
         },
         verbs: [
           {
+            verbId: "fournir",
+            infinitive: "fournir",
+            infinitiveIpa: "/fuʁ.niʁ/",
+            meaning: "to supply / provide / submit",
+            auxiliary: "avoir",
+            pastParticiple: "fourni",
+            pastParticipleIpa: "/fuʁ.ni/",
+            pattern: "fournir → fourni",
+            note: "Regular -ir participle with avoir: fournir → fourni, like finir → fini.",
+            statement: { fr: "Nous avons fourni le matériel aux élèves.", en: "We provided the students with the materials." },
+            negative: { fr: "Nous n’avons pas fourni le matériel aux élèves.", en: "We did not provide the students with the materials." },
+            question: { fr: "Avez-vous fourni les documents demandés ?", en: "Did you provide the requested documents?" }
+          },
+          {
             verbId: "sAgir",
             infinitive: "s’agir",
             infinitiveIpa: "/sa.ʒiʁ/",
@@ -1147,6 +1203,34 @@
           examples: "Statement / negation / question"
         },
         verbs: [
+          {
+            verbId: "elire",
+            infinitive: "élire",
+            infinitiveIpa: "/e.liʁ/",
+            meaning: "to elect",
+            auxiliary: "avoir",
+            pastParticiple: "élu",
+            pastParticipleIpa: "/e.ly/",
+            pattern: "élire → élu",
+            note: "Like lire → lu: élire → élu. Use avoir. In Marie a été élue, the passive participle agrees with Marie.",
+            statement: { fr: "Nous avons élu nos représentants.", en: "We elected our representatives." },
+            negative: { fr: "Nous n’avons pas élu nos représentants.", en: "We did not elect our representatives." },
+            question: { fr: "Avez-vous élu Marie à la présidence ?", en: "Did you elect Marie as president?" }
+          },
+          {
+            verbId: "inscrire",
+            infinitive: "inscrire",
+            infinitiveIpa: "/ɛ̃s.kʁiʁ/",
+            meaning: "to write down / register / enroll",
+            auxiliary: "avoir",
+            pastParticiple: "inscrit",
+            pastParticipleIpa: "/ɛ̃s.kʁi/",
+            pattern: "inscrire → inscrit",
+            note: "Like écrire → écrit: inscrire → inscrit. Use avoir. The feminine inscrite has an audible /t/.",
+            statement: { fr: "Nous avons inscrit les enfants au cours de dessin.", en: "We enrolled the children in art class." },
+            negative: { fr: "Nous n’avons pas inscrit les enfants au cours de dessin.", en: "We did not enroll the children in art class." },
+            question: { fr: "Avez-vous inscrit votre nom sur la liste ?", en: "Did you write your name on the list?" }
+          },
           {
             verbId: "recevoir",
             infinitive: "recevoir",
@@ -1775,6 +1859,34 @@
           examples: "Statement / negation / question"
         },
         verbs: [
+          {
+            verbId: "sExprimer",
+            infinitive: "s’exprimer",
+            infinitiveIpa: "/sɛk.spʁi.me/",
+            meaning: "to express oneself / speak up",
+            auxiliary: "être",
+            pastParticiple: "exprimé",
+            pastParticipleIpa: "/ɛk.spʁi.me/",
+            pattern: "s’exprimer → exprimé",
+            note: "Use être and agree with the subject: elle s’est exprimée, elles se sont exprimées.",
+            statement: { fr: "Elles se sont exprimées en français.", en: "They expressed themselves in French." },
+            negative: { fr: "Elles ne se sont pas exprimées en français.", en: "They did not express themselves in French." },
+            question: { fr: "Se sont-elles exprimées en français ?", en: "Did they express themselves in French?" }
+          },
+          {
+            verbId: "sInscrire",
+            infinitive: "s’inscrire",
+            infinitiveIpa: "/sɛ̃s.kʁiʁ/",
+            meaning: "to sign up / register / enroll",
+            auxiliary: "être",
+            pastParticiple: "inscrit",
+            pastParticipleIpa: "/ɛ̃s.kʁi/",
+            pattern: "s’inscrire → inscrit",
+            note: "Use être and agree with the subject: il s’est inscrit, elle s’est inscrite, elles se sont inscrites. The feminine form has an audible /t/.",
+            statement: { fr: "Elles se sont inscrites au cours du soir.", en: "They signed up for the evening class." },
+            negative: { fr: "Elles ne se sont pas inscrites au cours du soir.", en: "They did not sign up for the evening class." },
+            question: { fr: "Se sont-elles inscrites au cours du soir ?", en: "Did they sign up for the evening class?" }
+          },
           {
             verbId: "sEmpecher",
             infinitive: "s’empêcher",

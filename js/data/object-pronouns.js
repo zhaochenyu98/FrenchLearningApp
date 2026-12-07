@@ -266,8 +266,17 @@
   const placement = {
     regularOrder: {
       label: "Normal order before a verb",
-      sequence: "me / te / se / nous / vous → le / la / les → lui / leur → y → en → verb",
-      note: "Use this order before a conjugated verb, before an auxiliary in a compound tense, and before an infinitive when the pronouns belong to that infinitive. Negation surrounds the conjugated verb or auxiliary."
+      labelZh: "一般语序（含否定命令式）",
+      sequence: [
+        ["me", "te", "se", "nous", "vous"],
+        ["le (l’)", "la (l’)", "les"],
+        ["lui", "leur"],
+        ["y"],
+        ["en"],
+        "verb"
+      ],
+      note: "Use this order before a conjugated verb, before an auxiliary in a compound tense, and before an infinitive when the pronouns belong to that infinitive. Negation surrounds the conjugated verb or auxiliary.",
+      noteZh: "代词依次放在相关动词前。复合时态放在助动词前，属于不定式的代词放在不定式前。否定命令式也用这个顺序。"
     },
     rows: [
       {
@@ -318,8 +327,16 @@
     ],
     affirmativeImperative: {
       label: "Affirmative imperative order",
-      sequence: "verb → le / la / les → moi / toi / lui / nous / vous / leur → y → en",
-      note: "Attach the pronouns with hyphens. Moi and toi contract before en or y. Add a euphonic s to an imperative ending that lacks one when y or en follows.",
+      labelZh: "肯定命令式",
+      sequence: [
+        "verb",
+        ["le", "la", "les"],
+        ["moi", "toi", "lui", "nous", "vous", "leur"],
+        ["y"],
+        ["en"]
+      ],
+      note: "Attach the pronouns with hyphens. Moi and toi contract before en or y. Add s to forms such as va, pense, and mange when y or en is attached directly to them.",
+      noteZh: "代词用连字符接在动词后，me 和 te 通常变成 moi 和 toi。y 和 en 也放在动词后，例如 Vas-y 和 Donne-m’en。",
       examples: [
         { label: "COD + person", fr: "Donne-le-moi.", en: "Give it to me." },
         { label: "COI + en", fr: "Parlez-lui-en.", en: "Talk to him / her about it." },
@@ -329,6 +346,10 @@
         { label: "-er imperative + en", fr: "Manges-en.", en: "Eat some." }
       ]
     },
+    imperativeContrast: [
+      { label: "Affirmative command · 肯定命令式", fr: "Montre-la-moi.", en: "Show it to me.", zh: "把它给我看。" },
+      { label: "Negative command · 否定命令式", fr: "Ne me la montre pas.", en: "Don’t show it to me.", zh: "别把它给我看。" }
+    ],
     agreementNotes: [
       {
         id: "cod-agreement",

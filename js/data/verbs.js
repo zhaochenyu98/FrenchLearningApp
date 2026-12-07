@@ -1565,7 +1565,8 @@
         ipa: "/ty pɑ̃s/",
         en: "you think",
         examples: [
-          { id: "penser-de-have-an-opinion", meaning: "penser de (have an opinion)", fr: "Tu penses du bien de ce film.", en: "You think highly of this movie.", negative: "Tu ne penses pas du bien de ce film.", negativeEn: "You do not think highly of this movie.", question: "Que penses-tu de ce film ?" },
+          { id: "penser-a-think-about", meaning: "penser à (think about; have in mind)", fr: "Tu penses à ce film.", en: "You are thinking about this film.", negative: "Tu ne penses pas à ce film.", negativeEn: "You are not thinking about this film.", question: "Penses-tu à ce film ?", questionEn: "Are you thinking about this film?" },
+          { id: "penser-de-have-an-opinion", meaning: "penser de (have an opinion)", fr: "Tu penses du bien de ce film.", en: "You think highly of this movie.", negative: "Tu ne penses pas du bien de ce film.", negativeEn: "You do not think highly of this movie.", question: "Que penses-tu de ce film ?", questionEn: "What do you think of this film?" },
           { id: "penser-que-think-that", meaning: "penser que (think that)", fr: "Tu penses que c’est une bonne idée.", en: "You think that it is a good idea.", negative: "Tu ne penses pas que ce soit une bonne idée.", negativeEn: "You do not think that it is a good idea.", question: "Est-ce que tu penses que c’est une bonne idée ?" },
           { id: "en-penser-think-of-it", meaning: "en penser (think of it)", fr: "Tu en penses du bien.", en: "You think highly of it.", negative: "Tu n’en penses pas beaucoup de bien.", negativeEn: "You do not think very highly of it.", question: "Qu’en penses-tu ?" }
         ]
@@ -1686,6 +1687,95 @@
       { pronoun: "vous", form: "vous contrôlez", full: "vous vous contrôlez", ipa: "/vu vu kɔ̃.tʁo.le/", en: "you control yourself / yourselves", example: "Vous vous contrôlez même sous pression.", exampleEn: "You control yourself even under pressure.", negative: "Vous ne vous contrôlez pas sous pression.", negativeEn: "You do not control yourself under pressure.", question: "Vous contrôlez-vous même sous pression ?" },
       { pronoun: "ils", form: "se contrôlent", full: "ils se contrôlent", ipa: "/il sə kɔ̃.tʁol/", en: "they control themselves", example: "Ils se contrôlent pour ne pas crier.", exampleEn: "They control themselves so they do not shout.", negative: "Ils ne se contrôlent pas et ils crient.", negativeEn: "They do not control themselves and they shout.", question: "Pourquoi se contrôlent-ils ?" },
       { pronoun: "elles", form: "se contrôlent", full: "elles se contrôlent", ipa: "/ɛl sə kɔ̃.tʁol/", en: "they control themselves", example: "Elles se contrôlent pendant le débat.", exampleEn: "They control themselves during the debate.", negative: "Elles ne se contrôlent pas pendant le débat.", negativeEn: "They do not control themselves during the debate.", question: "Se contrôlent-elles pendant le débat ?" }
+    ];
+
+    const exprimerRows = [
+      { pronoun: "j’", form: "exprime", full: "j’exprime", ipa: "/ʒɛk.spʁim/", en: "I express", example: "J’exprime mon avis.", exampleEn: "I express my opinion.", negative: "Je n’exprime pas mon avis.", negativeEn: "I do not express my opinion.", question: "Est-ce que j’exprime mon avis ?" },
+      { pronoun: "tu", form: "exprimes", full: "tu exprimes", ipa: "/ty ɛk.spʁim/", en: "you express", example: "Tu exprimes ta joie.", exampleEn: "You express your joy.", negative: "Tu n’exprimes pas ta joie.", negativeEn: "You do not express your joy.", question: "Exprimes-tu ta joie ?" },
+      { pronoun: "il", form: "exprime", full: "il exprime", ipa: "/il ɛk.spʁim/", en: "he expresses", example: "Il exprime sa colère.", exampleEn: "He expresses his anger.", negative: "Il n’exprime pas sa colère.", negativeEn: "He does not express his anger.", question: "Exprime-t-il sa colère ?" },
+      { pronoun: "elle", form: "exprime", full: "elle exprime", ipa: "/ɛl ɛk.spʁim/", en: "she expresses", example: "Elle exprime son désaccord.", exampleEn: "She expresses her disagreement.", negative: "Elle n’exprime pas son désaccord.", negativeEn: "She does not express her disagreement.", question: "Exprime-t-elle son désaccord ?" },
+      { pronoun: "nous", form: "exprimons", full: "nous exprimons", ipa: "/nu.z‿ɛk.spʁi.mɔ̃/", en: "we express", example: "Nous exprimons nos inquiétudes.", exampleEn: "We express our concerns.", negative: "Nous n’exprimons pas nos inquiétudes.", negativeEn: "We do not express our concerns.", question: "Exprimons-nous nos inquiétudes ?" },
+      { pronoun: "vous", form: "exprimez", full: "vous exprimez", ipa: "/vu.z‿ɛk.spʁi.me/", en: "you express", example: "Vous exprimez vos besoins.", exampleEn: "You express your needs.", negative: "Vous n’exprimez pas vos besoins.", negativeEn: "You do not express your needs.", question: "Exprimez-vous vos besoins ?" },
+      { pronoun: "ils", form: "expriment", full: "ils expriment", ipa: "/il.z‿ɛk.spʁim/", en: "they express", example: "Ils expriment leur soutien.", exampleEn: "They express their support.", negative: "Ils n’expriment pas leur soutien.", negativeEn: "They do not express their support.", question: "Expriment-ils leur soutien ?" },
+      { pronoun: "elles", form: "expriment", full: "elles expriment", ipa: "/ɛl.z‿ɛk.spʁim/", en: "they express", example: "Elles expriment leur gratitude à leurs collègues.", exampleEn: "They express their gratitude to their colleagues.", negative: "Elles n’expriment pas leur gratitude à leurs collègues.", negativeEn: "They do not express their gratitude to their colleagues.", question: "Expriment-elles leur gratitude à leurs collègues ?" }
+    ];
+
+    const sExprimerRows = [
+      { pronoun: "je", form: "m’exprime", full: "je m’exprime", ipa: "/ʒə mɛk.spʁim/", en: "I express myself", example: "Je m’exprime par le dessin.", exampleEn: "I express myself through drawing.", negative: "Je ne m’exprime pas par le dessin.", negativeEn: "I do not express myself through drawing.", question: "Est-ce que je m’exprime par le dessin ?" },
+      { pronoun: "tu", form: "t’exprimes", full: "tu t’exprimes", ipa: "/ty tɛk.spʁim/", en: "you express yourself", example: "Tu t’exprimes à l’oral.", exampleEn: "You express yourself orally.", negative: "Tu ne t’exprimes pas à l’oral.", negativeEn: "You do not express yourself orally.", question: "T’exprimes-tu à l’oral ?" },
+      { pronoun: "il", form: "s’exprime", full: "il s’exprime", ipa: "/il sɛk.spʁim/", en: "he expresses himself", example: "Il s’exprime en français.", exampleEn: "He expresses himself in French.", negative: "Il ne s’exprime pas en français.", negativeEn: "He does not express himself in French.", question: "S’exprime-t-il en français ?" },
+      { pronoun: "elle", form: "s’exprime", full: "elle s’exprime", ipa: "/ɛl sɛk.spʁim/", en: "she speaks", example: "Elle s’exprime sur ce sujet.", exampleEn: "She speaks on this subject.", negative: "Elle ne s’exprime pas sur ce sujet.", negativeEn: "She does not speak on this subject.", question: "S’exprime-t-elle sur ce sujet ?" },
+      { pronoun: "nous", form: "nous exprimons", full: "nous nous exprimons", ipa: "/nu nu.z‿ɛk.spʁi.mɔ̃/", en: "we express ourselves", example: "Nous nous exprimons avec clarté.", exampleEn: "We express ourselves clearly.", negative: "Nous ne nous exprimons pas avec clarté.", negativeEn: "We do not express ourselves clearly.", question: "Nous exprimons-nous avec clarté ?" },
+      { pronoun: "vous", form: "vous exprimez", full: "vous vous exprimez", ipa: "/vu vu.z‿ɛk.spʁi.me/", en: "you express yourselves", example: "Vous vous exprimez de façon concise.", exampleEn: "You express yourselves concisely.", negative: "Vous ne vous exprimez pas de façon concise.", negativeEn: "You do not express yourselves concisely.", question: "Vous exprimez-vous de façon concise ?" },
+      { pronoun: "ils", form: "s’expriment", full: "ils s’expriment", ipa: "/il sɛk.spʁim/", en: "they express themselves", example: "Ils s’expriment dans leur langue maternelle.", exampleEn: "They express themselves in their native language.", negative: "Ils ne s’expriment pas dans leur langue maternelle.", negativeEn: "They do not express themselves in their native language.", question: "S’expriment-ils dans leur langue maternelle ?" },
+      { pronoun: "elles", form: "s’expriment", full: "elles s’expriment", ipa: "/ɛl sɛk.spʁim/", en: "they express themselves", example: "Elles s’expriment librement.", exampleEn: "They express themselves freely.", negative: "Elles ne s’expriment pas librement.", negativeEn: "They do not express themselves freely.", question: "S’expriment-elles librement ?" }
+    ];
+
+    const elireRows = [
+      { pronoun: "j’", form: "élis", full: "j’élis", ipa: "/ʒe.li/", en: "I elect", example: "J’élis les représentants de mon quartier.", exampleEn: "I elect the representatives for my neighborhood.", negative: "Je n’élis pas les représentants de mon quartier.", negativeEn: "I do not elect the representatives for my neighborhood.", question: "Est-ce que j’élis les représentants de mon quartier ?" },
+      { pronoun: "tu", form: "élis", full: "tu élis", ipa: "/ty e.li/", en: "you elect", example: "Tu élis ton délégué de classe.", exampleEn: "You elect your class representative.", negative: "Tu n’élis pas ton délégué de classe.", negativeEn: "You do not elect your class representative.", question: "Élis-tu ton délégué de classe ?" },
+      { pronoun: "il", form: "élit", full: "il élit", ipa: "/il e.li/", en: "he elects", example: "Il élit le président de son club.", exampleEn: "He elects the president of his club.", negative: "Il n’élit pas le président de son club.", negativeEn: "He does not elect the president of his club.", question: "Élit-il le président de son club ?" },
+      { pronoun: "elle", form: "élit", full: "elle élit", ipa: "/ɛl e.li/", en: "she elects", example: "Elle élit sa représentante au conseil.", exampleEn: "She elects her representative on the council.", negative: "Elle n’élit pas sa représentante au conseil.", negativeEn: "She does not elect her representative on the council.", question: "Élit-elle sa représentante au conseil ?" },
+      { pronoun: "nous", form: "élisons", full: "nous élisons", ipa: "/nu.z‿e.li.zɔ̃/", en: "we elect", example: "Nous élisons nos représentants.", exampleEn: "We elect our representatives.", negative: "Nous n’élisons pas nos représentants.", negativeEn: "We do not elect our representatives.", question: "Élisons-nous nos représentants ?" },
+      { pronoun: "vous", form: "élisez", full: "vous élisez", ipa: "/vu.z‿e.li.ze/", en: "you elect", example: "Vous élisez la présidente de l’association.", exampleEn: "You elect the president of the association.", negative: "Vous n’élisez pas la présidente de l’association.", negativeEn: "You do not elect the president of the association.", question: "Élisez-vous la présidente de l’association ?" },
+      { pronoun: "ils", form: "élisent", full: "ils élisent", ipa: "/il.z‿e.liz/", en: "they elect", example: "Ils élisent leur nouveau maire.", exampleEn: "They elect their new mayor.", negative: "Ils n’élisent pas leur nouveau maire.", negativeEn: "They do not elect their new mayor.", question: "Élisent-ils leur nouveau maire ?" },
+      { pronoun: "elles", form: "élisent", full: "elles élisent", ipa: "/ɛl.z‿e.liz/", en: "they elect", example: "Elles élisent Marie à la présidence.", exampleEn: "They elect Marie as president.", negative: "Elles n’élisent pas Marie à la présidence.", negativeEn: "They do not elect Marie as president.", question: "Élisent-elles Marie à la présidence ?" }
+    ];
+
+    const inscrireRows = [
+      { pronoun: "j’", form: "inscris", full: "j’inscris", ipa: "/ʒɛ̃s.kʁi/", en: "I write", example: "J’inscris mon nom sur la liste.", exampleEn: "I write my name on the list.", negative: "Je n’inscris pas mon nom sur la liste.", negativeEn: "I do not write my name on the list.", question: "Est-ce que j’inscris mon nom sur la liste ?" },
+      { pronoun: "tu", form: "inscris", full: "tu inscris", ipa: "/ty ɛ̃s.kʁi/", en: "you enroll", example: "Tu inscris ton fils au cours de natation.", exampleEn: "You enroll your son in swimming class.", negative: "Tu n’inscris pas ton fils au cours de natation.", negativeEn: "You do not enroll your son in swimming class.", question: "Inscris-tu ton fils au cours de natation ?" },
+      { pronoun: "il", form: "inscrit", full: "il inscrit", ipa: "/il ɛ̃s.kʁi/", en: "he writes", example: "Il inscrit la date en haut de la page.", exampleEn: "He writes the date at the top of the page.", negative: "Il n’inscrit pas la date en haut de la page.", negativeEn: "He does not write the date at the top of the page.", question: "Inscrit-il la date en haut de la page ?" },
+      { pronoun: "elle", form: "inscrit", full: "elle inscrit", ipa: "/ɛl ɛ̃s.kʁi/", en: "she enrolls", example: "Elle inscrit sa fille à l’école.", exampleEn: "She enrolls her daughter in school.", negative: "Elle n’inscrit pas sa fille à l’école.", negativeEn: "She does not enroll her daughter in school.", question: "Inscrit-elle sa fille à l’école ?" },
+      { pronoun: "nous", form: "inscrivons", full: "nous inscrivons", ipa: "/nu.z‿ɛ̃s.kʁi.vɔ̃/", en: "we enroll", example: "Nous inscrivons les enfants au cours de dessin.", exampleEn: "We enroll the children in art class.", negative: "Nous n’inscrivons pas les enfants au cours de dessin.", negativeEn: "We do not enroll the children in art class.", question: "Inscrivons-nous les enfants au cours de dessin ?" },
+      { pronoun: "vous", form: "inscrivez", full: "vous inscrivez", ipa: "/vu.z‿ɛ̃s.kʁi.ve/", en: "you enter", example: "Vous inscrivez votre adresse dans le registre.", exampleEn: "You enter your address in the register.", negative: "Vous n’inscrivez pas votre adresse dans le registre.", negativeEn: "You do not enter your address in the register.", question: "Inscrivez-vous votre adresse dans le registre ?" },
+      { pronoun: "ils", form: "inscrivent", full: "ils inscrivent", ipa: "/il.z‿ɛ̃s.kʁiv/", en: "they add", example: "Ils inscrivent la question à l’ordre du jour.", exampleEn: "They add the issue to the agenda.", negative: "Ils n’inscrivent pas la question à l’ordre du jour.", negativeEn: "They do not add the issue to the agenda.", question: "Inscrivent-ils la question à l’ordre du jour ?" },
+      { pronoun: "elles", form: "inscrivent", full: "elles inscrivent", ipa: "/ɛl.z‿ɛ̃s.kʁiv/", en: "they put", example: "Elles inscrivent les candidats sur la liste d’attente.", exampleEn: "They put the applicants on the waiting list.", negative: "Elles n’inscrivent pas les candidats sur la liste d’attente.", negativeEn: "They do not put the applicants on the waiting list.", question: "Inscrivent-elles les candidats sur la liste d’attente ?" }
+    ];
+
+    const sInscrireRows = [
+      { pronoun: "je", form: "m’inscris", full: "je m’inscris", ipa: "/ʒə mɛ̃s.kʁi/", en: "I sign up", example: "Je m’inscris au cours du soir.", exampleEn: "I sign up for the evening class.", negative: "Je ne m’inscris pas au cours du soir.", negativeEn: "I do not sign up for the evening class.", question: "Est-ce que je m’inscris au cours du soir ?" },
+      { pronoun: "tu", form: "t’inscris", full: "tu t’inscris", ipa: "/ty tɛ̃s.kʁi/", en: "you sign up", example: "Tu t’inscris à l’atelier de photo.", exampleEn: "You sign up for the photography workshop.", negative: "Tu ne t’inscris pas à l’atelier de photo.", negativeEn: "You do not sign up for the photography workshop.", question: "T’inscris-tu à l’atelier de photo ?" },
+      { pronoun: "il", form: "s’inscrit", full: "il s’inscrit", ipa: "/il sɛ̃s.kʁi/", en: "he signs up", example: "Il s’inscrit à la course.", exampleEn: "He signs up for the race.", negative: "Il ne s’inscrit pas à la course.", negativeEn: "He does not sign up for the race.", question: "S’inscrit-il à la course ?" },
+      { pronoun: "elle", form: "s’inscrit", full: "elle s’inscrit", ipa: "/ɛl sɛ̃s.kʁi/", en: "she signs up", example: "Elle s’inscrit sur la liste d’attente.", exampleEn: "She signs up for the waiting list.", negative: "Elle ne s’inscrit pas sur la liste d’attente.", negativeEn: "She does not sign up for the waiting list.", question: "S’inscrit-elle sur la liste d’attente ?" },
+      { pronoun: "nous", form: "nous inscrivons", full: "nous nous inscrivons", ipa: "/nu nu.z‿ɛ̃s.kʁi.vɔ̃/", en: "we sign up", example: "Nous nous inscrivons au cours de français.", exampleEn: "We sign up for French class.", negative: "Nous ne nous inscrivons pas au cours de français.", negativeEn: "We do not sign up for French class.", question: "Nous inscrivons-nous au cours de français ?" },
+      { pronoun: "vous", form: "vous inscrivez", full: "vous vous inscrivez", ipa: "/vu vu.z‿ɛ̃s.kʁi.ve/", en: "you register", example: "Vous vous inscrivez sur le site de l’école.", exampleEn: "You register on the school’s website.", negative: "Vous ne vous inscrivez pas sur le site de l’école.", negativeEn: "You do not register on the school’s website.", question: "Vous inscrivez-vous sur le site de l’école ?" },
+      { pronoun: "ils", form: "s’inscrivent", full: "ils s’inscrivent", ipa: "/il sɛ̃s.kʁiv/", en: "they sign up", example: "Ils s’inscrivent au tournoi.", exampleEn: "They sign up for the tournament.", negative: "Ils ne s’inscrivent pas au tournoi.", negativeEn: "They do not sign up for the tournament.", question: "S’inscrivent-ils au tournoi ?" },
+      { pronoun: "elles", form: "s’inscrivent", full: "elles s’inscrivent", ipa: "/ɛl sɛ̃s.kʁiv/", en: "they register", example: "Elles s’inscrivent à la bibliothèque.", exampleEn: "They register at the library.", negative: "Elles ne s’inscrivent pas à la bibliothèque.", negativeEn: "They do not register at the library.", question: "S’inscrivent-elles à la bibliothèque ?" }
+    ];
+
+    const fournirRows = [
+      { pronoun: "je", form: "fournis", full: "je fournis", ipa: "/ʒə fuʁ.ni/", en: "I provide", example: "Je fournis les documents demandés.", exampleEn: "I provide the requested documents.", negative: "Je ne fournis pas les documents demandés.", negativeEn: "I do not provide the requested documents.", question: "Est-ce que je fournis les documents demandés ?" },
+      { pronoun: "tu", form: "fournis", full: "tu fournis", ipa: "/ty fuʁ.ni/", en: "you provide", example: "Tu fournis une preuve de ton adresse.", exampleEn: "You provide proof of your address.", negative: "Tu ne fournis pas de preuve de ton adresse.", negativeEn: "You do not provide proof of your address.", question: "Fournis-tu une preuve de ton adresse ?" },
+      { pronoun: "il", form: "fournit", full: "il fournit", ipa: "/il fuʁ.ni/", en: "he provides", example: "Il fournit les renseignements nécessaires.", exampleEn: "He provides the necessary information.", negative: "Il ne fournit pas les renseignements nécessaires.", negativeEn: "He does not provide the necessary information.", question: "Fournit-il les renseignements nécessaires ?" },
+      { pronoun: "elle", form: "fournit", full: "elle fournit", ipa: "/ɛl fuʁ.ni/", en: "she provides", example: "Elle fournit les repas aux bénévoles.", exampleEn: "She provides the meals to the volunteers.", negative: "Elle ne fournit pas les repas aux bénévoles.", negativeEn: "She does not provide the meals to the volunteers.", question: "Fournit-elle les repas aux bénévoles ?" },
+      { pronoun: "nous", form: "fournissons", full: "nous fournissons", ipa: "/nu fuʁ.ni.sɔ̃/", en: "we provide", example: "Nous fournissons le matériel aux élèves.", exampleEn: "We provide the materials to the students.", negative: "Nous ne fournissons pas le matériel aux élèves.", negativeEn: "We do not provide the materials to the students.", question: "Fournissons-nous le matériel aux élèves ?" },
+      { pronoun: "vous", form: "fournissez", full: "vous fournissez", ipa: "/vu fuʁ.ni.se/", en: "you make", example: "Vous fournissez un effort supplémentaire.", exampleEn: "You make an extra effort.", negative: "Vous ne fournissez pas d’effort supplémentaire.", negativeEn: "You do not make an extra effort.", question: "Fournissez-vous un effort supplémentaire ?" },
+      { pronoun: "ils", form: "fournissent", full: "ils fournissent", ipa: "/il fuʁ.nis/", en: "they supply", example: "Ils fournissent cette usine en pièces détachées.", exampleEn: "They supply this factory with spare parts.", negative: "Ils ne fournissent pas cette usine en pièces détachées.", negativeEn: "They do not supply this factory with spare parts.", question: "Fournissent-ils cette usine en pièces détachées ?" },
+      { pronoun: "elles", form: "fournissent", full: "elles fournissent", ipa: "/ɛl fuʁ.nis/", en: "they provide", example: "Elles fournissent les preuves au juge.", exampleEn: "They provide the evidence to the judge.", negative: "Elles ne fournissent pas les preuves au juge.", negativeEn: "They do not provide the evidence to the judge.", question: "Fournissent-elles les preuves au juge ?" }
+    ];
+
+
+    const evoquerRows = [
+      { pronoun: "j’", form: "évoque", full: "j’évoque", ipa: "/ʒe.vɔk/", en: "I mention / evoke", example: "J’évoque ce problème pendant la réunion.", exampleEn: "I mention this problem during the meeting.", negative: "Je n’évoque pas ce problème pendant la réunion.", negativeEn: "I do not mention this problem during the meeting.", question: "Est-ce que j’évoque ce problème pendant la réunion ?" },
+      { pronoun: "tu", form: "évoques", full: "tu évoques", ipa: "/ty e.vɔk/", en: "you mention / recall", example: "Tu évoques tes souvenirs d’enfance.", exampleEn: "You recall your childhood memories.", negative: "Tu n’évoques pas tes souvenirs d’enfance.", negativeEn: "You do not recall your childhood memories.", question: "Quels souvenirs évoques-tu ?" },
+      { pronoun: "il", form: "évoque", full: "il évoque", ipa: "/il e.vɔk/", en: "he mentions / evokes", example: "Il évoque la mer dans son tableau.", exampleEn: "He evokes the sea in his painting.", negative: "Il n’évoque pas la mer dans son tableau.", negativeEn: "He does not evoke the sea in his painting.", question: "Évoque-t-il la mer dans son tableau ?" },
+      { pronoun: "elle", form: "évoque", full: "elle évoque", ipa: "/ɛl e.vɔk/", en: "she mentions / evokes", example: "Elle évoque une autre solution.", exampleEn: "She mentions another solution.", negative: "Elle n’évoque pas d’autre solution.", negativeEn: "She does not mention another solution.", question: "Quelle solution évoque-t-elle ?" },
+      { pronoun: "nous", form: "évoquons", full: "nous évoquons", ipa: "/nu.z‿e.vɔ.kɔ̃/", en: "we mention / recall", example: "Nous évoquons nos souvenirs de voyage.", exampleEn: "We recall our travel memories.", negative: "Nous n’évoquons pas nos souvenirs de voyage.", negativeEn: "We do not recall our travel memories.", question: "Quels souvenirs évoquons-nous ?" },
+      { pronoun: "vous", form: "évoquez", full: "vous évoquez", ipa: "/vu.z‿e.vɔ.ke/", en: "you mention / evoke", example: "Vous évoquez les risques de ce projet.", exampleEn: "You mention the risks of this project.", negative: "Vous n’évoquez pas les risques de ce projet.", negativeEn: "You do not mention the risks of this project.", question: "Quels risques évoquez-vous ?" },
+      { pronoun: "ils", form: "évoquent", full: "ils évoquent", ipa: "/il.z‿e.vɔk/", en: "they mention / recall", example: "Ils évoquent leur enfance avec émotion.", exampleEn: "They recall their childhood with emotion.", negative: "Ils n’évoquent pas leur enfance avec émotion.", negativeEn: "They do not recall their childhood with emotion.", question: "Évoquent-ils leur enfance avec émotion ?" },
+      { pronoun: "elles", form: "évoquent", full: "elles évoquent", ipa: "/ɛl.z‿e.vɔk/", en: "they mention / evoke", example: "Elles évoquent leurs projets pour l’été.", exampleEn: "They mention their plans for the summer.", negative: "Elles n’évoquent pas leurs projets pour l’été.", negativeEn: "They do not mention their plans for the summer.", question: "Quels projets évoquent-elles ?" }
+    ];
+
+    const remarquerRows = [
+      { pronoun: "je", form: "remarque", full: "je remarque", ipa: "/ʒə ʁə.maʁk/", en: "I notice / observe", example: "Je remarque une erreur dans le texte.", exampleEn: "I notice an error in the text.", negative: "Je ne remarque pas d’erreur dans le texte.", negativeEn: "I do not notice an error in the text.", question: "Est-ce que je remarque une erreur dans le texte ?" },
+      { pronoun: "tu", form: "remarques", full: "tu remarques", ipa: "/ty ʁə.maʁk/", en: "you notice / observe", example: "Tu remarques que la porte est ouverte.", exampleEn: "You notice that the door is open.", negative: "Tu ne remarques pas que la porte est ouverte.", negativeEn: "You do not notice that the door is open.", question: "Remarques-tu que la porte est ouverte ?" },
+      { pronoun: "il", form: "remarque", full: "il remarque", ipa: "/il ʁə.maʁk/", en: "he notices / remarks", example: "Il remarque à voix basse que la salle est vide.", exampleEn: "He remarks quietly that the room is empty.", negative: "Il ne remarque pas à voix basse que la salle est vide.", negativeEn: "He does not remark quietly that the room is empty.", question: "Que remarque-t-il à voix basse ?" },
+      { pronoun: "elle", form: "remarque", full: "elle remarque", ipa: "/ɛl ʁə.maʁk/", en: "she notices / observes", example: "Elle remarque un tableau parmi les autres.", exampleEn: "She notices one painting among the others.", negative: "Elle ne remarque aucun tableau en particulier.", negativeEn: "She does not notice any particular painting.", question: "Quel tableau remarque-t-elle ?" },
+      { pronoun: "nous", form: "remarquons", full: "nous remarquons", ipa: "/nu ʁə.maʁ.kɔ̃/", en: "we notice / observe", example: "Nous remarquons les détails du tableau.", exampleEn: "We notice the details of the painting.", negative: "Nous ne remarquons pas les détails du tableau.", negativeEn: "We do not notice the details of the painting.", question: "Quels détails remarquons-nous ?" },
+      { pronoun: "vous", form: "remarquez", full: "vous remarquez", ipa: "/vu ʁə.maʁ.ke/", en: "you notice / observe", example: "Vous remarquez un changement dans le quartier.", exampleEn: "You notice a change in the neighborhood.", negative: "Vous ne remarquez pas de changement dans le quartier.", negativeEn: "You do not notice a change in the neighborhood.", question: "Quel changement remarquez-vous ?" },
+      { pronoun: "ils", form: "remarquent", full: "ils remarquent", ipa: "/il ʁə.maʁk/", en: "they notice / observe", example: "Ils remarquent que le prix augmente.", exampleEn: "They notice that the price is rising.", negative: "Ils ne remarquent pas que le prix augmente.", negativeEn: "They do not notice that the price is rising.", question: "Remarquent-ils que le prix augmente ?" },
+      { pronoun: "elles", form: "remarquent", full: "elles remarquent", ipa: "/ɛl ʁə.maʁk/", en: "they notice / observe", example: "Elles remarquent les efforts des élèves.", exampleEn: "They notice the students’ efforts.", negative: "Elles ne remarquent pas les efforts des élèves.", negativeEn: "They do not notice the students’ efforts.", question: "Remarquent-elles les efforts des élèves ?" }
     ];
 
     const destinerRows = [
@@ -2257,6 +2347,76 @@
     ];
 
     const verbStudyItems = [
+      {
+        key: "exprimer",
+        group: "regularEr",
+        label: "exprimer",
+        title: "Exprimer — to express / convey",
+        tag: "regular -er",
+        descriptionHtml: "<strong>Exprimer</strong> takes a direct object: <strong>exprimer son avis</strong> (express an opinion), <strong>exprimer sa joie</strong> (express joy). Add <strong>à</strong> for the person you address: <strong>J’exprime ma gratitude à mes collègues.</strong> Use <strong>s’exprimer</strong> to talk about expressing yourself or speaking up. The passé composé uses <strong>avoir + exprimé</strong>.",
+        rows: exprimerRows
+      },
+      {
+        key: "sExprimer",
+        group: "pronominal",
+        label: "s’exprimer",
+        title: "S’exprimer — to express oneself / speak up",
+        descriptionHtml: "<strong>S’exprimer</strong> means to express oneself or speak up. Use <strong>en + language</strong> (s’exprimer en français), <strong>sur + topic</strong> (s’exprimer sur le projet), or <strong>par + medium</strong> (s’exprimer par le dessin). <strong>À l’oral / à l’écrit</strong> specify spoken or written expression. The passé composé uses <strong>être</strong>: <strong>elles se sont exprimées</strong>.",
+        rows: sExprimerRows
+      },
+      {
+        key: "elire",
+        group: "irregular",
+        label: "élire",
+        title: "Élire — to elect",
+        tag: "like lire",
+        descriptionHtml: "<strong>Élire</strong> means to elect by voting. The person is a direct object: <strong>élire une déléguée</strong>. To name the office, say <strong>élire Marie présidente</strong> or <strong>élire Marie à la présidence</strong>. It follows <strong>lire</strong>: <strong>j’élis, nous élisons, ils élisent</strong>, with <strong>avoir + élu</strong> in the passé composé.",
+        rows: elireRows
+      },
+      {
+        key: "inscrire",
+        group: "irregular",
+        label: "inscrire",
+        title: "Inscrire — to write down / register / enroll",
+        tag: "like écrire",
+        descriptionHtml: "<strong>Inscrire</strong> means to write or enter something, or to register someone. Use <strong>inscrire son nom sur la liste</strong> or <strong>inscrire quelqu’un à un cours</strong>. To sign yourself up, use <strong>s’inscrire</strong>. It follows <strong>écrire</strong>: <strong>j’inscris, nous inscrivons, ils inscrivent</strong>. The passé composé uses <strong>avoir + inscrit</strong>.",
+        rows: inscrireRows
+      },
+      {
+        key: "sInscrire",
+        group: "pronominal",
+        label: "s’inscrire",
+        title: "S’inscrire — to sign up / register / enroll",
+        descriptionHtml: "<strong>S’inscrire à</strong> means to sign up for an activity or enroll in a course: <strong>Je m’inscris au cours du soir.</strong> Use <strong>sur</strong> with a list or website. In the figurative <strong>s’inscrire dans</strong>, something forms part of a broader plan or tradition. The passé composé uses <strong>être</strong> with agreement: <strong>elles se sont inscrites</strong>.",
+        rows: sInscrireRows
+      },
+      {
+        key: "fournir",
+        group: "regularIr",
+        label: "fournir",
+        title: "Fournir — to supply / provide / submit",
+        tag: "regular -ir",
+        descriptionHtml: "<strong>Fournir</strong> means to supply or provide: <strong>fournir du matériel aux élèves</strong>, <strong>fournir un justificatif</strong>. In <strong>fournir quelque chose à quelqu’un</strong>, à marks the recipient. You can also put the recipient first as a direct object: <strong>fournir une école en matériel</strong>. <strong>Fournir un effort</strong> means to make an effort. It follows <strong>finir</strong>: <strong>nous fournissons</strong>, with <strong>avoir + fourni</strong>.",
+        rows: fournirRows
+      },
+      {
+        key: "evoquer",
+        group: "regularEr",
+        label: "évoquer",
+        title: "Évoquer — to mention / recall / evoke",
+        tag: "regular -er",
+        descriptionHtml: "<strong>Évoquer</strong> can mean to mention or raise a subject (<strong>évoquer un problème</strong>), recall memories (<strong>évoquer son enfance</strong>), or bring an image or feeling to mind (<strong>Ce parfum m’évoque l’été.</strong>). The subject or memory is a direct object. In <strong>évoquer quelque chose à quelqu’un</strong>, <strong>à</strong> introduces the person reminded: <strong>Ce nom m’évoque des souvenirs.</strong> Do not automatically add de before the direct object or confuse évoquer with <strong>invoquer</strong>, to invoke or cite in support. It follows the regular -er pattern and uses <strong>avoir + évoqué</strong> in the passé composé.",
+        rows: evoquerRows
+      },
+      {
+        key: "remarquer",
+        group: "regularEr",
+        label: "remarquer",
+        title: "Remarquer — to notice / observe / remark",
+        tag: "regular -er",
+        descriptionHtml: "<strong>Remarquer</strong> usually means to notice or observe: <strong>remarquer une erreur</strong>, <strong>remarquer que la porte est ouverte</strong>. It can also mean to remark or comment: <strong>Il remarque à voix basse que la salle est vide.</strong> Use a direct object or <strong>que + clause</strong>. To point something out to someone, use <strong>faire remarquer quelque chose à quelqu’un</strong>: <strong>Je fais remarquer cette erreur à Paul.</strong> Here à belongs to the faire remarquer construction; ordinary remarquer une erreur needs no preposition. It follows the regular -er pattern and uses <strong>avoir + remarqué</strong> in the passé composé.",
+        rows: remarquerRows
+      },
       {
         key: "destiner",
         group: "regularEr",
@@ -3112,7 +3272,7 @@
         label: "penser",
         title: "Penser — to think",
         tag: "regular -er",
-        descriptionHtml: "<strong>Penser à</strong> means “to think about”; <strong>penser de</strong> asks for an opinion; and <strong>penser que</strong> means “to think that.” Use <strong>en</strong> for “what one thinks of it”: <strong>Qu’en penses-tu ?</strong> In a negative sentence, <strong>ne pas penser que</strong> often introduces the subjunctive, as in <strong>je ne pense pas que ce soit...</strong>.",
+        descriptionHtml: "<strong>Penser à</strong> means to think about or have in mind: <strong>Tu penses à ce film.</strong> (“You are thinking about this film.”). <strong>Penser de</strong> introduces what you ask or give an opinion about: <strong>Que penses-tu de ce film ?</strong> (“What do you think of this film?”), <strong>Tu penses du bien de ce film.</strong> (“You think highly of this film.”). <strong>Penser à + infinitive</strong> can mean to remember to do something: <strong>Pense à fermer la fenêtre.</strong> (“Remember to close the window.”). <strong>Penser que</strong> means “to think that.” Use <strong>en</strong> for “what one thinks of it”: <strong>Qu’en penses-tu ?</strong> In a negative sentence, <strong>ne pas penser que</strong> often introduces the subjunctive, as in <strong>je ne pense pas que ce soit...</strong>.",
         rows: penserRows
       },
       {
@@ -3229,7 +3389,7 @@
         label: "laisser",
         title: "Laisser — to let / to leave",
         tag: "regular -er",
-        descriptionHtml: "<strong>Laisser</strong> follows the regular -er pattern. A very common structure is <strong>laisser quelqu’un faire quelque chose</strong>: “to let someone do something.”",
+        descriptionHtml: "<strong>Laisser</strong> means to leave something (<strong>laisser la porte ouverte</strong>) or to let someone do something (<strong>laisser les enfants jouer</strong>). The action follows directly as an infinitive. In <strong>laisser les clés à Paul</strong>, à introduces the person who receives them. <strong>Laisser à quelqu’un le soin de + infinitive</strong> means to leave someone in charge of doing something.",
         rows: laisserRows
       },
       {
@@ -3756,6 +3916,14 @@
     ];
 
     const presentVerbHighlights = {
+      exprimer: ["The x in <strong>exprimer</strong> is pronounced <strong>/ks/</strong>. Compare <strong>j’exprime /ʒɛk.spʁim/</strong>, <strong>nous exprimons /nu.z‿ɛk.spʁi.mɔ̃/</strong>, and <strong>vous exprimez /vu.z‿ɛk.spʁi.me/</strong>."],
+      sExprimer: ["Elide me / te / se before the vowel: <strong>je m’exprime /ʒə mɛk.spʁim/</strong>. In <strong>nous nous exprimons /nu nu.z‿ɛk.spʁi.mɔ̃/</strong>, the second nous links to the verb."],
+      elire: ["The final s and t are silent in <strong>élis / élit /e.li/</strong>. Hear <strong>/z/</strong> in <strong>élisons /e.li.zɔ̃/</strong> and <strong>élisent /e.liz/</strong>. The participle is <strong>élu /e.ly/</strong>."],
+      inscrire: ["The short forms <strong>inscris / inscrit /ɛ̃s.kʁi/</strong> have no /v/. Hear /v/ in <strong>inscrivons /ɛ̃s.kʁi.vɔ̃/</strong> and <strong>inscrivent /ɛ̃s.kʁiv/</strong>. In the participle <strong>inscrit</strong> the t is silent, but you hear it in feminine <strong>inscrite /ɛ̃s.kʁit/</strong>."],
+      sInscrire: ["Keep <strong>s’</strong> before the vowel in <strong>elle s’inscrit /ɛl sɛ̃s.kʁi/</strong>. Hear liaison and /v/ in <strong>nous nous inscrivons /nu nu.z‿ɛ̃s.kʁi.vɔ̃/</strong>. At the end of feminine <strong>inscrite</strong>, pronounce the /t/."],
+      fournir: ["The short forms <strong>fournis / fournit /fuʁ.ni/</strong> have silent endings. Hear <strong>/s/</strong> in <strong>fournissons /fuʁ.ni.sɔ̃/</strong> and <strong>fournissent /fuʁ.nis/</strong>."],
+      evoquer: ["Keep <strong>é</strong>, pronounced <strong>/e/</strong>, in every form. The written qu represents <strong>/k/</strong>: <strong>évoque / évoques / évoquent /e.vɔk/</strong>, <strong>évoquons /e.vɔ.kɔ̃/</strong>, <strong>évoquez /e.vɔ.ke/</strong>. Hear liaison in <strong>nous évoquons /nu.z‿e.vɔ.kɔ̃/</strong>."],
+      remarquer: ["The qu represents <strong>/k/</strong>; keep the u in every spelling. The short forms <strong>remarque / remarques / remarquent</strong> sound alike: <strong>/ʁə.maʁk/</strong>. Contrast <strong>remarquons /ʁə.maʁ.kɔ̃/</strong> and <strong>remarquez /ʁə.maʁ.ke/</strong>."],
       destiner: ["The t stays audible: <strong>destine / destines / destinent /dɛs.tin/</strong>. Contrast <strong>destinons /dɛs.ti.nɔ̃/</strong> and <strong>destinez /dɛs.ti.ne/</strong>. The infinitive and participle sound alike: <strong>destiner / destiné /dɛs.ti.ne/</strong>."],
       empecher: ["Keep <strong>ê</strong>, pronounced <strong>/ɛ/</strong>, and the nasal initial vowel <strong>/ɑ̃/</strong>: <strong>empêche /ɑ̃.pɛʃ/</strong>. The written ch is <strong>/ʃ/</strong>. Hear liaison in <strong>nous empêchons /nu.z‿ɑ̃.pɛ.ʃɔ̃/</strong>."],
       sEmpecher: ["Elide me / te / se before the vowel: <strong>je m’empêche /ʒə mɑ̃.pɛʃ/</strong>, <strong>elle s’empêche /ɛl sɑ̃.pɛʃ/</strong>. In <strong>nous nous empêchons /nu nu.z‿ɑ̃.pɛ.ʃɔ̃/</strong>, only the second nous links to the verb."],

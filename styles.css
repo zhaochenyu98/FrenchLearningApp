@@ -1613,11 +1613,45 @@
     .object-pronoun-order-banner {
       border: 1px solid var(--accent-border);
       border-radius: 14px;
-      background: var(--accent-soft);
+      background: var(--card);
       display: grid;
-      gap: 5px;
+      gap: 8px;
       margin: 12px 0;
-      padding: 12px 14px;
+      min-width: 0;
+      padding: 12px;
+    }
+
+    .object-pronoun-order-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .object-pronoun-order-table caption {
+      padding-bottom: 8px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .object-pronoun-order-table th,
+    .object-pronoun-order-table td {
+      border: 1px solid var(--border);
+      padding: 6px 3px;
+      text-align: center;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .object-pronoun-order-table th {
+      background: var(--accent-soft);
+    }
+
+    .object-pronoun-order-table td > span {
+      display: block;
+      padding: 2px 0;
+      font-weight: 700;
     }
 
     .object-contrast-grid {

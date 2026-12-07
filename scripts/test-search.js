@@ -28,4 +28,12 @@ assert.equal(query("Verbs", 1).results.length, 1);
 assert.equal(query("Verbs", 1).total, 2);
 assert.equal(search.normalize("CŒUR, aujourd’hui"), "coeur aujourdhui");
 assert.equal(search.plainText({ note: "<strong>depuis</strong>", examples: ["hier"] }).trim(), "depuis hier");
+
+const opinionQuery = search.createIndex([
+  { id: "schedule", title: "Changing schedules", text: "Pour modifier les deux horaires." },
+  { id: "opinions", title: "Expressing personal opinions", text: data.searchSections["pronouns:opinions"] }
+]);
+assert.equal(opinionQuery("pour eux").results[0].id, "opinions");
+assert.equal(opinionQuery("d'apres moi").results[0].id, "opinions");
+
 console.log("Search tests passed: real data loading, accents, apostrophes, forms, concepts, ranking, limits, and empty results.");

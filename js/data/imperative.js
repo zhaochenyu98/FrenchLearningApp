@@ -18,6 +18,48 @@
   }
 
   const curated = Object.freeze({
+    exprimer: command(
+      "Exprime ton avis !",
+      "Express your opinion!",
+      "N’exprime pas tes critiques de cette façon !",
+      "Do not express your criticism in that way!",
+      "Exprime, exprimons, exprimez. Drop -s in the tu form."
+    ),
+    elire: command(
+      "Élis la personne en qui tu as confiance !",
+      "Elect the person you trust!",
+      "N’élis pas un candidat sans connaître son programme !",
+      "Do not elect a candidate without knowing their platform!",
+      "Élis, élisons, élisez. Keep the written -s in the tu form."
+    ),
+    inscrire: command(
+      "Inscris ton nom sur la liste !",
+      "Write your name on the list!",
+      "N’inscris pas ton adresse sur cette fiche !",
+      "Do not write your address on this form!",
+      "Inscris, inscrivons, inscrivez. Keep -s with tu and -v- with nous and vous."
+    ),
+    fournir: command(
+      "Fournis les documents demandés !",
+      "Provide the requested documents!",
+      "Ne fournis pas de renseignements personnels sur ce site !",
+      "Do not provide personal information on this site!",
+      "Fournis, fournissons, fournissez. Keep -s with tu and -iss- with nous and vous."
+    ),
+    evoquer: command(
+      "Évoque ce problème pendant la réunion !",
+      "Mention this problem during the meeting!",
+      "N’évoque pas ce sujet maintenant !",
+      "Do not bring up this subject now!",
+      "Regular -er imperative: évoque, évoquons, évoquez. Drop -s in the tu form and keep é and qu."
+    ),
+    remarquer: command(
+      "Remarque les détails de ce tableau !",
+      "Notice the details of this painting!",
+      "Ne remarque pas seulement les défauts !",
+      "Do not notice only the flaws!",
+      "Regular -er imperative: remarque, remarquons, remarquez. Drop -s in the tu form. Compare remarque cette erreur (notice it) with fais remarquer cette erreur à Paul (point it out to Paul)."
+    ),
     destiner: command(
       "Destine ces livres aux enfants !",
       "Set these books aside for the children!",

@@ -154,6 +154,54 @@ test("search has no-match feedback and bounded, expandable results", async ({ pa
   await expect(page.locator("#globalSearchResults button").nth(12)).toBeFocused();
 });
 
+test("searching mais opens its opposition and concession example card", async ({ page }) => {
+  await search(page, "mais");
+  await expect(page.locator("#globalSearchResults strong").first()).toHaveText("mais");
+  await page.locator("#globalSearchInput").press("Enter");
+  const expression = page.locator("#conjunction-opposition-concession-mais");
+  await expect(expression).toBeFocused();
+  await expect(expression.locator(".conjunction-example-btn").first()).toContainText("The trip is long, but the scenery is beautiful.");
+  await expect(expression.locator('.conjunction-example-btn [lang="zh-Hans"]').first()).toHaveText("路程很长，但沿途的风景很美。");
+  const lesson = page.locator("#conjunctions-opposition-concession-study-card");
+  await expect(lesson.locator(".conjunction-expression-card .conjunction-word-main")).toHaveText([
+    "malgré", "au lieu de", "contrairement à", "mais", "même si", "alors que", "tandis que", "pourtant", "au contraire"
+  ]);
+});
+
+test("the ce qui and ce que guide teaches who versus what and plays both forms of a question", async ({ page }) => {
+  await search(page, "ce que");
+  await expect(page.locator("#globalSearchResults strong").first()).toHaveText("Ce qui / ce que · 用法");
+  await page.locator("#globalSearchInput").press("Enter");
+  const lesson = page.locator("#pronouns-ce-qui-que-study-card");
+  await expect(lesson).toBeFocused();
+  await expect(lesson.locator("#ceRelativeExamples")).toContainText("La réunion a été annulée, ce que nous avons regretté.");
+  await expect(lesson.locator("#ceFocusExamples")).toContainText("Ce que nous attendons, ce sont des réponses précises.");
+  await expect(lesson.locator("#ceOtherExamples")).toContainText("Dis-moi ce qu’il faut apporter.");
+
+  const reported = lesson.locator("#ceReportedExamples");
+  await expect(reported).toContainText("Elle demande qui a déclenché l’alarme.");
+  await expect(reported.locator('[lang="zh-Hans"]').filter({ hasText: "不能用来询问人的身份" })).toBeVisible();
+  const what = reported.getByRole("button").filter({ hasText: "Elle demande ce qui a déclenché l’alarme." });
+  await expect(what.locator('[lang="zh-Hans"]')).toContainText("她问是什么触发了警报。");
+  const spoken = [];
+  await page.exposeFunction("recordCeQuestionSpeech", text => spoken.push(text));
+  await page.evaluate(() => {
+    window.speakSequence = items => window.recordCeQuestionSpeech(items.map(item => item.text));
+  });
+  await what.click();
+  await expect.poll(() => spoken).toEqual([[
+    "Qu’est-ce qui a déclenché l’alarme ?", "Elle demande ce qui a déclenché l’alarme."
+  ]]);
+
+  await lesson.locator("summary").click();
+  await selectTopic(page, "questions");
+  await page.locator("#questions-que-quoi-study-card > summary").click();
+  await page.getByRole("button", { name: "Report a question with ce qui / ce que" }).click();
+  await expect(lesson).toBeFocused();
+  await expect(lesson).toHaveAttribute("open", "");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("past-tense search expands its parent and Continue restores the lesson", async ({ page }) => {
   await search(page, "finir passe compose");
   await page.locator("#globalSearchInput").press("Enter");

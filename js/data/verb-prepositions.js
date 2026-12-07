@@ -2,6 +2,16 @@
   "use strict";
 
   const sources = Object.freeze({
+    exprimer: { title: "Language Portal of Canada · Exprimer", url: "https://nos-langues.canada.ca/fr/le-rouleau-des-prepositions/exprimer" },
+    sExprimer: { title: "Académie française · Exprimer / S’exprimer", url: "https://www.dictionnaire-academie.fr/article/A9E3499" },
+    elire: { title: "Académie française · Élire", url: "https://www.dictionnaire-academie.fr/article/A9E0787" },
+    inscrire: { title: "Larousse · Inscrire / S’inscrire", url: "https://www.larousse.fr/dictionnaires/francais/inscrire/43288" },
+    fournir: { title: "Larousse · Fournir", url: "https://www.larousse.fr/dictionnaires/francais/fournir/34862" },
+    deposer: { title: "Larousse · Déposer", url: "https://www.larousse.fr/dictionnaires/francais/d%C3%A9poser/23862" },
+    laisserADesirer: { title: "Larousse · Laisser à désirer", url: "https://www.larousse.fr/dictionnaires/francais/d%C3%A9sirer/24529" },
+    penser: { title: "Académie française · Penser", url: "https://www.dictionnaire-academie.fr/article/A9P1375" },
+    evoquer: { title: "Larousse · Évoquer", url: "https://www.larousse.fr/dictionnaires/francais-anglais/%C3%A9voquer/31832" },
+    remarquer: { title: "Larousse · Remarquer / Faire remarquer", url: "https://www.larousse.fr/dictionnaires/french-english/remarquer/67191" },
     destiner: { title: "Larousse · Destiner", url: "https://www.larousse.fr/dictionnaires/francais/destiner/24697" },
     empecher: { title: "Académie française · Empêcher", url: "https://www.dictionnaire-academie.fr/article/A9E1137" },
     emmener: { title: "Larousse · Emmener / Emporter", url: "https://www.larousse.fr/dictionnaires/francais/emmener/28788" },
@@ -63,6 +73,39 @@
   // destination/origin complements. Partitive articles (boire du café), generic
   // time/manner adjuncts, and archaic constructions are not verb government.
   const byVerb = {
+    exprimer: [
+      u("a-recipient", "exprimer quelque chose à quelqu’un", "express something to someone", "J’exprime ma gratitude à mes collègues.", "I express my gratitude to my colleagues.", "The feeling or idea is direct. À introduces the person you address.", "exprimer")
+    ],
+    sExprimer: [
+      u("a-oral-ecrit", "s’exprimer à l’oral / à l’écrit", "express oneself orally / in writing", "Elle s’exprime facilement à l’oral.", "She expresses herself easily when speaking.", "À l’oral and à l’écrit are fixed expressions for the mode of communication."),
+      u("en-language", "s’exprimer en + language", "express oneself in a language", "Elle s’exprime en français.", "She expresses herself in French.", "", "sExprimer"),
+      u("sur-topic", "s’exprimer sur + topic", "speak about an issue", "Il s’exprime sur le projet.", "He speaks about the project.", "Sur introduces the topic being discussed."),
+      u("par-medium", "s’exprimer par + medium", "express oneself through a medium", "Elle s’exprime par le dessin.", "She expresses herself through drawing.", "", "sExprimer")
+    ],
+    elire: [
+      u("a-office", "élire quelqu’un à + office", "elect someone to a position", "Les membres élisent Marie à la présidence.", "The members elect Marie as president.", "The person elected is direct. À introduces the office. You can also say élire Marie présidente.", "elire")
+    ],
+    inscrire: [
+      u("a-enrollment", "inscrire quelqu’un à + course / activity", "enroll someone in a course or activity", "J’inscris ma fille au cours de natation.", "I enroll my daughter in swimming class.", "The person enrolled is direct. Au is à + le.", "inscrire"),
+      u("a-agenda", "inscrire quelque chose à l’ordre du jour", "add something to the agenda", "Nous inscrivons cette question à l’ordre du jour.", "We add this issue to the agenda.", "", "inscrire"),
+      u("sur-list", "inscrire quelque chose sur + list / surface", "write or enter something on a list or surface", "J’inscris mon nom sur la liste.", "I write my name on the list.", "", "inscrire")
+    ],
+    sInscrire: [
+      u("a-enrollment", "s’inscrire à + course / activity", "sign up for something", "Je m’inscris au cours du soir.", "I sign up for the evening class.", "Compare inscrire quelqu’un à un cours, to enroll someone else. Here you are signing yourself up.", "inscrire"),
+      u("sur-list-site", "s’inscrire sur + list / website", "register on a list or a website", "Je m’inscris sur le site de l’école.", "I register on the school’s website.", "Sur names the platform or list. À names the course or activity."),
+      u("dans-framework", "s’inscrire dans + framework", "form part of a larger effort or tradition", "Cette mesure s’inscrit dans un plan plus large.", "This measure is part of a broader plan.", "This figurative sense describes how something fits into a larger whole.", "inscrire")
+    ],
+    fournir: [
+      u("a-recipient", "fournir quelque chose à quelqu’un", "provide someone with something", "Nous fournissons le matériel aux élèves.", "We provide the students with the materials.", "The thing supplied is direct. À introduces the recipient, so you can say Nous leur fournissons le matériel.", "fournir"),
+      u("en-supplies", "fournir quelqu’un en + supplies", "supply someone with something", "Ce grossiste fournit le magasin en fruits frais.", "This wholesaler supplies the store with fresh fruit.", "Here the recipient is the direct object. En introduces the supplies.", "fournir"),
+      u("a-expenses", "fournir à + needs / expenses", "provide for needs or cover expenses (literary)", "Elle fournit aux dépenses du foyer.", "She covers the household expenses.", "This use has no direct object. In everyday French, payer les dépenses is more usual.", "fournir")
+    ],
+    evoquer: [
+      u("a-experiencer", "évoquer quelque chose à quelqu’un", "bring something to someone’s mind", "Ce nom m’évoque des souvenirs.", "This name brings back memories for me.", "The memory is direct; à introduces the person reminded. Here me stands for à moi. In the mention sense, use a direct object: évoquer un problème, without de.", "evoquer")
+    ],
+    remarquer: [
+      u("faire-a-recipient", "faire remarquer quelque chose à quelqu’un", "point something out to someone", "Je fais remarquer cette erreur à Paul.", "I point this error out to Paul.", "À introduces the person addressed in faire remarquer. Plain remarquer une erreur means notice an error and takes a direct object. With a clause: Je fais remarquer à Paul que le total est faux.", "remarquer")
+    ],
     destiner: [
       u("a-recipient-use", "destiner quelque chose à quelqu’un / à un usage", "intend or earmark something for a recipient or use", "Je destine ces livres aux enfants.", "I intend these books for the children.", "The thing is direct; à introduces its recipient or purpose. À + les becomes aux. Passive: Ces livres sont destinés aux enfants.", "destiner"),
       u("a-infinitive", "destiner quelque chose à + infinitive", "intend something to be used to do something", "Elle destine cette salle à accueillir les visiteurs.", "She intends this room to be used for welcoming visitors.", "À introduces the intended function. Compare the common passive Cette salle est destinée à accueillir les visiteurs.", "destiner")
@@ -391,7 +434,9 @@
       u("a-person-de-infinitive", "proposer à quelqu’un de + infinitive", "suggest that someone do something", "Je propose à Léa de venir avec nous.", "I suggest that Léa come with us.")
     ],
     deposer: [
-      u("a-place", "déposer quelque chose / quelqu’un à + place", "drop off somewhere", "Je dépose les enfants à l’école.", "I drop the children off at school.")
+      u("a-place", "déposer quelque chose / quelqu’un à + place", "drop off somewhere", "Je dépose les enfants à l’école.", "I drop the children off at school.", "The thing or person is direct. À introduces the drop-off location.", "deposer"),
+      u("aupres-de-authority", "déposer quelque chose auprès de + authority", "file something with an authority", "Elle dépose un brevet auprès de l’administration compétente.", "She files a patent with the relevant authority.", "Auprès de introduces the authority receiving the filing.", "deposer"),
+      u("sur-account", "déposer de l’argent sur + account", "deposit money into an account", "Je dépose de l’argent sur mon compte.", "I deposit money into my account.", "Sur introduces the account. De l’ is a partitive article before argent.", "deposer")
     ],
     depenser: [
       u("a-infinitive", "dépenser son énergie à + infinitive", "spend one’s energy doing something", "Elle dépense son énergie à organiser la fête.", "She spends her energy organizing the party.", "With money, pour / en are common. De l’argent is a partitive object.", "depenser")
@@ -430,9 +475,10 @@
       u("a-infinitive", "gagner à + infinitive", "benefit from doing something", "Tu gagnes à écouter les conseils de ton professeur.", "You benefit from listening to your teacher’s advice.", "This sense means benefit, not win a competition.")
     ],
     penser: [
-      u("a-noun", "penser à + noun / person", "think about; think of", "Je pense à mes amis.", "I think about my friends."),
-      u("a-infinitive", "penser à + infinitive", "remember to; think of doing", "Je pense à fermer la fenêtre.", "I remember to close the window."),
-      u("de-opinion", "penser de + noun", "have an opinion of", "Je pense du bien de ce film.", "I have a good opinion of this film.", "De introduces the thing you are evaluating; à introduces what is on your mind. A common question is: Que penses-tu de ce film ?")
+      u("a-noun", "penser à + noun / person", "think about; have in mind", "Je pense à ce film.", "I am thinking about this film.", "À introduces what is on your mind, without necessarily giving an opinion. Compare penser de, which introduces what you evaluate. For a person: Je pense à mes amis.", "penser"),
+      u("a-infinitive", "penser à + infinitive", "remember to; think of doing", "Je pense à fermer la fenêtre.", "I remember to close the window.", "Pense à fermer la fenêtre ! means Remember to close the window!", "penser"),
+      u("de-opinion", "penser de + noun / person", "have an opinion of", "Je pense du bien de ce film.", "I have a good opinion of this film.", "De ce film introduces what you evaluate. In du bien, du is a partitive article: penser du bien / du mal de quelqu’un ou de quelque chose.", "penser"),
+      u("de-opinion-question", "Que penser de + noun / person ?", "ask for an opinion", "Que penses-tu de ce film ?", "What do you think of this film?", "This asks for your opinion of the film. Penses-tu à ce film ? instead asks whether you are thinking about it. Qu’en penses-tu ? means What do you think of it?", "penser")
     ],
     porter: [
       u("a-destination", "porter quelque chose à quelqu’un / à un lieu", "carry / take something to", "Je porte les valises à la réception.", "I take the suitcases to reception."),
@@ -471,7 +517,9 @@
     ],
     laisser: [
       u("a-person", "laisser quelque chose à quelqu’un", "leave something for / to someone", "Je laisse les clés à Paul.", "I leave the keys with Paul."),
-      u("de-cote", "laisser de côté", "set aside; leave out", "Nous laissons ce problème de côté.", "We set this problem aside.", "A fixed expression.")
+      u("de-cote", "laisser de côté", "set aside; leave out", "Nous laissons ce problème de côté.", "We set this problem aside.", "A fixed expression."),
+      u("a-person-le-soin-de", "laisser à quelqu’un le soin de + infinitive", "leave someone in charge of doing something", "Nous laissons à Léa le soin de choisir le lieu.", "We leave it to Léa to choose the location.", "À names the person given the task. De introduces the task after le soin. Compare laisser Léa choisir, to let Léa choose."),
+      u("a-desirer", "laisser à désirer", "leave much to be desired", "La qualité du service laisse à désirer.", "The quality of the service leaves much to be desired.", "Use this fixed expression for something unsatisfactory.", "laisserADesirer")
     ],
     reserver: [
       u("a-person", "réserver quelque chose à quelqu’un", "reserve something for someone", "Je réserve cette place à Léa.", "I reserve this seat for Léa.")

@@ -242,6 +242,292 @@
       }
     ];
 
+    const ceQuiQueSections = [
+      {
+        gridId: "ceRelativeExamples",
+        rules: [
+          {
+            title: "Ce qui · sujet",
+            pattern: "Ce is neutral and can mean “what” or “the thing that.” Qui supplies the subject of the relative clause, so the verb is singular. A pronoun like me or nous can still come before that verb as its object.",
+            patternZh: "ce 是中性的，表示“……的事物”。qui 在关系从句里作主语，动词用单数。me、nous 等宾语代词仍可放在动词前。",
+            examples: [
+              { from: "Ce qui a changé mérite notre attention.", en: "What has changed deserves our attention.", zh: "发生的变化值得我们关注。" },
+              { from: "Elles ont emporté ce qui restait.", en: "They took what was left.", zh: "她们把剩下的东西带走了。" },
+              { from: "Notez ce qui vous pose problème.", en: "Write down what is causing you trouble.", zh: "记下让你们感到困难的地方。" }
+            ]
+          },
+          {
+            title: "Ce que / ce qu’ · objet direct",
+            pattern: "Que fills the direct-object slot. The relative clause has its own subject, such as vous in ce que vous proposez. Before a vowel sound or mute h, write ce qu’. The whole relative clause can itself be the subject or object of the main clause.",
+            patternZh: "que 在关系从句里作直接宾语，从句另有主语。元音或哑音 h 前写成 ce qu’。整个关系从句在主句里可以作主语，也可以作宾语。",
+            examples: [
+              { from: "Ce que vous proposez me paraît utile.", en: "What you’re proposing seems useful to me.", zh: "我觉得你们提出的建议很有用。" },
+              { from: "J’ai relu ce qu’elle avait écrit.", en: "I reread what she had written.", zh: "我重读了她写的内容。" }
+            ]
+          },
+          {
+            title: "Tout ce qui / tout ce que",
+            pattern: "Add tout for “everything that.” Still choose qui or que by its role inside the relative clause.",
+            patternZh: "加 tout 表示“所有……的事物”。选 qui 还是 que，仍由它在从句中的成分决定。",
+            examples: [
+              { from: "Tout ce qui arrive ici est consigné dans un registre.", en: "Everything that happens here is entered in a log.", zh: "这里发生的一切都会记在登记簿上。" },
+              { from: "Gardez tout ce que vous avez reçu.", en: "Keep everything you received.", zh: "请把收到的东西都保留下来。" }
+            ]
+          },
+          {
+            title: "Ce qui / ce que après une virgule",
+            pattern: "After a comma, ce can refer to the entire preceding statement. In the first example the cancellation causes surprise, so qui is the subject. In the second, we regret the cancellation, so que is the object.",
+            patternZh: "逗号后的 ce 可以指前面整件事。第一句中，取消会议这件事让人惊讶，qui 作主语。第二句中，我们为取消会议感到遗憾，que 作宾语。",
+            examples: [
+              { from: "La réunion a été annulée, ce qui nous a surpris.", en: "The meeting was canceled, which surprised us.", zh: "会议取消了，这让我们很意外。" },
+              { from: "La réunion a été annulée, ce que nous avons regretté.", en: "The meeting was canceled, which we regretted.", zh: "会议取消了，我们对此感到遗憾。" }
+            ]
+          },
+          {
+            title: "Le nom + qui / que",
+            pattern: "When you name the person or thing first, attach relative qui or que directly to that noun. With avoir, the past participle agrees with the noun that preceding direct-object que refers to. Neutral ce que gives the default written form, as in ce qu’elle avait écrit.",
+            patternZh: "先点明人或事物时，把 qui 或 que 直接接在名词后。avoir 作助动词、que 作前置直宾时，过去分词随先行词配合。中性的 ce que 用默认形式，如 écrit。",
+            examples: [
+              { from: "La collègue qui nous aide travaille à Lyon.", en: "The colleague who helps us works in Lyon.", zh: "帮助我们的那位同事在里昂工作。" },
+              { from: "Les lettres qu’elle avait écrites sont sur la table.", en: "The letters she had written are on the table.", zh: "她写的那些信在桌上。" }
+            ]
+          }
+        ]
+      },
+      {
+        gridId: "ceFocusExamples",
+        fromLabel: "Basic sentence · 原句",
+        toLabel: "With emphasis · 强调句",
+        rules: [
+          {
+            title: "Ce qui…, c’est…",
+            pattern: "Start with a ce clause, then name the part you’re emphasizing after c’est. Use ce qui when that part is the subject of the basic sentence.",
+            patternZh: "先用 ce 从句点出要强调的内容，再用 c’est 揭晓。如果强调的是原句的主语，用 ce qui。",
+            examples: [
+              {
+                from: "Le calme nous plaît ici.",
+                to: "Ce qui nous plaît ici, c’est le calme.",
+                en: "What we like here is the peace and quiet.",
+                zh: "我们喜欢的是这里的安静。"
+              }
+            ]
+          },
+          {
+            title: "Ce que…, c’est…",
+            pattern: "Use ce que when the answer is the direct object in the basic sentence. Put a comma before c’est in this pattern.",
+            patternZh: "如果强调的是原句的直接宾语，用 ce que。书写时在 c’est 前加逗号。",
+            examples: [
+              {
+                from: "Vous cherchez une solution simple.",
+                to: "Ce que vous cherchez, c’est une solution simple.",
+                en: "What you’re looking for is a simple solution.",
+                zh: "你们在找的是一个简单的解决办法。"
+              }
+            ]
+          },
+          {
+            title: "C’est de… / c’est que… / ce sont…",
+            pattern: "The answer can be an action, a full clause, or a noun phrase. Use ce sont before a plural noun phrase in careful French.",
+            patternZh: "c’est 后可以接不定式短语、完整从句或名词短语。正式表达中，后接复数名词短语时用 ce sont。",
+            examples: [
+              {
+                from: "Il est essentiel de prévenir les voisins.",
+                to: "Ce qui est essentiel, c’est de prévenir les voisins.",
+                en: "What’s essential is to let the neighbors know.",
+                zh: "最要紧的是通知邻居。"
+              },
+              {
+                from: "Je veux que vous soyez à l’aise.",
+                to: "Ce que je veux, c’est que vous soyez à l’aise.",
+                en: "What I want is for you to feel comfortable.",
+                zh: "我希望的是你们能自在一些。"
+              },
+              {
+                from: "Nous attendons des réponses précises.",
+                to: "Ce que nous attendons, ce sont des réponses précises.",
+                en: "What we’re waiting for is precise answers.",
+                zh: "我们等的是明确的答复。"
+              }
+            ]
+          },
+          {
+            title: "C’est ce qui… / c’est ce que…",
+            pattern: "You can also name the answer first and then explain its role with c’est ce qui or c’est ce que.",
+            patternZh: "也可以先说出重点，再用 c’est ce qui 或 c’est ce que 说明它的作用。",
+            examples: [
+              {
+                from: "La lumière naturelle nous plaît particulièrement.",
+                to: "La lumière naturelle, c’est ce qui nous plaît particulièrement.",
+                en: "The natural light is what we particularly like.",
+                zh: "我们特别喜欢的是这里的自然光。"
+              },
+              {
+                from: "Elle préfère les endroits calmes.",
+                to: "Les endroits calmes, c’est ce qu’elle préfère.",
+                en: "Quiet places are what she prefers.",
+                zh: "她更喜欢的是安静的地方。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        gridId: "ceReportedExamples",
+        fromLabel: "Direct speech · 直接引语",
+        toLabel: "Indirect speech · 间接引语",
+        rules: [
+          {
+            title: "Qu’est-ce qui… ? → ce qui…",
+            pattern: "Use ce qui to report a question asking what acts as the subject. Drop the direct question marker and keep any object pronoun before the verb.",
+            patternZh: "问的是作主语的“什么”时，转述用 ce qui。去掉直接问句的标记，动词前的宾语代词照常保留。",
+            examples: [
+              {
+                from: "Qu’est-ce qui a changé ?",
+                to: "Il veut savoir ce qui a changé.",
+                en: "What changed? → He wants to know what changed.",
+                zh: "什么变了？→ 他想知道什么变了。"
+              },
+              {
+                from: "Qu’est-ce qui vous inquiète ?",
+                to: "Elle nous demande ce qui nous inquiète.",
+                en: "What’s worrying you? → She asks us what’s worrying us.",
+                zh: "什么让你们担心？→ 她问我们在担心什么。"
+              }
+            ]
+          },
+          {
+            title: "Qu’est-ce que… ? → ce que…",
+            pattern: "Use ce que to report a question asking for the direct object. Keep subject pronouns before their verbs. Adjust pronouns and verb tenses for the reporting context.",
+            patternZh: "问的是直接宾语“什么”时，转述用 ce que。主语代词放在动词前，并按转述语境调整人称和时态。",
+            examples: [
+              {
+                from: "Qu’est-ce que vous avez choisi ?",
+                to: "Elle nous a demandé ce que nous avions choisi.",
+                en: "What did you choose? → She asked us what we had chosen.",
+                zh: "你们选了什么？→ 她问我们选了什么。"
+              },
+              {
+                from: "Qu’est-ce qu’elle prépare ?",
+                to: "Vous savez ce qu’elle prépare ?",
+                en: "What is she preparing? → Do you know what she is preparing?",
+                zh: "她在准备什么？→ 您知道她在准备什么吗？"
+              },
+              {
+                from: "Que propose Léa ?",
+                to: "Je me demande ce que Léa propose.",
+                en: "What is Léa suggesting? → I wonder what Léa is suggesting.",
+                zh: "莱娅提出了什么建议？→ 我想知道莱娅提出了什么建议。"
+              }
+            ]
+          },
+          {
+            title: "Qui · une personne / ce qui · une chose",
+            pattern: "Interrogative qui asks “who?” and stays qui in the reported question. Ce qui is neutral and asks “what?” when the unknown subject is a thing, event, or cause. Use relative qui after a noun that names a person or thing.",
+            patternZh: "疑问词 qui 问“谁”，转述时仍用 qui。ce qui 问作主语的“什么”，指事物、事件或原因，不能用来询问人的身份。关系代词 qui 则可接在指人或指物的名词后。",
+            examples: [
+              {
+                from: "Qui a déclenché l’alarme ?",
+                to: "Elle demande qui a déclenché l’alarme.",
+                en: "Who set off the alarm? → She asks who set off the alarm.",
+                zh: "谁触发了警报？→ 她问是谁触发了警报。"
+              },
+              {
+                from: "Qu’est-ce qui a déclenché l’alarme ?",
+                to: "Elle demande ce qui a déclenché l’alarme.",
+                en: "What set off the alarm? → She asks what set off the alarm.",
+                zh: "什么触发了警报？→ 她问是什么触发了警报。"
+              }
+            ]
+          },
+          {
+            title: "Que / si",
+            pattern: "Use plain que to report a statement and si to report a yes/no question. Use a period when the overall sentence is a statement and a question mark when it asks a question directly.",
+            patternZh: "转述陈述句时用 que，转述一般疑问句时用 si。整个句子是陈述句就用句号，本身在提问就用问号。",
+            examples: [
+              {
+                from: "Le cours commence à neuf heures.",
+                to: "Tu dis que le cours commence à neuf heures.",
+                en: "Class starts at nine. → You say that class starts at nine.",
+                zh: "九点开始上课。→ 你说九点开始上课。"
+              },
+              {
+                from: "Vous avez reçu le message ?",
+                to: "Elle nous demande si nous avons reçu le message.",
+                en: "Did you receive the message? → She asks us whether we received the message.",
+                zh: "你们收到消息了吗？→ 她问我们是否收到了消息。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        gridId: "ceOtherExamples",
+        toLabel: "Also possible · 另一种说法",
+        rules: [
+          {
+            title: "Ce dont / ce à quoi / ce sur quoi",
+            pattern: "Keep the preposition required by the verb. Use ce dont for de, and ce + preposition + quoi for à, sur, and others. In an indirect question use the preposition + quoi, as in à quoi elle pense.",
+            patternZh: "保留动词要求的介词。接 de 时用 ce dont，接 à、sur 等介词时用 ce + 介词 + quoi。间接问句中直接用介词 + quoi。",
+            examples: [
+              { from: "Voici ce dont nous avons besoin.", en: "Here is what we need.", zh: "这就是我们需要的东西。" },
+              { from: "C’est exactement ce à quoi je pensais.", en: "That’s exactly what I was thinking of.", zh: "这正是我想到的。" },
+              { from: "Voilà ce sur quoi nous sommes d’accord.", en: "That’s what we agree on.", zh: "这就是我们达成共识的地方。" },
+              { from: "Il lui demande à quoi elle pense.", en: "He asks her what she is thinking about.", zh: "他问她在想什么。" }
+            ]
+          },
+          {
+            title: "Ce qu’il faut / ce qui reste",
+            pattern: "An impersonal verb like falloir keeps its grammatical subject il, giving ce qu’il faut. Verbs such as rester and se passer can use either a personal or an impersonal construction.",
+            patternZh: "falloir 这类无人称动词保留形式主语 il，所以用 ce qu’il faut。rester、se passer 等既可用普通结构，也可用无人称结构。",
+            examples: [
+              { from: "Dis-moi ce qu’il faut apporter.", en: "Tell me what we need to bring.", zh: "告诉我要带什么。" },
+              {
+                from: "Voici ce qui reste à faire.",
+                to: "Voici ce qu’il reste à faire.",
+                en: "Here is what still needs to be done.",
+                zh: "这些是还需要做的事。"
+              }
+            ]
+          },
+          {
+            title: "Ce que… est / était / devient",
+            pattern: "Que can also stand for the subject complement of être or devenir inside the clause. In ce qu’elle était, que expresses what the city used to be.",
+            patternZh: "从句中的 que 也可以充当 être 或 devenir 的表语。ce qu’elle était 中的 que 指这座城市从前的样子。",
+            examples: [
+              { from: "Cette ville n’est plus ce qu’elle était.", en: "This city is no longer what it used to be.", zh: "这座城市已不再是从前的样子。" }
+            ]
+          },
+          {
+            title: "Ce que… ! · exclamation",
+            pattern: "In casual French, an exclamation can begin with ce que to express a high degree, like “how” or “so” in English. The clause itself is complete.",
+            patternZh: "口语中，ce que 可放在感叹句开头，表示程度很高，相当于“真……啊”。后面是完整的分句。",
+            examples: [
+              { from: "Ce qu’il fait froid ici !", en: "It’s so cold in here!", zh: "这里真冷啊！" },
+              { from: "Ce que vous avez grandi !", en: "How much you’ve grown!", zh: "你们长高了好多啊！" }
+            ]
+          },
+          {
+            title: "À ce que / de ce que",
+            pattern: "Some verbs take à ce que or de ce que before a complete clause. Here that whole clause is the complement, as in tenir à ce que, which expresses something you care about or insist on.",
+            patternZh: "有些动词可用 à ce que 或 de ce que 引出一个完整的补语从句。例如 tenir à ce que 表示看重或坚持某事。",
+            examples: [
+              { from: "Nous tenons à ce que chacun puisse s’exprimer.", en: "It matters to us that everyone can speak up.", zh: "我们很看重每个人都有机会表达意见。" },
+              { from: "Elle s’étonne de ce que personne ne réponde.", en: "She’s surprised that no one is answering.", zh: "没有人回答，这让她很惊讶。" }
+            ]
+          },
+          {
+            title: "En ce qui concerne",
+            pattern: "Use this fixed phrase to introduce a topic or show who is affected. With a noun phrase it means “as for” or “regarding.” With me, te, nous, or another object pronoun, it gives a person’s position or situation.",
+            patternZh: "这个固定结构用来引出话题或说明涉及谁。接名词短语时表示“关于……”。加 me、te、nous 等宾语代词时表示“就某人而言”。",
+            examples: [
+              { from: "En ce qui concerne les horaires, nous déciderons demain.", en: "As for the schedule, we’ll decide tomorrow.", zh: "关于时间安排，我们明天再决定。" },
+              { from: "En ce qui nous concerne, le vendredi nous convient mieux.", en: "As for us, Friday works better.", zh: "就我们而言，周五更方便。" }
+            ]
+          }
+        ]
+      }
+    ];
+
     const possessivePronounRows = [
       {
         owner: "je", ownerZh: "我的", en: "mine",
@@ -314,6 +600,84 @@
         pluralNote: "Soi has no separate plural form. It refers back to a general or indefinite subject."
       }
     ];
+
+    const opinionExpressionRows = [
+      {
+        fr: "selon moi",
+        ipa: "/sə.lɔ̃ mwa/",
+        en: "in my opinion · 在我看来",
+        note: "Use selon + a tonic pronoun to say whose view you are giving. Selon toi is also common in questions.",
+        examples: [
+          { fr: "Selon moi, le vélo est le moyen le plus rapide d’aller au travail.", en: "In my opinion, cycling is the fastest way to get to work." },
+          { fr: "Selon toi, quel trajet est le plus sûr ?", en: "Which route do you think is the safest?" },
+          { fr: "Selon elle, le bus est plus pratique.", en: "In her opinion, the bus is more convenient." }
+        ]
+      },
+      {
+        fr: "d’après moi",
+        ipa: "/da.pʁɛ mwa/",
+        en: "in my view / I think · 依我看",
+        note: "D’après + a tonic pronoun can introduce an opinion or say who gave you the information.",
+        examples: [
+          { fr: "D’après moi, cette solution coûtera moins cher.", en: "I think this option will cost less." },
+          { fr: "D’après lui, le train part à huit heures.", en: "According to him, the train leaves at eight." },
+          { fr: "D’après vous, faut-il réserver ?", en: "Do you think we need to book?" }
+        ]
+      },
+      {
+        fr: "pour eux",
+        ipa: "/puʁ ø/",
+        en: "for them / in their view · 对他们来说",
+        note: "Use pour + a tonic pronoun to express what matters to someone or how they see a situation.",
+        examples: [
+          { fr: "Pour eux, le prix compte plus que la marque.", en: "To them, the price matters more than the brand." },
+          { fr: "Pour elles, travailler en équipe est essentiel.", en: "To them, teamwork is essential." },
+          { fr: "Pour nous, la qualité passe avant la quantité.", en: "For us, quality comes before quantity." }
+        ]
+      },
+      {
+        fr: "à mon avis",
+        ipa: "/a mɔ̃.na.vi/",
+        en: "in my opinion · 依我之见",
+        note: "Use a possessive determiner before avis: mon, ton, son, notre, votre or leur.",
+        examples: [
+          { fr: "À mon avis, il vaut mieux attendre demain.", en: "In my opinion, it’s better to wait until tomorrow." },
+          { fr: "À votre avis, ce délai est-il réaliste ?", en: "Do you think this time frame is realistic?" },
+          { fr: "À leur avis, deux semaines suffisent.", en: "In their opinion, two weeks is enough." }
+        ]
+      },
+      {
+        fr: "en ce qui me concerne",
+        ipa: "/ɑ̃ sə ki mə kɔ̃.sɛʁn/",
+        en: "as far as I’m concerned / as for me · 就我而言",
+        note: "Use this phrase to introduce your position or situation. Change the object pronoun before concerne to show who is concerned.",
+        examples: [
+          { fr: "En ce qui me concerne, je préfère travailler le matin.", en: "As for me, I prefer working in the morning." },
+          { fr: "En ce qui nous concerne, le vendredi nous convient mieux.", en: "As far as we’re concerned, Friday works better for us." }
+        ]
+      },
+      {
+        fr: "pour ma part",
+        ipa: "/puʁ ma paʁ/",
+        en: "for my part / as for me · 至于我",
+        note: "Use this to give one person’s preference or position in a discussion. The possessive changes with the person, as in pour ma part or pour sa part.",
+        examples: [
+          { fr: "Pour ma part, je voterai pour la première proposition.", en: "For my part, I’ll vote for the first proposal." },
+          { fr: "Pour sa part, elle préfère la deuxième proposition.", en: "For her part, she prefers the second proposal." }
+        ]
+      },
+      {
+        fr: "de notre point de vue",
+        ipa: "/də nɔtʁ pwɛ̃ də vy/",
+        en: "from our point of view · 从我们的角度来看",
+        note: "Use de + a possessive determiner + point de vue to show whose perspective you are taking.",
+        examples: [
+          { fr: "De notre point de vue, le projet est faisable.", en: "From our point of view, the project is feasible." },
+          { fr: "De son point de vue, les règles sont trop strictes.", en: "From her point of view, the rules are too strict." }
+        ]
+      }
+    ];
+
     const reflexivePronounRows = [
       {
         singularZh: "我",

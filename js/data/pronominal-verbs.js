@@ -8,6 +8,8 @@
   const MATRIX_PRONOUNS = ["je", "nous", "tu", "vous", "il", "ils", "elle", "elles"];
 
   const imperfectIpaProfiles = Object.freeze({
+    sExprimer: Object.freeze({ common: "ɛk.spʁi.mɛ", nous: "ɛk.spʁi.mjɔ̃", vous: "ɛk.spʁi.mje" }),
+    sInscrire: Object.freeze({ common: "ɛ̃s.kʁi.vɛ", nous: "ɛ̃s.kʁi.vjɔ̃", vous: "ɛ̃s.kʁi.vje" }),
     sEmpecher: Object.freeze({ common: "ɑ̃.pɛ.ʃɛ", nous: "ɑ̃.pɛ.ʃjɔ̃", vous: "ɑ̃.pɛ.ʃje" }),
     seRencontrer: Object.freeze({"common":"ʁɑ̃.kɔ̃.tʁɛ","nous":"ʁɑ̃.kɔ̃.tʁi.jɔ̃","vous":"ʁɑ̃.kɔ̃.tʁi.je"}),
     seDonner: Object.freeze({"common":"dɔ.nɛ","nous":"dɔ.njɔ̃","vous":"dɔ.nje"}),
@@ -286,6 +288,47 @@
   });
 
   const seeds = [
+    {
+      key: "sExprimer",
+      infinitive: "s’exprimer",
+      ipa: "/sɛk.spʁi.me/",
+      meaning: "to express oneself / speak up",
+      meaningZh: "表达自己；发言",
+      type: "reflexive",
+      lexicalStatus: "occasional",
+      agreementMode: "subject",
+      agreementTitle: "Agree with the person who speaks",
+      agreementExplanation: "In the sense of expressing oneself or speaking up, the participle agrees with the subject: elle s’est exprimée, elles se sont exprimées.",
+      agreementExplanationZh: "在“表达自己、发言”的用法里，复合过去时用 être，过去分词随主语性数配合：elle s’est exprimée，elles se sont exprimées。",
+      participle: "exprimé",
+      specialNote: "Use exprimer + a direct object to name the idea or feeling expressed. Use s’exprimer en + language or s’exprimer sur + topic when speaking up.",
+      specialNoteZh: "exprimer son avis 是“表达意见”；s’exprimer 是“表达自己、发言”。s’exprimer en français 表示“用法语表达”，sur un sujet 表示“就某个话题发言”。",
+      present: examples(sentence("Elles s’expriment en français.", "They express themselves in French."), sentence("Elles ne s’expriment pas en français.", "They do not express themselves in French."), sentence("S’expriment-elles en français ?", "Do they express themselves in French?")),
+      imperfect: examples(sentence("Elles s’exprimaient en français.", "They used to express themselves in French."), sentence("Elles ne s’exprimaient pas en français.", "They did not use to express themselves in French."), sentence("S’exprimaient-elles en français ?", "Did they use to express themselves in French?")),
+      passeCompose: examples(sentence("Elles se sont exprimées en français.", "They expressed themselves in French."), sentence("Elles ne se sont pas exprimées en français.", "They did not express themselves in French."), sentence("Se sont-elles exprimées en français ?", "Did they express themselves in French?")),
+      imperative: imperativeExamples(sentence("Exprime-toi librement !", "Express yourself freely!"), sentence("Ne t’exprime pas à la place des autres !", "Do not speak on behalf of others!"), "Exprime-toi, exprimons-nous, exprimez-vous. In the negative, move the reflexive pronoun before the verb: ne t’exprime pas.")
+    },
+    {
+      key: "sInscrire",
+      infinitive: "s’inscrire",
+      ipa: "/sɛ̃s.kʁiʁ/",
+      meaning: "to sign up / register / enroll",
+      meaningZh: "报名；注册",
+      type: "reflexive",
+      lexicalStatus: "occasional",
+      agreementMode: "direct-se",
+      agreementTitle: "Direct se: agree with the person who signs up",
+      agreementExplanation: "Inscrire quelqu’un à un cours takes the person as a direct object. When someone signs themselves up, se is a preceding direct object: elles se sont inscrites.",
+      agreementExplanationZh: "表示“给自己报名”时，复合过去时用 être。过去分词随主语性数配合：il s’est inscrit，elle s’est inscrite，elles se sont inscrites。阴性形式的 t 发音。",
+      participle: "inscrit",
+      feminineParticipleIpa: "/ɛ̃s.kʁit/",
+      specialNote: "Use inscrire quelqu’un à un cours to enroll someone and s’inscrire à un cours to enroll yourself. Use sur with a website or list.",
+      specialNoteZh: "inscrire quelqu’un à un cours 是“给某人报名上课”；s’inscrire à un cours 是“自己报名上课”。在网站或名单上注册常用 sur。",
+      present: examples(sentence("Elles s’inscrivent au cours du soir.", "They sign up for the evening class."), sentence("Elles ne s’inscrivent pas au cours du soir.", "They do not sign up for the evening class."), sentence("S’inscrivent-elles au cours du soir ?", "Do they sign up for the evening class?")),
+      imperfect: examples(sentence("Elles s’inscrivaient au cours du soir chaque automne.", "They used to sign up for the evening class each fall."), sentence("Elles ne s’inscrivaient pas au cours du soir chaque automne.", "They did not sign up for the evening class each fall."), sentence("S’inscrivaient-elles au cours du soir chaque automne ?", "Did they sign up for the evening class each fall?")),
+      passeCompose: examples(sentence("Elles se sont inscrites au cours du soir.", "They signed up for the evening class."), sentence("Elles ne se sont pas inscrites au cours du soir.", "They did not sign up for the evening class."), sentence("Se sont-elles inscrites au cours du soir ?", "Did they sign up for the evening class?")),
+      imperative: imperativeExamples(sentence("Inscris-toi au cours du soir !", "Sign up for the evening class!"), sentence("Ne t’inscris pas deux fois !", "Do not sign up twice!"), "Inscris-toi, inscrivons-nous, inscrivez-vous. Keep -s with tu. In the negative, use ne t’inscris pas.")
+    },
     {
       key: "sEmpecher",
       infinitive: "s’empêcher de",
@@ -1503,13 +1546,16 @@
       const prefix = getCompoundPrefix(pronoun);
       const displayParticiple = getAgreedParticiple(participle, pronoun, invariant);
       const spokenParticiple = getSpokenParticiple(participle, pronoun, invariant);
+      const spokenParticipleIpa = spokenParticiple.startsWith(participle + "e")
+        ? seed.feminineParticipleIpa || participleIpa
+        : participleIpa;
       return {
         pronoun,
         form: `${prefix.replace(new RegExp(`^${pronoun}\\s+`), "")}${displayParticiple}`,
         full: `${prefix}${displayParticiple}`,
         speech: `${prefix}${spokenParticiple}`,
         participle: displayParticiple,
-        ipa: composeCompoundPronominalIpa(seed, pronoun, participleIpa)
+        ipa: composeCompoundPronominalIpa(seed, pronoun, spokenParticipleIpa)
       };
     });
   }

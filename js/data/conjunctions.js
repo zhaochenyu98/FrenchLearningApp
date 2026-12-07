@@ -233,6 +233,225 @@
     }
   ];
 
+  const oppositionExpressions = [
+    {
+      id: "malgre",
+      term: "malgré",
+      ipa: "/mal.ɡʁe/",
+      english: "despite / in spite of · 尽管",
+      role: "Preposition · Concession",
+      description: "Introduces an obstacle or difficulty that does not prevent the outcome.",
+      descriptionZh: "引出一个障碍或不利情况，主句所说的事仍然发生。",
+      pattern: "Malgré + noun phrase.",
+      examples: [
+        {
+          label: "An obstacle",
+          fr: "Malgré la pluie, elles ont continué leur randonnée.",
+          en: "Despite the rain, they continued their hike.",
+          zh: "尽管下着雨，她们还是继续徒步。"
+        },
+        {
+          label: "An unexpected outcome",
+          fr: "Malgré son manque d’expérience, il a obtenu le poste.",
+          en: "Despite his lack of experience, he got the job.",
+          zh: "尽管缺乏经验，他还是得到了这份工作。"
+        }
+      ]
+    },
+    {
+      id: "au-lieu-de",
+      term: "au lieu de",
+      ipa: "/o ljø də/",
+      english: "instead of · 不……而……",
+      role: "Prepositional phrase · Alternative",
+      description: "Names the option or action that gets replaced. Write d’ before a vowel sound, du for de + le, and des for de + les.",
+      descriptionZh: "引出被替代的选择或动作。元音音素前用 d’，de + le 缩合为 du，de + les 缩合为 des。",
+      pattern: "Au lieu de / d’ + noun phrase or infinitive. Au lieu du / des + noun.",
+      examples: [
+        {
+          label: "With an infinitive",
+          fr: "Au lieu d’attendre le bus, nous sommes rentrés à pied.",
+          en: "Instead of waiting for the bus, we walked home.",
+          zh: "我们没有等公交车，而是走回了家。"
+        },
+        {
+          label: "With a noun",
+          fr: "Elle a pris le bus au lieu du train.",
+          en: "She took the bus instead of the train.",
+          zh: "她没坐火车，而是坐了公交车。"
+        }
+      ]
+    },
+    {
+      id: "contrairement-a",
+      term: "contrairement à",
+      ipa: "/kɔ̃.tʁɛʁ.mɑ̃ a/",
+      english: "unlike / contrary to · 与……不同 / 与……相反",
+      role: "Prepositional phrase · Contrast",
+      description: "Introduces the person, thing or expectation you are contrasting with the main clause. Use au for à + le and aux for à + les.",
+      descriptionZh: "将主句中的人、事或结果与后面的人或事作对照。à + le 缩合为 au，à + les 缩合为 aux。",
+      pattern: "Contrairement à + noun phrase or stressed pronoun. Contrairement au / aux + noun.",
+      examples: [
+        {
+          label: "With a stressed pronoun",
+          fr: "Contrairement à lui, tu préfères travailler le soir.",
+          en: "Unlike him, you prefer working in the evening.",
+          zh: "你和他不一样，更喜欢晚上工作。"
+        },
+        {
+          label: "Against expectations",
+          fr: "Contrairement aux prévisions, il a fait beau.",
+          en: "Contrary to the forecast, the weather was nice.",
+          zh: "和预报说的相反，那天天气很好。"
+        }
+      ]
+    },
+    {
+      id: "mais",
+      term: "mais",
+      ipa: "/mɛ/",
+      english: "but · 但是 / 然而",
+      role: "Coordinating conjunction · Contrast",
+      description: "Adds a contrasting detail or qualification. It can join two clauses or connect shorter elements with the same grammatical role.",
+      descriptionZh: "补充有反差或有限制的内容，可以连接两个分句，也可以连接语法作用相同的词或短语。",
+      pattern: "Clause, mais + clause. Word or phrase + mais + a parallel word or phrase.",
+      examples: [
+        {
+          label: "Two clauses",
+          fr: "Le trajet est long, mais le paysage est magnifique.",
+          en: "The trip is long, but the scenery is beautiful.",
+          zh: "路程很长，但沿途的风景很美。"
+        },
+        {
+          label: "Two adverbs",
+          fr: "Il parle lentement mais clairement.",
+          en: "He speaks slowly but clearly.",
+          zh: "他说得慢，但很清楚。"
+        }
+      ]
+    },
+    {
+      id: "meme-si",
+      term: "même si",
+      ipa: "/mɛm si/",
+      english: "even if / even though · 即使 / 尽管",
+      role: "Conjunction · Concession",
+      description: "Introduces a real or possible circumstance that leaves the main point valid. Use the indicative in the même si clause. For a possible future event, use the present there. Si becomes s’ before il or ils.",
+      descriptionZh: "引出已发生或可能发生的情况，主句仍然成立。même si 从句用直陈式，表示将来可能发生的情况时，从句用现在时。si 遇 il 或 ils 写成 s’。",
+      pattern: "Même si + subject + verb in the indicative, main clause.",
+      examples: [
+        {
+          label: "Possible future obstacle",
+          fr: "Même s’il pleut demain, elles continueront leur randonnée.",
+          en: "Even if it rains tomorrow, they’ll continue their hike.",
+          zh: "即使明天下雨，她们也会继续徒步。"
+        },
+        {
+          label: "A fact in the past",
+          fr: "Même si elle a raté le début, elle a compris le film.",
+          en: "Even though she missed the beginning, she understood the film.",
+          zh: "尽管她错过了开头，还是看懂了这部电影。"
+        }
+      ]
+    },
+    {
+      id: "alors-que",
+      term: "alors que",
+      ipa: "/a.lɔʁ kə/",
+      english: "whereas / while · 而 / 却",
+      role: "Conjunction · Contrast",
+      description: "Puts two facts side by side and can highlight a contradiction. In a time context, it can also mean “while.”",
+      descriptionZh: "把两个事实放在一起作对照，也可以突出前后矛盾。在时间语境中也可以表示“当……时”。",
+      pattern: "Main clause, alors que / qu’ + subject + conjugated verb.",
+      examples: [
+        {
+          label: "Two situations",
+          fr: "Ce magasin est plein, alors que celui d’à côté est presque vide.",
+          en: "This shop is full, whereas the one next door is almost empty.",
+          zh: "这家店挤满了人，隔壁那家却几乎没人。"
+        },
+        {
+          label: "A contradiction",
+          fr: "Il dit qu’il n’a pas faim, alors qu’il n’a rien mangé depuis ce matin.",
+          en: "He says he isn’t hungry, even though he hasn’t eaten anything since this morning.",
+          zh: "他从今天早上起就没吃过东西，却说自己不饿。"
+        }
+      ]
+    },
+    {
+      id: "tandis-que",
+      term: "tandis que",
+      ipa: "/tɑ̃.di kə/ or /tɑ̃.dis kə/",
+      english: "whereas / while · 而 / 却",
+      role: "Conjunction · Contrast",
+      description: "Sets two situations, preferences or trends side by side. In a time context, it can also describe simultaneous actions.",
+      descriptionZh: "对照两种情况、偏好或趋势。在时间语境中也可以表示两个动作同时发生。",
+      pattern: "Main clause, tandis que / qu’ + subject + conjugated verb.",
+      examples: [
+        {
+          label: "Different preferences",
+          fr: "Vous préférez les villes animées, tandis que vos amis cherchent le calme.",
+          en: "You prefer lively cities, whereas your friends are looking for peace and quiet.",
+          zh: "你们更喜欢热闹的城市，而你们的朋友想找个安静的地方。"
+        },
+        {
+          label: "Opposite trends",
+          fr: "Les ventes ont augmenté dans le nord, tandis qu’elles ont baissé dans le sud.",
+          en: "Sales increased in the north, while they fell in the south.",
+          zh: "北部的销量上升了，南部的销量却下降了。"
+        }
+      ]
+    },
+    {
+      id: "pourtant",
+      term: "pourtant",
+      ipa: "/puʁ.tɑ̃/",
+      english: "yet / nevertheless · 然而 / 却",
+      role: "Adverb · Unexpected result",
+      description: "Signals a result that goes against what the preceding information leads you to expect. It can start a sentence or appear within the clause.",
+      descriptionZh: "引出与前文预期相反的结果。可以放在句首，也可以放在句中。",
+      pattern: "First statement. Pourtant, + second clause. Within a compound tense, it often follows the auxiliary.",
+      examples: [
+        {
+          label: "At the start of a sentence",
+          fr: "Elles avaient réservé. Pourtant, il n’y avait plus de table libre.",
+          en: "They had made a reservation. Yet there were no tables left.",
+          zh: "她们已经订了位，餐厅却没有空桌了。"
+        },
+        {
+          label: "After the auxiliary",
+          fr: "Il avait beaucoup révisé. Il a pourtant raté son examen.",
+          en: "He’d studied hard. Yet he failed his exam.",
+          zh: "他很用功地复习了，却还是没通过考试。"
+        }
+      ]
+    },
+    {
+      id: "au-contraire",
+      term: "au contraire",
+      ipa: "/o kɔ̃.tʁɛʁ/",
+      english: "on the contrary · 恰恰相反",
+      role: "Adverbial phrase · Correction",
+      description: "Responds to an earlier claim or assumption by asserting the opposite.",
+      descriptionZh: "回应前面的说法或猜测，并明确提出相反的判断。",
+      pattern: "Earlier statement or question. Au contraire, + statement giving the opposite view.",
+      examples: [
+        {
+          label: "Correcting an impression",
+          fr: "Tu trouves cette pièce sombre ? Au contraire, je la trouve très lumineuse.",
+          en: "Do you think this room is dark? On the contrary, I find it very bright.",
+          zh: "你觉得这个房间很暗吗？恰恰相反，我觉得它很明亮。"
+        },
+        {
+          label: "Stating the opposite effect",
+          fr: "Ce changement ne nous ralentit pas. Au contraire, il nous fait gagner du temps.",
+          en: "This change doesn’t slow us down. On the contrary, it saves us time.",
+          zh: "这个改动没有拖慢我们的进度，反而节省了时间。"
+        }
+      ]
+    }
+  ];
+
   const items = [
     {
       id: "que",
@@ -480,6 +699,19 @@
       callout: "Que + 从句 / pour + 不定式: tellement de… que and si… que introduce a result clause, normally in the indicative for an actual result. Assez… pour and trop… pour take an infinitive, whose understood subject usually matches the main clause’s subject.",
       expressions: resultExpressions,
       examples: resultExpressions.flatMap(expression => expression.examples)
+    },
+    {
+      id: "opposition-concession",
+      title: "对立与让步 · Opposition and concession",
+      term: "l’opposition et la concession",
+      ipa: "/lɔ.po.zi.sjɔ̃ e la kɔ̃.sɛ.sjɔ̃/",
+      english: "opposition and concession · 对立与让步",
+      role: "Contrast and unexpected results",
+      description: "Opposition sets two ideas or choices against each other. Concession acknowledges a fact or a possible obstacle while keeping the main point valid.",
+      descriptionZh: "对立把两种情况或选择放在一起作对照。让步先承认一个事实或可能的障碍，再说明主句仍然成立。",
+      callout: "Choose by what follows. Malgré takes a noun phrase, même si introduces a full clause, and pourtant links an unexpected result to an earlier statement.",
+      expressions: oppositionExpressions,
+      examples: oppositionExpressions.flatMap(expression => expression.examples)
     }
   ];
 

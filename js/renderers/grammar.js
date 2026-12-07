@@ -119,6 +119,7 @@
           <div>
             <span class="question-cell-label">${options.patternHeader}</span>
             <div class="grammar-note">${rule.pattern}</div>
+            ${rule.patternZh ? `<p class="grammar-note" lang="zh-Hans">${rule.patternZh}</p>` : ""}
           </div>
           <div>
             <span class="question-cell-label">${options.examplesHeader}</span>
@@ -139,7 +140,7 @@
                     <span class="tiny-label">Avoid</span>
                     <span class="grammar-note">${example.avoid}</span>
                   ` : ""}
-                  <span class="translation">${example.en}</span>
+                  <span class="translation" lang="en">${example.en}</span>
                   ${example.zh ? `<span class="translation" lang="zh-Hans">${example.zh}</span>` : ""}
                 </button>
               `).join("")}
@@ -405,6 +406,19 @@
         fromLabel: "Two sentences · 两个句子",
         toLabel: "Relative clause · 合并后",
         emptyMessage: "No relative pronoun examples available."
+      });
+    }
+
+    function renderCeQuiQueGuide() {
+      ceQuiQueSections.forEach(section => {
+        renderCoiGuideTable(document.getElementById(section.gridId), section.rules, {
+          titleHeader: "Use",
+          patternHeader: "How it works",
+          examplesHeader: "Examples",
+          fromLabel: section.fromLabel || "Example",
+          toLabel: section.toLabel,
+          emptyMessage: "No examples available."
+        });
       });
     }
 

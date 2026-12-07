@@ -76,7 +76,7 @@
   function createWordButton(item) {
     const button = createElement("button", "conjunction-word-btn");
     button.type = "button";
-    button.setAttribute("aria-label", `Play French conjunction: ${item.term}`);
+    button.setAttribute("aria-label", `Play French audio for ${item.term}`);
 
     const label = createElement("span", "tiny-label", item.role);
     const term = createElement("span", "conjunction-word-main", item.term);
@@ -112,6 +112,11 @@
     const english = createElement("span", "translation", example.en);
     english.lang = "en";
     button.append(label, french, english);
+    if (example.zh) {
+      const chinese = createElement("span", "translation", example.zh);
+      chinese.lang = "zh-Hans";
+      button.appendChild(chinese);
+    }
     button.addEventListener("click", () => playFrench(example.speech || example.fr, button));
     return button;
   }
@@ -179,8 +184,9 @@
     return row;
   }
 
-  function createExpressionCard(expression) {
+  function createExpressionCard(expression, lessonId) {
     const card = createElement("article", "conjunction-expression-card");
+    card.id = `conjunction-${lessonId}-${expression.id}`;
     card.setAttribute("aria-label", expression.term);
     card.append(
       createWordButton(expression),
@@ -229,7 +235,7 @@
     if (item.expressions) {
       const hint = createElement("p", "grammar-note", "Click an expression or sentence for French audio.");
       const expressions = createElement("div", "conjunction-expression-grid");
-      item.expressions.forEach(expression => expressions.appendChild(createExpressionCard(expression)));
+      item.expressions.forEach(expression => expressions.appendChild(createExpressionCard(expression, item.id)));
       panel.append(hint, expressions);
       return panel;
     }

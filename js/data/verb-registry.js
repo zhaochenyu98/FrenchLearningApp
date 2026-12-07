@@ -3,6 +3,14 @@
   const FR = global.FR;
   // Authored lexical metadata. IDs are permanent; labels may change independently.
   const metadata = Object.freeze({
+    exprimer: Object.freeze({"infinitive": "exprimer", "infinitiveIpa": "/ɛk.spʁi.me/"}),
+    sExprimer: Object.freeze({"infinitive": "s’exprimer", "infinitiveIpa": "/sɛk.spʁi.me/"}),
+    elire: Object.freeze({"infinitive": "élire", "infinitiveIpa": "/e.liʁ/"}),
+    inscrire: Object.freeze({"infinitive": "inscrire", "infinitiveIpa": "/ɛ̃s.kʁiʁ/"}),
+    sInscrire: Object.freeze({"infinitive": "s’inscrire", "infinitiveIpa": "/sɛ̃s.kʁiʁ/"}),
+    fournir: Object.freeze({"infinitive": "fournir", "infinitiveIpa": "/fuʁ.niʁ/"}),
+    evoquer: Object.freeze({"infinitive": "évoquer", "infinitiveIpa": "/e.vɔ.ke/"}),
+    remarquer: Object.freeze({"infinitive": "remarquer", "infinitiveIpa": "/ʁə.maʁ.ke/"}),
     destiner: Object.freeze({"infinitive": "destiner", "infinitiveIpa": "/dɛs.ti.ne/"}),
     empecher: Object.freeze({"infinitive": "empêcher", "infinitiveIpa": "/ɑ̃.pɛ.ʃe/"}),
     sEmpecher: Object.freeze({"infinitive": "s’empêcher", "infinitiveIpa": "/sɑ̃.pɛ.ʃe/"}),

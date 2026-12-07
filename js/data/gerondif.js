@@ -62,6 +62,14 @@
   // One authored, translated context per verb. {g} is a complete gérondif;
   // no finite subject is inserted into it. Both actions always share a subject.
   const contexts = Object.freeze({
+    exprimer: ["Nous clarifions le problème {g} nos inquiétudes.", "We clarify the problem by expressing our concerns."],
+    sExprimer: ["Nous évitons les malentendus {g} clairement.", "We avoid misunderstandings by expressing ourselves clearly."],
+    elire: ["Nous faisons entendre notre voix {g} nos représentants.", "We make our voices heard by electing our representatives."],
+    inscrire: ["Nous réservons leur place {g} les enfants au cours de dessin.", "We reserve the children’s spots by enrolling them in art class."],
+    sInscrire: ["Nous réservons nos places {g} au cours du soir.", "We reserve our spots by signing up for the evening class."],
+    fournir: ["Nous aidons les élèves {g} le matériel nécessaire.", "We help the students by providing the materials they need."],
+    evoquer: ["Nous sourions {g} nos souvenirs de voyage.", "We smile while recalling our travel memories."],
+    remarquer: ["Nous comprenons mieux le tableau {g} ses détails.", "We understand the painting better by noticing its details."],
     destiner: ["Nous aidons les écoles {g} une partie des dons à l’achat de livres.", "We help schools by earmarking part of the donations for buying books."],
     empecher: ["Nous protégeons le jardin {g} le chien d’entrer.", "We protect the garden by stopping the dog from entering."],
     sEmpecher: ["Nous gardons notre sérieux {g} de rire.", "We keep a straight face by restraining ourselves from laughing."],

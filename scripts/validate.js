@@ -945,10 +945,15 @@ function validateObjectPronounContent(data) {
   ["cod", "coi", "y", "en", "tonic", "ca", "pronominal"].forEach(id => {
     if (!choices.has(id)) fail(`object-pronoun decision matrix is missing ${id}`);
   });
-  const normalOrder = objects.placement && objects.placement.regularOrder;
-  if (!normalOrder || !normalOrder.sequence.includes("lui / leur → y → en")) {
-    fail("object-pronoun normal order is incomplete");
-  }
+  const expectedOrders = {
+    regularOrder: [["me", "te", "se", "nous", "vous"], ["le (l’)", "la (l’)", "les"], ["lui", "leur"], ["y"], ["en"], "verb"],
+    affirmativeImperative: ["verb", ["le", "la", "les"], ["moi", "toi", "lui", "nous", "vous", "leur"], ["y"], ["en"]]
+  };
+  Object.entries(expectedOrders).forEach(([pattern, expected]) => {
+    if (JSON.stringify(objects.placement?.[pattern]?.sequence) !== JSON.stringify(expected)) {
+      fail(`object-pronoun order is incorrect for ${pattern}`);
+    }
+  });
   const imperativeExamples = objects.placement.affirmativeImperative.examples.map(item => item.fr);
   ["Donne-le-moi.", "Parlez-lui-en.", "Donne-m'en.", "Vas-y.", "Penses-y.", "Manges-en."].forEach(example => {
     if (!imperativeExamples.includes(example)) fail(`object-pronoun imperative guide is missing ${example}`);

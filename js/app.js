@@ -23,10 +23,12 @@
         sections: [
           { id: "tonic", title: "重读人称代词 · Tonic pronouns", open: true, elements: ['[data-study-section="pronoun-tonic"]'] },
           { id: "tonic-usage", title: "重读代词用法 · When to use tonic", elements: ['[data-study-section="pronoun-tonic-usage"]'] },
+          { id: "opinions", title: "表达个人观点 · Expressing personal opinions", elements: ['[data-study-section="pronoun-opinions"]'] },
           { id: "reflexive", title: "自反代词 · Reflexive pronouns", open: true, elements: ['[data-study-section="pronoun-reflexive"]'] },
           { id: "demonstrative", title: "指示代词 · Les pronoms démonstratifs", open: true, elements: ['[data-study-section="pronoun-demonstrative"]'] },
           { id: "interrogative", title: "疑问代词 · Interrogative pronouns", open: true, elements: ['[data-study-section="pronoun-interrogative"]'] },
           { id: "relative", title: "关系代词 · Qui / que / où / dont", open: true, elements: ['[data-study-section="pronoun-relative"]'] },
+          { id: "ce-qui-que", title: "Ce qui / ce que · 用法", elements: ['[data-study-section="pronoun-ce-qui-que"]'] },
           { id: "possessive-pronouns", title: "主有代词 · Possessive pronouns", open: true, elements: ['[data-study-section="pronoun-possessive-pronouns"]'] },
           { id: "possessive", title: "主有限定词 · Possessive determiners", elements: ['[data-study-section="pronoun-possessive"]'] },
           { id: "possessive-exceptions", title: "主有限定词的特殊形式 · Possessive exceptions", elements: ['[data-study-section="pronoun-possessive-exceptions"]'] }
@@ -208,10 +210,16 @@
         renderDemonstrativeTable(demonstrativePronounCompoundRows, document.getElementById("demonstrativePronounCompoundGrid"));
         renderDemonstrativeTable(interrogativePronounRows, document.getElementById("interrogativePronounGrid"));
         renderRelativePronouns();
+        renderCeQuiQueGuide();
         renderPossessivePronouns();
         renderPossessives();
         renderPossessiveExceptions();
         renderTonicPronounUsage();
+        renderModifierWordTable(document.getElementById("opinionExpressionsGrid"), opinionExpressionRows, {
+          emptyMessage: "No opinion expressions available.",
+          wordLabel: "Expression",
+          useLabel: "How to use it"
+        });
         initializeStudyIndex("pronouns");
       },
       objects() {
@@ -1722,6 +1730,16 @@
           const text = item.elements.map(descriptor => resolveStudyElement(section, descriptor)?.textContent || "");
           add(`section:${tab}:${item.id}`, item.title, tab, [text, FR.data.searchSections[`${tab}:${item.id}`]], {
             targetId: `${tab}-${item.id}-study-card`
+          });
+        });
+      });
+      const conjunctionLessons = FR.data.conjunctions.items;
+      const standaloneConjunctions = new Set(conjunctionLessons.map(item => item.term));
+      conjunctionLessons.forEach(item => {
+        (item.expressions || []).forEach(expression => {
+          if (standaloneConjunctions.has(expression.term)) return;
+          add(`reference:conjunction:${item.id}:${expression.id}`, expression.term, "conjunctions", expression, {
+            targetId: `conjunction-${item.id}-${expression.id}`
           });
         });
       });
