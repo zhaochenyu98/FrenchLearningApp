@@ -18,6 +18,34 @@
   }
 
   const curated = Object.freeze({
+    inciter: command(
+      "Incite les élèves à poser des questions !",
+      "Encourage the students to ask questions!",
+      "N’incite pas les enfants à prendre des risques !",
+      "Do not encourage the children to take risks!",
+      "Incite, incitons, incitez. Drop -s in the tu form. Use à before the action encouraged."
+    ),
+    realiser: command(
+      "Réalise ton projet étape par étape !",
+      "Carry out your project step by step!",
+      "Ne réalise pas ce projet dans la précipitation !",
+      "Do not rush through this project!",
+      "Réalise, réalisons, réalisez. Drop -s in the tu form."
+    ),
+    partager: command(
+      "Partage le gâteau avec ta sœur !",
+      "Share the cake with your sister!",
+      "Ne partage pas ton mot de passe !",
+      "Do not share your password!",
+      "Partage, partageons, partagez. Drop -s in the tu form. Keep e in partageons to preserve /ʒ/."
+    ),
+    affirmer: command(
+      "Affirme ta position avec calme !",
+      "State your position calmly!",
+      "N’affirme rien sans vérifier les faits !",
+      "Do not assert anything without checking the facts!",
+      "Affirme, affirmons, affirmez. Drop -s in the tu form."
+    ),
     exprimer: command(
       "Exprime ton avis !",
       "Express your opinion!",

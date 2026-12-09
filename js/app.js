@@ -1764,6 +1764,9 @@
           });
         }));
       });
+      add("reference:subjonctif-opinion-certainty", "Subjonctif présent · Opinion and certainty", "verbs", [
+        document.getElementById("subjonctifOpinionCertainty").textContent, "subjunctive indicatif négation interrogation inversée"
+      ], { mode: "subjonctif-present", targetId: "subjonctifOpinionCertainty" });
       add("tense:passe-compose", "Passé composé", "verbs", [
         "past tense auxiliary agreement avoir être", tenseGuide("tense")
       ], { mode: "tense" });

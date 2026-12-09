@@ -2,6 +2,9 @@
   "use strict";
 
   const sources = Object.freeze({
+    inciter: { title: "Larousse · Inciter", url: "https://www.larousse.fr/dictionnaires/francais-anglais/inciter/42166" },
+    partager: { title: "Larousse · Partager", url: "https://www.larousse.fr/dictionnaires/francais/partager/58342" },
+    affirmer: { title: "CNRTL · Affirmer", url: "https://www.cnrtl.fr/definition/affirmer" },
     exprimer: { title: "Language Portal of Canada · Exprimer", url: "https://nos-langues.canada.ca/fr/le-rouleau-des-prepositions/exprimer" },
     sExprimer: { title: "Académie française · Exprimer / S’exprimer", url: "https://www.dictionnaire-academie.fr/article/A9E3499" },
     elire: { title: "Académie française · Élire", url: "https://www.dictionnaire-academie.fr/article/A9E0787" },
@@ -73,6 +76,18 @@
   // destination/origin complements. Partitive articles (boire du café), generic
   // time/manner adjuncts, and archaic constructions are not verb government.
   const byVerb = {
+    inciter: [
+      u("a-infinitive", "inciter quelqu’un à + infinitive", "encourage someone to do something", "Elle incite les élèves à poser des questions.", "She encourages the students to ask questions.", "The person is direct. Replace les élèves with les: Elle les incite à poser des questions.", "inciter"),
+      u("a-noun", "inciter quelqu’un à + noun", "urge someone toward a course of action", "Ce panneau incite les conducteurs à la prudence.", "This sign urges drivers to be cautious.", "À can introduce a noun such as la prudence or an action such as à ralentir.", "inciter")
+    ],
+    partager: [
+      u("avec-person", "partager quelque chose avec quelqu’un", "share something with someone", "Je partage mon repas avec une amie.", "I share my meal with a friend.", "Avec names the person you share with.", "partager"),
+      u("entre-recipients", "partager quelque chose entre + recipients", "divide something among recipients", "Nous partageons le travail entre les trois équipes.", "We divide the work among the three teams.", "Entre names the people or groups receiving the shares.", "partager"),
+      u("en-portions", "partager quelque chose en + portions", "divide something into portions", "Tu partages le gâteau en quatre.", "You cut the cake into four pieces.", "En introduces the resulting parts.")
+    ],
+    affirmer: [
+      u("a-addressee", "affirmer à quelqu’un que + clause", "state firmly to someone that something is true", "Elle affirme à ses collègues que le dossier est prêt.", "She tells her colleagues firmly that the file is ready.", "À introduces the person addressed. You can replace à ses collègues with leur: Elle leur affirme que le dossier est prêt.", "affirmer")
+    ],
     exprimer: [
       u("a-recipient", "exprimer quelque chose à quelqu’un", "express something to someone", "J’exprime ma gratitude à mes collègues.", "I express my gratitude to my colleagues.", "The feeling or idea is direct. À introduces the person you address.", "exprimer")
     ],
@@ -690,6 +705,7 @@
   // A direct infinitive, partitive article, or generic time/place adjunct alone
   // does not warrant inventing a prepositional verb pattern.
   const withoutUsage = [
+    "realiser",
     "allumer",
     "completer",
     "seSouhaiter", "controler", "seControler", "pouvoir",

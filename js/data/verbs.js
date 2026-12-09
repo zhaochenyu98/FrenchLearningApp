@@ -1689,6 +1689,51 @@
       { pronoun: "elles", form: "se contrôlent", full: "elles se contrôlent", ipa: "/ɛl sə kɔ̃.tʁol/", en: "they control themselves", example: "Elles se contrôlent pendant le débat.", exampleEn: "They control themselves during the debate.", negative: "Elles ne se contrôlent pas pendant le débat.", negativeEn: "They do not control themselves during the debate.", question: "Se contrôlent-elles pendant le débat ?" }
     ];
 
+    const inciterRows = [
+      { pronoun: "j’", form: "incite", full: "j’incite", ipa: "/ʒɛ̃.sit/", en: "I encourage", example: "J’incite mes amis à lire davantage.", exampleEn: "I encourage my friends to read more.", negative: "Je n’incite pas mes amis à lire davantage.", negativeEn: "I do not encourage my friends to read more.", question: "Est-ce que j’incite mes amis à lire davantage ?" },
+      { pronoun: "tu", form: "incites", full: "tu incites", ipa: "/ty ɛ̃.sit/", en: "you encourage", example: "Tu incites les enfants à jouer dehors.", exampleEn: "You encourage the children to play outside.", negative: "Tu n’incites pas les enfants à jouer dehors.", negativeEn: "You do not encourage the children to play outside.", question: "Incites-tu les enfants à jouer dehors ?" },
+      { pronoun: "il", form: "incite", full: "il incite", ipa: "/il ɛ̃.sit/", en: "he encourages", example: "Il incite ses collègues à proposer des idées.", exampleEn: "He encourages his colleagues to suggest ideas.", negative: "Il n’incite pas ses collègues à proposer des idées.", negativeEn: "He does not encourage his colleagues to suggest ideas.", question: "Incite-t-il ses collègues à proposer des idées ?" },
+      { pronoun: "elle", form: "incite", full: "elle incite", ipa: "/ɛl ɛ̃.sit/", en: "she encourages", example: "Elle incite les élèves à poser des questions.", exampleEn: "She encourages the students to ask questions.", negative: "Elle n’incite pas les élèves à poser des questions.", negativeEn: "She does not encourage the students to ask questions.", question: "Incite-t-elle les élèves à poser des questions ?" },
+      { pronoun: "nous", form: "incitons", full: "nous incitons", ipa: "/nu.z‿ɛ̃.si.tɔ̃/", en: "we encourage", example: "Nous incitons les élèves à participer.", exampleEn: "We encourage the students to take part.", negative: "Nous n’incitons pas les élèves à participer.", negativeEn: "We do not encourage the students to take part.", question: "Incitons-nous les élèves à participer ?" },
+      { pronoun: "vous", form: "incitez", full: "vous incitez", ipa: "/vu.z‿ɛ̃.si.te/", en: "you urge", example: "Vous incitez les conducteurs à la prudence.", exampleEn: "You urge drivers to be cautious.", negative: "Vous n’incitez pas les conducteurs à la prudence.", negativeEn: "You do not urge drivers to be cautious.", question: "Incitez-vous les conducteurs à la prudence ?" },
+      { pronoun: "ils", form: "incitent", full: "ils incitent", ipa: "/il.z‿ɛ̃.sit/", en: "they encourage", example: "Ils incitent les habitants à recycler.", exampleEn: "They encourage residents to recycle.", negative: "Ils n’incitent pas les habitants à recycler.", negativeEn: "They do not encourage residents to recycle.", question: "Incitent-ils les habitants à recycler ?" },
+      { pronoun: "elles", form: "incitent", full: "elles incitent", ipa: "/ɛl.z‿ɛ̃.sit/", en: "they encourage", example: "Elles incitent leurs amis à voter.", exampleEn: "They encourage their friends to vote.", negative: "Elles n’incitent pas leurs amis à voter.", negativeEn: "They do not encourage their friends to vote.", question: "Incitent-elles leurs amis à voter ?" }
+    ];
+
+    const realiserRows = [
+      { pronoun: "je", form: "réalise", full: "je réalise", ipa: "/ʒə ʁe.a.liz/", en: "I fulfill", example: "Je réalise mon rêve de vivre à l’étranger.", exampleEn: "I fulfill my dream of living abroad.", negative: "Je ne réalise pas mon rêve de vivre à l’étranger.", negativeEn: "I do not fulfill my dream of living abroad.", question: "Est-ce que je réalise mon rêve de vivre à l’étranger ?" },
+      { pronoun: "tu", form: "réalises", full: "tu réalises", ipa: "/ty ʁe.a.liz/", en: "you realize", example: "Tu réalises que tu as oublié tes clés.", exampleEn: "You realize that you forgot your keys.", negative: "Tu ne réalises pas que tu as oublié tes clés.", negativeEn: "You do not realize that you forgot your keys.", question: "Réalises-tu que tu as oublié tes clés ?" },
+      { pronoun: "il", form: "réalise", full: "il réalise", ipa: "/il ʁe.a.liz/", en: "he directs", example: "Il réalise son premier documentaire.", exampleEn: "He directs his first documentary.", negative: "Il ne réalise pas son premier documentaire.", negativeEn: "He does not direct his first documentary.", question: "Réalise-t-il son premier documentaire ?" },
+      { pronoun: "elle", form: "réalise", full: "elle réalise", ipa: "/ɛl ʁe.a.liz/", en: "she carries out", example: "Elle réalise une étude sur le bruit.", exampleEn: "She carries out a study on noise.", negative: "Elle ne réalise pas d’étude sur le bruit.", negativeEn: "She does not carry out a study on noise.", question: "Réalise-t-elle une étude sur le bruit ?" },
+      { pronoun: "nous", form: "réalisons", full: "nous réalisons", ipa: "/nu ʁe.a.li.zɔ̃/", en: "we carry out", example: "Nous réalisons ce projet ensemble.", exampleEn: "We carry out this project together.", negative: "Nous ne réalisons pas ce projet ensemble.", negativeEn: "We do not carry out this project together.", question: "Réalisons-nous ce projet ensemble ?" },
+      { pronoun: "vous", form: "réalisez", full: "vous réalisez", ipa: "/vu ʁe.a.li.ze/", en: "you realize", example: "Vous réalisez que le train est déjà parti.", exampleEn: "You realize that the train has already left.", negative: "Vous ne réalisez pas que le train est déjà parti.", negativeEn: "You do not realize that the train has already left.", question: "Réalisez-vous que le train est déjà parti ?" },
+      { pronoun: "ils", form: "réalisent", full: "ils réalisent", ipa: "/il ʁe.a.liz/", en: "they make", example: "Ils réalisent leurs propres vidéos.", exampleEn: "They make their own videos.", negative: "Ils ne réalisent pas leurs propres vidéos.", negativeEn: "They do not make their own videos.", question: "Réalisent-ils leurs propres vidéos ?" },
+      { pronoun: "elles", form: "réalisent", full: "elles réalisent", ipa: "/ɛl ʁe.a.liz/", en: "they produce", example: "Elles réalisent un reportage pour la télévision.", exampleEn: "They produce a report for television.", negative: "Elles ne réalisent pas de reportage pour la télévision.", negativeEn: "They do not produce a report for television.", question: "Réalisent-elles un reportage pour la télévision ?" }
+    ];
+
+    const partagerRows = [
+      { pronoun: "je", form: "partage", full: "je partage", ipa: "/ʒə paʁ.taʒ/", en: "I share", example: "Je partage mon repas avec une amie.", exampleEn: "I share my meal with a friend.", negative: "Je ne partage pas mon repas avec une amie.", negativeEn: "I do not share my meal with a friend.", question: "Est-ce que je partage mon repas avec une amie ?" },
+      { pronoun: "tu", form: "partages", full: "tu partages", ipa: "/ty paʁ.taʒ/", en: "you divide", example: "Tu partages le gâteau en quatre.", exampleEn: "You divide the cake into four pieces.", negative: "Tu ne partages pas le gâteau en quatre.", negativeEn: "You do not divide the cake into four pieces.", question: "Partages-tu le gâteau en quatre ?" },
+      { pronoun: "il", form: "partage", full: "il partage", ipa: "/il paʁ.taʒ/", en: "he divides", example: "Il partage le travail entre les deux équipes.", exampleEn: "He divides the work between the two teams.", negative: "Il ne partage pas le travail entre les deux équipes.", negativeEn: "He does not divide the work between the two teams.", question: "Partage-t-il le travail entre les deux équipes ?" },
+      { pronoun: "elle", form: "partage", full: "elle partage", ipa: "/ɛl paʁ.taʒ/", en: "she shares", example: "Elle partage l’avis de sa collègue.", exampleEn: "She shares her colleague’s opinion.", negative: "Elle ne partage pas l’avis de sa collègue.", negativeEn: "She does not share her colleague’s opinion.", question: "Partage-t-elle l’avis de sa collègue ?" },
+      { pronoun: "nous", form: "partageons", full: "nous partageons", ipa: "/nu paʁ.ta.ʒɔ̃/", en: "we share", example: "Nous partageons nos idées avec le groupe.", exampleEn: "We share our ideas with the group.", negative: "Nous ne partageons pas nos idées avec le groupe.", negativeEn: "We do not share our ideas with the group.", question: "Partageons-nous nos idées avec le groupe ?" },
+      { pronoun: "vous", form: "partagez", full: "vous partagez", ipa: "/vu paʁ.ta.ʒe/", en: "you share", example: "Vous partagez votre écran avec le groupe.", exampleEn: "You share your screen with the group.", negative: "Vous ne partagez pas votre écran avec le groupe.", negativeEn: "You do not share your screen with the group.", question: "Partagez-vous votre écran avec le groupe ?" },
+      { pronoun: "ils", form: "partagent", full: "ils partagent", ipa: "/il paʁ.taʒ/", en: "they split", example: "Ils partagent les frais de transport.", exampleEn: "They split the travel costs.", negative: "Ils ne partagent pas les frais de transport.", negativeEn: "They do not split the travel costs.", question: "Partagent-ils les frais de transport ?" },
+      { pronoun: "elles", form: "partagent", full: "elles partagent", ipa: "/ɛl paʁ.taʒ/", en: "they share", example: "Elles partagent leur expérience avec les nouveaux élèves.", exampleEn: "They share their experience with the new students.", negative: "Elles ne partagent pas leur expérience avec les nouveaux élèves.", negativeEn: "They do not share their experience with the new students.", question: "Partagent-elles leur expérience avec les nouveaux élèves ?" }
+    ];
+
+    const affirmerRows = [
+      { pronoun: "j’", form: "affirme", full: "j’affirme", ipa: "/ʒa.fiʁm/", en: "I maintain", example: "J’affirme que le rapport est exact.", exampleEn: "I maintain that the report is accurate.", negative: "Je n’affirme pas que le rapport est exact.", negativeEn: "I do not maintain that the report is accurate.", question: "Est-ce que j’affirme que le rapport est exact ?" },
+      { pronoun: "tu", form: "affirmes", full: "tu affirmes", ipa: "/ty a.fiʁm/", en: "you claim", example: "Tu affirmes avoir vérifié le total.", exampleEn: "You claim to have checked the total.", negative: "Tu n’affirmes pas avoir vérifié le total.", negativeEn: "You do not claim to have checked the total.", question: "Affirmes-tu avoir vérifié le total ?" },
+      { pronoun: "il", form: "affirme", full: "il affirme", ipa: "/il a.fiʁm/", en: "he asserts", example: "Il affirme son indépendance.", exampleEn: "He asserts his independence.", negative: "Il n’affirme pas son indépendance.", negativeEn: "He does not assert his independence.", question: "Affirme-t-il son indépendance ?" },
+      { pronoun: "elle", form: "affirme", full: "elle affirme", ipa: "/ɛl a.fiʁm/", en: "she states", example: "Elle affirme à ses collègues que le dossier est prêt.", exampleEn: "She states to her colleagues that the file is ready.", negative: "Elle n’affirme pas à ses collègues que le dossier est prêt.", negativeEn: "She does not state to her colleagues that the file is ready.", question: "Affirme-t-elle à ses collègues que le dossier est prêt ?" },
+      { pronoun: "nous", form: "affirmons", full: "nous affirmons", ipa: "/nu.z‿a.fiʁ.mɔ̃/", en: "we state", example: "Nous affirmons clairement notre position.", exampleEn: "We state our position clearly.", negative: "Nous n’affirmons pas clairement notre position.", negativeEn: "We do not state our position clearly.", question: "Affirmons-nous clairement notre position ?" },
+      { pronoun: "vous", form: "affirmez", full: "vous affirmez", ipa: "/vu.z‿a.fiʁ.me/", en: "you affirm", example: "Vous affirmez votre soutien au projet.", exampleEn: "You affirm your support for the project.", negative: "Vous n’affirmez pas votre soutien au projet.", negativeEn: "You do not affirm your support for the project.", question: "Affirmez-vous votre soutien au projet ?" },
+      { pronoun: "ils", form: "affirment", full: "ils affirment", ipa: "/il.z‿a.fiʁm/", en: "they claim", example: "Ils affirment avoir respecté le délai.", exampleEn: "They claim to have met the deadline.", negative: "Ils n’affirment pas avoir respecté le délai.", negativeEn: "They do not claim to have met the deadline.", question: "Affirment-ils avoir respecté le délai ?" },
+      { pronoun: "elles", form: "affirment", full: "elles affirment", ipa: "/ɛl.z‿a.fiʁm/", en: "they maintain", example: "Elles affirment que les chiffres sont exacts.", exampleEn: "They maintain that the figures are accurate.", negative: "Elles n’affirment pas que les chiffres sont exacts.", negativeEn: "They do not maintain that the figures are accurate.", question: "Affirment-elles que les chiffres sont exacts ?" }
+    ];
+
+
     const exprimerRows = [
       { pronoun: "j’", form: "exprime", full: "j’exprime", ipa: "/ʒɛk.spʁim/", en: "I express", example: "J’exprime mon avis.", exampleEn: "I express my opinion.", negative: "Je n’exprime pas mon avis.", negativeEn: "I do not express my opinion.", question: "Est-ce que j’exprime mon avis ?" },
       { pronoun: "tu", form: "exprimes", full: "tu exprimes", ipa: "/ty ɛk.spʁim/", en: "you express", example: "Tu exprimes ta joie.", exampleEn: "You express your joy.", negative: "Tu n’exprimes pas ta joie.", negativeEn: "You do not express your joy.", question: "Exprimes-tu ta joie ?" },
@@ -2347,6 +2392,42 @@
     ];
 
     const verbStudyItems = [
+      {
+        key: "inciter",
+        group: "regularEr",
+        label: "inciter",
+        title: "Inciter — to encourage / prompt / incite",
+        tag: "regular -er / à + action",
+        descriptionHtml: "<strong>Inciter</strong> means to encourage, prompt, or urge. Use <strong>inciter quelqu’un à faire quelque chose</strong> or <strong>inciter quelqu’un à + noun</strong>, as in <strong>inciter les conducteurs à la prudence</strong>. The person is a direct object: <strong>Elle incite les élèves à lire</strong> → <strong>Elle les incite à lire.</strong> For serious or objectionable actions, English “incite” can be appropriate. The passé composé uses <strong>avoir + incité</strong>.",
+        rows: inciterRows
+      },
+      {
+        key: "realiser",
+        group: "regularEr",
+        label: "réaliser",
+        title: "Réaliser — to carry out / direct / realize",
+        tag: "regular -er",
+        descriptionHtml: "<strong>Réaliser</strong> means to carry out or make something a reality, as in <strong>réaliser un projet</strong> or <strong>réaliser un rêve</strong>. In film, <strong>réaliser un documentaire</strong> means to direct it. <strong>Réaliser que</strong> means to realize that something is true. Another common way to express awareness is <strong>se rendre compte que</strong>. Use a direct object or a clause after réaliser. The passé composé uses <strong>avoir + réalisé</strong>.",
+        rows: realiserRows
+      },
+      {
+        key: "partager",
+        group: "regularEr",
+        label: "partager",
+        title: "Partager — to share / divide",
+        tag: "regular -er / -ger spelling",
+        descriptionHtml: "<strong>Partager</strong> means to share with someone (<strong>partager un repas avec des amis</strong>), divide among people (<strong>partager le travail entre les équipes</strong>) or split into portions (<strong>partager un gâteau en quatre</strong>). <strong>Partager l’avis de quelqu’un</strong> means to agree with that person. Write <strong>nous partageons</strong> and <strong>en partageant</strong> with e to keep the soft g. Before i, write <strong>nous partagions</strong>. The passé composé uses <strong>avoir + partagé</strong>.",
+        rows: partagerRows
+      },
+      {
+        key: "affirmer",
+        group: "regularEr",
+        label: "affirmer",
+        title: "Affirmer — to state firmly / assert / maintain",
+        tag: "regular -er",
+        descriptionHtml: "<strong>Affirmer</strong> means to state something firmly or maintain that it is true. Use <strong>affirmer que + clause</strong>, or follow the verb directly with an infinitive when the person making the claim also performed the action: <strong>Elle affirme avoir envoyé le dossier.</strong> With an addressee, say <strong>Elle affirme à ses collègues que le dossier est prêt.</strong> A direct noun can name what someone asserts: <strong>affirmer son indépendance</strong>. The passé composé uses <strong>avoir + affirmé</strong>.",
+        rows: affirmerRows
+      },
       {
         key: "exprimer",
         group: "regularEr",
@@ -3916,6 +3997,10 @@
     ];
 
     const presentVerbHighlights = {
+      inciter: ["The initial vowel is nasal <strong>/ɛ̃/</strong> and c before i sounds like <strong>/s/</strong>. Compare <strong>j’incite /ʒɛ̃.sit/</strong>, <strong>nous incitons /nu.z‿ɛ̃.si.tɔ̃/</strong>, and <strong>vous incitez /vu.z‿ɛ̃.si.te/</strong>."],
+      realiser: ["Pronounce <strong>é</strong> and <strong>a</strong> separately. The s between vowels sounds like <strong>/z/</strong> in <strong>réalise /ʁe.a.liz/</strong> and <strong>réalisons /ʁe.a.li.zɔ̃/</strong>."],
+      partager: ["Hear <strong>/ʒ/</strong> in <strong>partage /paʁ.taʒ/</strong> and <strong>partageons /paʁ.ta.ʒɔ̃/</strong>. The added e in <strong>partageons</strong> keeps g soft and adds no separate sound."],
+      affirmer: ["The two written f letters make one <strong>/f/</strong>. Compare <strong>j’affirme /ʒa.fiʁm/</strong> and <strong>nous affirmons /nu.z‿a.fiʁ.mɔ̃/</strong>."],
       exprimer: ["The x in <strong>exprimer</strong> is pronounced <strong>/ks/</strong>. Compare <strong>j’exprime /ʒɛk.spʁim/</strong>, <strong>nous exprimons /nu.z‿ɛk.spʁi.mɔ̃/</strong>, and <strong>vous exprimez /vu.z‿ɛk.spʁi.me/</strong>."],
       sExprimer: ["Elide me / te / se before the vowel: <strong>je m’exprime /ʒə mɛk.spʁim/</strong>. In <strong>nous nous exprimons /nu nu.z‿ɛk.spʁi.mɔ̃/</strong>, the second nous links to the verb."],
       elire: ["The final s and t are silent in <strong>élis / élit /e.li/</strong>. Hear <strong>/z/</strong> in <strong>élisons /e.li.zɔ̃/</strong> and <strong>élisent /e.liz/</strong>. The participle is <strong>élu /e.ly/</strong>."],

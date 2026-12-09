@@ -308,6 +308,19 @@ test("subjunctive search opens forms, contextual examples, audio, and restricted
   await page.reload();
   await page.locator("#continueStudy").click();
   await expect(page.locator("#subjonctif-present-pleuvoir")).toBeFocused();
+
+  await search(page, "subjonctif douter 倒装疑问");
+  await page.locator("#globalSearchInput").press("Enter");
+  const guide = page.locator("#subjonctifOpinionCertainty");
+  await expect(guide).toBeFocused();
+  await expect(guide).toContainText("Je crois qu’il peut venir.");
+  await expect(guide).toContainText("Je ne pense pas qu’il puisse venir.");
+  await expect(guide).toContainText("Croyez-vous qu’il puisse venir ?");
+  await expect(guide).toContainText("Est-ce que tu crois qu’il peut venir ?");
+  await expect(guide).toContainText("Je doute qu’il soit prêt à temps.");
+  await expect(guide).toContainText("Je ne doute pas qu’il sera prêt à temps.");
+  await expect(guide).toContainText("Je ne doute pas qu’il soit prêt à temps.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("subjunctive forms and translations appear on ordinary and pronominal verb cards", async ({ page }) => {

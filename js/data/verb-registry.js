@@ -3,6 +3,10 @@
   const FR = global.FR;
   // Authored lexical metadata. IDs are permanent; labels may change independently.
   const metadata = Object.freeze({
+    inciter: Object.freeze({"infinitive": "inciter", "infinitiveIpa": "/ɛ̃.si.te/"}),
+    realiser: Object.freeze({"infinitive": "réaliser", "infinitiveIpa": "/ʁe.a.li.ze/"}),
+    partager: Object.freeze({"infinitive": "partager", "infinitiveIpa": "/paʁ.ta.ʒe/"}),
+    affirmer: Object.freeze({"infinitive": "affirmer", "infinitiveIpa": "/a.fiʁ.me/"}),
     exprimer: Object.freeze({"infinitive": "exprimer", "infinitiveIpa": "/ɛk.spʁi.me/"}),
     sExprimer: Object.freeze({"infinitive": "s’exprimer", "infinitiveIpa": "/sɛk.spʁi.me/"}),
     elire: Object.freeze({"infinitive": "élire", "infinitiveIpa": "/e.liʁ/"}),

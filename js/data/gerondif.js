@@ -62,6 +62,10 @@
   // One authored, translated context per verb. {g} is a complete gérondif;
   // no finite subject is inserted into it. Both actions always share a subject.
   const contexts = Object.freeze({
+    inciter: ["Nous rendons le cours plus vivant {g} les élèves à participer.", "We make the class livelier by encouraging the students to take part."],
+    realiser: ["Nous gagnons en expérience {g} ce projet ensemble.", "We gain experience by carrying out this project together."],
+    partager: ["Nous enrichissons la discussion {g} nos idées avec le groupe.", "We enrich the discussion by sharing our ideas with the group."],
+    affirmer: ["Nous dissipons le malentendu {g} notre soutien au projet.", "We clear up the misunderstanding by affirming our support for the project."],
     exprimer: ["Nous clarifions le problème {g} nos inquiétudes.", "We clarify the problem by expressing our concerns."],
     sExprimer: ["Nous évitons les malentendus {g} clairement.", "We avoid misunderstandings by expressing ourselves clearly."],
     elire: ["Nous faisons entendre notre voix {g} nos représentants.", "We make our voices heard by electing our representatives."],
